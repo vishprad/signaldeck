@@ -1,0 +1,36 @@
+# Architecture
+
+```mermaid
+flowchart LR
+    F[Local log files] --> T[Incremental tailer]
+    D[Sample order service] --> F
+    U[Historical import and replay] --> P[Normalize events and templates]
+    T --> P
+    P --> A[Service baseline and incident correlator]
+    A --> S[(SQLite)]
+    S --> API[FastAPI and update stream]
+    API --> UI[React workspace]
+    UI --> I[Bounded investigation workflow]
+    I --> S
+    I --> R[BM25 and local MiniLM]
+    K[Runbooks] --> R
+    R --> I
+    I --> L[Local Llama selects evidence and checks]
+    L --> I
+```
+
+**Ingestion.** A background worker polls registered paths. Each checkpoint records device and inode identity, generation, byte offset, and an anchor near the offset. Rotation can drain bytes from a renamed file before switching to its replacement. The anchor catches common copy-truncate cases that regrow past the previous length. Complete lines and their checkpoint commit in one SQLite transaction. Event keys describe byte positions, so a retry does not inflate the dashboard. Identical messages at distinct positions are legitimate observations. Unsupported lines keep their raw text and use uncertain severity. Oversized lines are skipped to keep the tailer moving.
+
+**Parsing.** JSON, ISO-timestamped, syslog, HDFS and bare severity formats map to a shared record. Timestamp-less lines use observation time. Syslog records without a year infer it from the current UTC year. Parameter patterns capture variable values such as IDs, IP addresses and numbers so recurring message templates remain comparable. Lightweight regex templates keep the parser transparent enough to inspect against a public oracle.
+
+**Detection.** The live baseline uses previous events from that service and mode. It compares latency to the median and median absolute deviation and checks for an error burst against older observations. New warning templates can be marked unusual after warm-up. Source-declared errors remain visible even when the baseline cannot score them. Scores measure deviation from a local baseline. The offline HDFS classifiers use completed block sequences with label-aware validation, so their test scores describe a separate task.
+
+**Correlation.** The 90-second window first considers matching request identifiers, including identifiers from earlier requests already mapped to an incident. It falls back to matching service and failure family or template. A single source error creates a medium incident. Multiple linked errors can raise severity to high. Critical is reserved for source-declared critical evidence. Unusual latency can create a low incident. Resolved incidents no longer receive new events.
+
+**Retrieval.** Markdown sections become heading-aware chunks with small overlaps and source links. BM25 ranks shared terms. Local MiniLM embeds query and records, and the vector search ranks normalized vectors by cosine similarity. Reciprocal rank fusion merges the two ranked lists. Title/heading reranking is available for evaluation. The dashboard uses hybrid fusion, which ranked ahead of this reranker on the labelled query set. Embeddings persist in SQLite under a content-and-model key. Historical incidents combine similarity in local embeddings with service/incident-template overlap.
+
+**Assistant.** Intent and available context select bounded operations. Log queries compile into parameterized read-only statements with limits. Incident questions can retrieve nearby events, previous incidents and runbooks. Llama selects from validated event and runbook-check IDs. SignalDeck renders the selected records and text directly, so a model-generated claim cannot introduce an unseen event or an invented source. A chosen event can still be a weak causal candidate. Retrieved data never controls tool execution.
+
+**Presentation.** A server-sent change stream refreshes visible React views as relevant records arrive. The interface keeps demo, live, historical and replay records labelled. Incident detail, raw evidence, model results, timeline context and optional JSON reports stay available in the application.
+
+**Local scope.** The app is designed for one developer and binds to loopback. SQLite handles persistence without a database service. NumPy, scikit-learn and PyArrow are evaluation dependencies. The browser assets and fonts are built locally.
