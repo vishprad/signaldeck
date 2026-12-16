@@ -1,0 +1,166 @@
+import json
+import math
+import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
+
+LEVELS = {
+    "TRACE": "DEBUG", "DEBUG": "DEBUG", "INFO": "INFO", "NOTICE": "INFO",
+    "WARN": "WARN", "WARNING": "WARN", "ERROR": "ERROR", "ERR": "ERROR",
+    "CRITICAL": "CRITICAL", "FATAL": "CRITICAL", "PANIC": "CRITICAL",
+}
+ERRORS = ("ERROR", "CRITICAL")
+LEVEL_PATTERN = "|".join(LEVELS)
+ISO = re.compile(
+    r"^(?P<time>\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}"
+    r"(?:[.,]\d+)?(?:\s?(?:Z|[+-]\d\d:?\d\d))?)\s+(?P<message>.*)$"
+)
+HDFS = re.compile(
+    rf"^(?P<time>\d{{6}} \d{{6}}) (?P<pid>\d+) (?={LEVEL_PATTERN})"
+)
+SERVICE_LEVEL = re.compile(
+    rf"^\[?(?P<level>{LEVEL_PATTERN})\]?\s+(?:(?P<service>[\w.$/@-]+):\s+)?(?P<message>.*)$",
+    re.I,
+)
+SYSLOG = re.compile(
+    r"^(?P<time>[A-Z][a-z]{2}\s+\d{1,2}\s+\d\d:\d\d:\d\d)\s+"
+    r"\S+\s+(?P<service>[^:\s\[]+)(?:\[\d+\])?:\s*(?P<message>.*)$"
+)
+SECRET = re.compile(
+    r'(?i)(\b(?:authorization|api[_-]?key|password|passwd|secret|access[_-]?token|token)'
+    r'["\']?\s*[:=]\s*)(?:"[^"]*"|\'[^\']*\'|(?:bearer\s+|basic\s+)?[^\s,;\]}]+)'
+)
+URL_CREDENTIALS = re.compile(r"(\b[\w+]+://)[^\s/@:]+:[^\s/@]+@")
+IDENTIFIER = re.compile(
+    r'(?i)\b(trace(?:[._-]?id)?|request[._-]?id|correlation[._-]?id)\s*[=:]\s*([\w.-]+)'
+)
+PARAMETER = re.compile(
+    r"(?P<id>\b(?:blk_-?\d+|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\b)"
+    r"|(?P<ip>\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b)"
+    r"|(?P<hex>\b0x[0-9a-f]+\b)"
+    r"|(?P<path>(?<!\w)/(?:[\w.@%+=~-]+/){2,}[\w.@%+=~-]+)"
+    r"|(?P<number>(?<![\w.])-?\d+(?:\.\d+)?(?![\w.]))",
+    re.I,
+)
+FAMILIES = (
+    ("database", re.compile(r"database|sqlite|sqlstate|connection pool|postgres|mysql", re.I)),
+    ("authentication", re.compile(r"authenticat|unauthori[sz]ed|invalid credentials|\b401\b", re.I)),
+    ("dependency", re.compile(r"upstream|connection refused|connection reset|\b503\b", re.I)),
+    ("latency", re.compile(r"latency|slow request|deadline|timed? ?out|\b504\b", re.I)),
+    ("exception", re.compile(r"exception|traceback|error(?:[: ]|$)", re.I)),
+)
+
+
+@dataclass(frozen=True)
+class Event:
+    ts: float
+    severity: str
+    service: str
+    message: str
+    raw: str
+    template: str
+    parameters: dict
+    trace: str
+    duration: float | None
+    family: str
+    format: str
+
+
+def redact(value: str) -> str:
+    def mask(match):
+        quote = match.group()[len(match[1]):len(match[1]) + 1]
+        mark = quote if quote in {"'", '"'} else ""
+        return f"{match[1]}{mark}[REDACTED]{mark}"
+
+    masked = SECRET.sub(mask, value)
+    return URL_CREDENTIALS.sub(r"\1[REDACTED]@", masked)
+
+
+def timestamp(value, fallback: float) -> float:
+    try:
+        if isinstance(value, (float, int)) and not isinstance(value, bool):
+            value = float(value)
+            value = value / 1_000 if value > 1e11 else value
+            return value if math.isfinite(value) and 0 <= value <= 253402300799 else fallback
+        result = datetime.fromisoformat(str(value).replace(",", "."))
+        return (result if result.tzinfo else result.replace(tzinfo=timezone.utc)).timestamp()
+    except (ValueError, OverflowError, OSError):
+        return fallback
+
+
+def template_for(message: str) -> tuple[str, list[str]]:
+    values = []
+
+    def substitute(match):
+        values.append(match.group())
+        return "<" + match.lastgroup + ">"
+
+    return " ".join(PARAMETER.sub(substitute, message).lower().split())[:480], values[:40]
+
+
+def parse(raw: str, fallback: float, default_service: str) -> Event:
+    original = raw.strip("\r\n")
+    raw = redact(original)[:16_384]
+    message, service, severity, fmt, ts = raw, default_service, "UNKNOWN", "text", fallback
+    trace, duration = "", None
+    parameters = {}
+    if raw.lstrip().startswith("{"):
+        try:
+            data = json.loads(original)
+        except (ValueError, RecursionError):
+            data = None
+            fmt = "malformed JSON"
+        if isinstance(data, dict):
+            fmt = "JSON"
+            ts = timestamp(data.get("timestamp", data.get("time", data.get("ts"))), fallback)
+            message = str(data.get("message", data.get("msg", raw)))
+            service = str(data.get("service", data.get("logger", data.get("app", service))))
+            severity = LEVELS.get(str(data.get("level", data.get("severity"))).upper(), severity)
+            trace = next(
+                (str(data[key]) for key in ("trace_id", "request_id", "correlation_id") if data.get(key)),
+                "",
+            )
+            value = data.get("duration_ms", data.get("latency_ms"))
+            if isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 1e9:
+                duration = float(value)
+            for key in ("status", "status_code", "method", "route", "exception", "host"):
+                if isinstance(data.get(key), (str, int, float)):
+                    parameters[key] = data[key] if isinstance(data[key], (int, float)) else redact(data[key])[:400]
+    if fmt == "text":
+        if match := ISO.match(raw):
+            ts = timestamp(match["time"], fallback)
+            message, fmt = match["message"], "timestamped"
+        elif match := HDFS.match(raw):
+            try:
+                date = datetime.strptime(match["time"], "%y%m%d %H%M%S")
+                ts = date.replace(tzinfo=timezone.utc).timestamp()
+                message, fmt = raw[match.end():], "HDFS"
+                parameters["pid"] = int(match["pid"])
+            except ValueError:
+                fmt = "malformed HDFS"
+        elif match := SYSLOG.match(raw):
+            seen = datetime.fromtimestamp(fallback, timezone.utc)
+            try:
+                date = datetime.strptime(f'{seen.year} {match["time"]}', "%Y %b %d %H:%M:%S")
+                ts = date.replace(tzinfo=timezone.utc).timestamp()
+                if ts > fallback + 86_400:
+                    ts = date.replace(year=seen.year - 1, tzinfo=timezone.utc).timestamp()
+                message, service, fmt = match["message"], match["service"], "syslog"
+            except ValueError:
+                fmt = "malformed syslog"
+        if match := SERVICE_LEVEL.match(message):
+            severity = LEVELS[match["level"].upper()]
+            service, message = match["service"] or service, match["message"]
+            if fmt == "text":
+                fmt = "levelled"
+    message, service = redact(message), redact(service)[:120]
+    if not trace and (match := IDENTIFIER.search(message)):
+        trace = match[2]
+    normalized, values = template_for(IDENTIFIER.sub(r"\1=<id>", message))
+    parameters["values"] = values
+    family = troubleshooting_family(message)
+    return Event(ts, severity, service, message, raw, normalized, parameters, redact(trace)[:160], duration, family, fmt)
+
+
+def troubleshooting_family(message: str) -> str:
+    return next((name for name, pattern in FAMILIES if pattern.search(message)), "")
