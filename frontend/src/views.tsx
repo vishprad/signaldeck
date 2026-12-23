@@ -1,25 +1,24 @@
-import {
-  ArrowDownToLine, ArrowLeft, ArrowRight, BookOpen, ChevronDown, Database, FileText, FolderInput,
-  ListChecks, Play, Search, Send, Sparkles, Waypoints,
-} from "lucide-react";
+import { ArrowDownToLine, ArrowLeft, ChevronDown, ExternalLink, Play, Send } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { PageTitle, useRemote } from "./App";
 import {
-  type Analysis, type AssistantResponse, type Citation, type Detail, type Evaluation, type LogEvent, type Match,
+  type Analysis, type AssistantResponse, type Citation, type Detail, type LogEvent, type Match,
   type Mode, type Source, type Status, api, clock, dateTime, id, modes, number, percent,
 } from "./api";
 import { Empty, ErrorLine, Loading, ModeTag, Severity } from "./ui";
 
 function Citations({ items, method }: { items: Citation[]; method?: string }) {
   if (!items.length) return null;
-  return <section className="sources-result">
-    <h3><BookOpen size={17} /> Retrieved references</h3>{method && <p className="muted">{method}</p>}
+  return <details className="result-details sources-result">
+    <summary>Retrieved references <span className="detail-count">{items.length}</span></summary>
     <div className="reference-list">{items.map(item => <details key={item.id}>
       <summary><span>{item.heading}</span><small>{item.title}</small></summary>
-      <p>{item.text}</p><a href={item.url} target="_blank" rel="noreferrer">Open source <ArrowRight size={13} /></a>
-      <span className="data-id">{item.id}</span>
+      <p>{item.text}</p>
+      <div className="reference-footer"><a href={item.url} target="_blank" rel="noreferrer">Open source <ExternalLink size={12} /></a>
+        <span className="data-id">{item.id}</span></div>
     </details>)}</div>
-  </section>;
+    {method && <p className="retrieval-method">{method}</p>}
+  </details>;
 }
 
 function AnalysisBody({ analysis }: { analysis: Analysis }) {
@@ -27,15 +26,19 @@ function AnalysisBody({ analysis }: { analysis: Analysis }) {
     <p>{analysis.summary}</p>
     <h3>Possible cause</h3><p>{analysis.hypothesis}</p>
     {analysis.next_check && <><h3>Next check</h3><p>{analysis.next_check}</p></>}
-    <p className="data-id">{[...analysis.evidence, ...analysis.sources].join(" · ")}</p>
+    {!!(analysis.evidence.length || analysis.sources.length) && <details className="result-details initial-observations">
+      <summary>Cited IDs</summary>
+      {!!analysis.evidence.length && <p>Events <span className="data-id">{analysis.evidence.join(", ")}</span></p>}
+      {!!analysis.sources.length && <p>References <span className="data-id">{analysis.sources.join(", ")}</span></p>}
+    </details>}
   </div>;
 }
 
 function SimilarList({ items, open }: { items: Match[]; open: (value: number) => void }) {
-  if (!items.length) return <Empty title="No earlier matches" text="Similar incidents appear as your local history grows." />;
+  if (!items.length) return <Empty title="No earlier matches" />;
   return <div className="similar-list">{items.map(item => <button key={item.id} onClick={() => open(item.id)}>
     <div><strong>{item.title}</strong><span>{percent(item.similarity)} similarity</span></div>
-    <p>{item.sample}</p><small>{id(item.id)} · {modes[item.mode]} · {item.method}</small>
+    <p>{item.sample}</p><small>{id(item.id)} / {modes[item.mode]} / {item.method}</small>
   </button>)}</div>;
 }
 
@@ -65,50 +68,51 @@ export function Investigation({ incidentId, revision, back, analyze, open, openI
   }
 
   return <>
-    <button className="button quiet back" onClick={back}><ArrowLeft size={16} /> All incidents</button>
+    <button className="button quiet small back" onClick={back}><ArrowLeft size={14} /> All incidents</button>
     {result.error && <ErrorLine message={result.error} />}
     {!incident && !result.error && <Loading />}
     {incident && <>
-      <div className="page-heading incident-heading">
-        <div><div className="detail-tags"><span className="data-id">{id(incident.id)}</span><Severity value={incident.severity} /><ModeTag value={incident.mode} /></div>
-          <PageTitle title={incident.title} text={`${incident.service} · First seen ${dateTime(incident.started)} · ${incident.count} supporting signals`} /></div>
+      <header className="incident-heading">
+        <div className="detail-tags"><span className="data-id">{id(incident.id)}</span><Severity value={incident.severity} /><ModeTag value={incident.mode} /></div>
+        <h2 className="incident-title">{incident.title}</h2>
+        <p className="incident-metadata"><span>{incident.service}</span><span>First seen <time>{dateTime(incident.started)}</time></span><span>{incident.count} supporting signals</span></p>
         <div className="heading-actions">
           <label className="select-wrap"><select aria-label="Change incident status" value={incident.status} disabled={updating}
             onChange={event => changeState(event.target.value)}>
             <option value="open">Open</option><option value="investigating">Investigating</option><option value="resolved">Resolved</option>
           </select><ChevronDown size={14} /></label>
-          <a className="button quiet" href={`/api/incidents/${incident.id}/report`}><ArrowDownToLine size={16} /> Report</a>
-          <button className="button primary" onClick={() => analyze(incident.id)}><Sparkles size={16} /> Investigate with AI</button>
+          <a className="button quiet" href={`/api/incidents/${incident.id}/report`}><ArrowDownToLine size={14} /> Report</a>
+          <button className="button primary" onClick={() => analyze(incident.id)}>Investigate with AI</button>
         </div>
-      </div>
+      </header>
       {error && <ErrorLine message={error} />}
       <div className="investigation-grid">
-        <section className="panel timeline-panel">
-          <div className="panel-head"><div><h2><Waypoints size={18} /> Incident timeline</h2><p>Chronological observations</p></div>
+        <section className="timeline-panel">
+          <div className="panel-head"><h2>Incident timeline</h2>
             <button className="button quiet small" aria-pressed={showContext} onClick={() => setShowContext(value => !value)}>{showContext ? "Hide context" : "Include context"}</button></div>
           <ol className="timeline">
             {[...incident.events, ...(showContext ? incident.context : [])].sort((a, b) => a.ts - b.ts || a.id - b.id).map(row =>
               <li key={row.id}><time className="mono">{clock(row.ts)}</time><button onClick={() => open(row)}>
-                <span className="timeline-title"><Severity value={row.severity} /><strong>{row.service}</strong><small>E-{row.id}</small></span>
-                <span>{row.message}</span>{row.duration != null && <small>{row.duration} ms</small>}
+                <span className="timeline-title"><Severity value={row.severity} /><strong>{row.service}</strong><small className="mono">E-{row.id}</small></span>
+                <span className="timeline-message">{row.message}</span>{row.duration != null && <small>{row.duration} ms</small>}
               </button></li>)}
           </ol>
           {incident.count > incident.events.length && <p className="muted section-foot">Showing the first {incident.events.length} supporting events.</p>}
         </section>
-        <div className="investigation-aside">
-          <section className="panel investigated-analysis">
-            <div className="panel-head"><div><h2><Sparkles size={18} /> Incident analysis</h2><p>Observations and possible causes</p></div></div>
+        <aside className="investigation-aside">
+          <section className="investigated-analysis">
+            <div className="panel-head"><h2>Saved analysis</h2></div>
             {incident.analysis ? <div className="padded"><AnalysisBody analysis={incident.analysis.analysis} />
               <Citations items={incident.analysis.sources} method={incident.analysis.retrieval} /></div>
-              : <Empty title="Analysis available on request" text="Investigate with AI to retrieve documentation and check the supporting events." />}
+              : <Empty title="No saved analysis" />}
           </section>
-          <section className="panel history-panel">
-            <div className="panel-head"><div><h2><Search size={18} /> Similar incidents</h2><p>Earlier observations from this workspace</p></div></div>
+          <section className="history-panel">
+            <div className="panel-head"><h2>Similar incidents</h2></div>
             {loading ? <Loading text="Searching incident history" /> : matches
               ? <SimilarList items={matches} open={openIncident} />
-              : <div className="padded"><button className="button quiet" onClick={findMatches}>Search history <ArrowRight size={15} /></button></div>}
+              : <div className="padded"><button className="button quiet" onClick={findMatches}>Search history</button></div>}
           </section>
-        </div>
+        </aside>
       </div>
     </>}
   </>;
@@ -140,51 +144,57 @@ export function Assistant({ mode, incident, seeded, clearIncident, openIncident 
   }
 
   return <>
-    <PageTitle title="Troubleshooting assistant" text="Query stored logs and investigate incidents with local evidence." />
-    <div className="assistant-grid">
-      <section className="panel assistant-panel">
-        <div className="panel-head"><div><h2><Sparkles size={18} /> Ask SignalDeck</h2>
-          <p>{incident ? `Investigating ${id(incident)}` : `Query scope: ${modes[mode]}`}</p></div>
+    <div className="page-heading"><PageTitle title="Troubleshooting assistant" /></div>
+    <div className="panel assistant-grid">
+      <section className="assistant-panel">
+        <div className="panel-head"><h2>{incident ? id(incident) : modes[mode]}</h2>
           {incident && <button className="button quiet small" onClick={clearIncident}>Clear incident</button>}</div>
         <div className="assistant-content">
-          {!submitted && <div className="assistant-starter"><span className="starter-icon"><Sparkles size={23} /></span>
-            <h2>{incident ? "Investigate this incident" : "What would you like to find?"}</h2>
+          {!submitted && <div className="assistant-starter">
+            <h2>{incident ? "Investigate incident" : "Ask about your logs"}</h2>
             <div className="suggestions">{(incident ? [
               "What happened and what should I check first?", "What happened immediately before this incident?", "Have we encountered a similar problem previously?",
-            ] : suggestions).map(text => <button key={text} onClick={() => ask(text)}>{text}<ArrowRight size={15} /></button>)}</div>
+            ] : suggestions).map(text => <button key={text} onClick={() => ask(text)}>{text}</button>)}</div>
           </div>}
           {submitted && <div className="user-question">{submitted}</div>}
-          {loading && <Loading text="Collecting evidence and running tools" />}
+          {loading && <Loading text="Running investigation" />}
           {error && <ErrorLine message={error} />}
           {response && <div className="answer">
-            <p>{response.answer}</p>
-            {response.analysis && <AnalysisBody analysis={response.analysis} />}
-            {response.generation && <p className="muted">{response.generation}</p>}
-            {!!response.rows.length && <details className="result-details" open={response.rows.length < 9}>
-              <summary>Supporting records ({response.rows.length})</summary>
-              <div className="result-records">{response.rows.map((row, index) =>
-                <div key={index}><strong>{row.id ? `E-${row.id} · ` : ""}{String(row.service ?? "Result")}</strong>
-                  <span>{row.message ?? (row.errors !== undefined ? `${row.errors} errors` : `${row.matches} matches`)}</span></div>)}</div>
-            </details>}
+            {response.analysis ? <><AnalysisBody analysis={response.analysis} />
+              <details className="result-details initial-observations"><summary>Initial observations</summary><p>{response.answer}</p></details></>
+              : <p>{response.answer}</p>}
+            {response.generation && !response.analysis && <p className="muted">{response.generation}</p>}
             {!!response.similar.length && <SimilarList items={response.similar} open={openIncident} />}
-            <Citations items={response.sources} method={response.retrieval} />
-            {response.query && <details className="result-details"><summary>Read-only query</summary>
-              <pre>{response.query.sql}{"\n\n"}{JSON.stringify(response.query.parameters)}</pre></details>}
           </div>}
         </div>
         <form className="assistant-form" onSubmit={event => { event.preventDefault(); void ask(question); }}>
           <label className="field"><input aria-label="Ask a question" value={question} onChange={event => setQuestion(event.target.value)}
             placeholder="Ask about a service, error, or incident…" maxLength={500} /></label>
-          <button className="button primary" disabled={!question.trim() || loading}><Send size={16} /> Ask</button>
+          <button className="button primary" disabled={!question.trim() || loading}><Send size={14} /> Ask</button>
         </form>
       </section>
-      <section className="panel trace-panel"><div className="panel-head"><div><h2><ListChecks size={18} /> Execution trace</h2>
-        <p>Tools used for this answer</p></div></div>
-        {response?.trace.length ? <ol className="trace-list">{response.trace.map((step, index) =>
-          <li key={step.tool + index}><span>{index + 1}</span><div><strong>{step.tool.replaceAll("_", " ")}</strong>
-            <p>{step.result}</p><small>{step.records} records · {step.elapsed_ms} ms</small></div></li>)}</ol>
-          : <Empty title="No tools run yet" text="Ask a question to see the tool calls and the records they returned." />}
-      </section>
+      <aside className="assistant-inspector">
+        <div className="panel-head"><h2>Investigation details</h2></div>
+        {!response && <Empty title={loading ? "Waiting for results" : "No investigation yet"} />}
+        {response && <>
+          {!!response.rows.length && <details className="result-details" open={!!response.analysis || !response.trace.length}>
+            <summary>Supporting records <span className="detail-count">{response.rows.length}</span></summary>
+            <div className="result-records">{response.rows.map((row, index) =>
+              <div key={index}><strong>{row.id ? `E-${row.id} / ` : ""}{String(row.service ?? "Result")}</strong>
+                <span>{row.message ?? (row.errors !== undefined ? `${row.errors} errors` : `${row.matches} matches`)}</span></div>)}</div>
+          </details>}
+          <Citations items={response.sources} method={response.retrieval} />
+          {!!response.trace.length && <details className="result-details trace-panel">
+            <summary>Execution trace <span className="detail-count">{response.trace.length}</span></summary>
+            <ol className="trace-list">{response.trace.map((step, index) =>
+              <li key={step.tool + index}><div><strong>{step.tool.replaceAll("_", " ")}</strong>
+                <p>{step.result}</p><small>{step.status && step.status !== "ok" ? `${step.status} / ` : ""}
+                  {step.records} records / {step.elapsed_ms} ms</small></div></li>)}</ol>
+          </details>}
+          {response.query && <details className="result-details"><summary>Read-only query</summary>
+            <pre>{response.query.sql}{"\n\n"}{JSON.stringify(response.query.parameters)}</pre></details>}
+        </>}
+      </aside>
     </div>
   </>;
 }
@@ -193,6 +203,7 @@ export function Sources({ status, revision, refresh, chooseMode, explore }: {
   status: Status | null; revision: number; refresh: () => void; chooseMode: (mode: Mode) => void; explore: () => void;
 }) {
   const result = useRemote<Source[]>("/sources", revision);
+  const [connect, setConnect] = useState<"watch" | "import">("watch");
   const [path, setPath] = useState("");
   const [label, setLabel] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -224,90 +235,56 @@ export function Sources({ status, revision, refresh, chooseMode, explore }: {
   }
 
   return <>
-    <PageTitle title="Sources" text="Watch local files, import historical data, or replay an import at a controlled rate." />
+    <div className="page-heading"><PageTitle title="Sources" /></div>
     {(error || result.error) && <ErrorLine message={error || result.error} />}
     {message && <p className="success-line" role="status">{message}</p>}
     <div className="source-grid">
-      <section className="panel">
-        <div className="panel-head"><div><h2><FolderInput size={18} /> Watch a local path</h2><p>New log entries arrive automatically.</p></div></div>
-        <form className="padded source-form" onSubmit={add}>
-          <label>File or directory<input className="field" aria-label="File or directory" placeholder="/path/to/app.log" value={path} onChange={event => setPath(event.target.value)} required /></label>
-          <label>Display name<input className="field" placeholder="Optional" value={label} onChange={event => setLabel(event.target.value)} maxLength={100} /></label>
-          <button className="button primary" disabled={pending || !path.trim()}>Add source <ArrowRight size={16} /></button>
+      <div className="source-main">
+        <section className="panel source-list">
+          <div className="panel-head"><h2>Live sources</h2><span className="mono muted">{live.length}</span></div>
+          {live.length ? <div className="table-scroll"><table className="source-table">
+            <thead><tr><th>Source</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>{live.map(row => <tr key={row.id}><th scope="row">{row.label}<small className="mono">{row.path}</small></th>
+              <td><span className={`state ${row.state === "monitoring" ? "positive" : ""}`}>{row.state}</span></td>
+              <td><button className="button quiet small" disabled={pending} onClick={() => void perform(async () => {
+                await api(`/sources/${row.id}`, { active: !row.active }, "PATCH");
+              })}>{row.active ? "Pause" : "Resume"}</button></td>
+            </tr>)}</tbody>
+          </table></div> : result.data ? <Empty title="No live sources" /> : !result.error && <Loading />}
+        </section>
+        <section className="panel source-list">
+          <div className="panel-head"><h2>Historical imports</h2>
+            <label className="select-wrap"><select aria-label="Replay speed" value={speed} onChange={event => setSpeed(Number(event.target.value))}>
+              {[1, 5, 10, 25, 100].map(value => <option key={value} value={value}>{value} events/s</option>)}</select><ChevronDown size={14} /></label></div>
+          <p className="section-foot muted">{status?.replay.active ? `${status.replay.remaining} of ${status.replay.total} events remaining` : "Replay preserves recorded event times."}</p>
+          {imports.length ? <div className="table-scroll"><table className="source-table">
+            <thead><tr><th>Import</th><th>Imported</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>{imports.map(row => <tr key={row.id}><th scope="row">{row.label}</th><td className="mono">{dateTime(row.created)}</td>
+              <td className="table-actions"><button className="button quiet small" onClick={() => { chooseMode("historical"); explore(); }}>View historical logs</button>
+                <button className="button quiet small" disabled={pending || !!status?.replay.active} onClick={() => void perform(async () => {
+                  await api("/replay", { source_id: row.id, speed }); chooseMode("replay"); setMessage("Replay started.");
+                })}><Play size={12} /> Replay</button></td>
+            </tr>)}</tbody>
+          </table></div> : result.data ? <Empty title="No historical imports" /> : !result.error && <Loading />}
+        </section>
+      </div>
+      <section className="panel connect-panel">
+        <div className="panel-head"><h2>Connect data</h2></div>
+        <div className="section-nav" aria-label="Connection method">
+          <button aria-pressed={connect === "watch"} onClick={() => setConnect("watch")}>Watch file</button>
+          <button aria-pressed={connect === "import"} onClick={() => setConnect("import")}>Import</button>
+        </div>
+        <form className="padded source-form" onSubmit={add} hidden={connect !== "watch"}>
+          <label>File or directory<input className="field mono" aria-label="File or directory" placeholder="/path/to/app.log" value={path} onChange={event => setPath(event.target.value)} required /></label>
+          <label>Display name <span className="optional">Optional</span><input className="field" value={label} onChange={event => setLabel(event.target.value)} maxLength={100} /></label>
+          <button className="button primary" disabled={pending || !path.trim()}>Add source</button>
         </form>
-      </section>
-      <section className="panel">
-        <div className="panel-head"><div><h2><Database size={18} /> Import historical logs</h2><p>Text, JSON Lines, and system logs up to 5 MiB.</p></div></div>
-        <form className="padded source-form" onSubmit={upload}>
+        <form className="padded source-form" onSubmit={upload} hidden={connect !== "import"}>
           <label>Log file<input className="field" aria-label="Log file" type="file" onChange={event => setFile(event.target.files?.[0] ?? null)} required /></label>
-          <button className="button primary" disabled={pending || !file}>Import logs <ArrowRight size={16} /></button>
+          <p className="muted">Text, JSON Lines, or system logs up to 5 MiB.</p>
+          <button className="button primary" disabled={pending || !file}>Import logs</button>
         </form>
       </section>
     </div>
-    <section className="panel source-list">
-      <div className="panel-head"><div><h2>Live sources</h2><p>Files and directories registered for monitoring</p></div></div>
-      {live.length ? live.map(row => <div className="source-row" key={row.id}><FileText size={18} />
-        <span><strong>{row.label}</strong><small>{row.path}</small></span><span className="source-state">{row.state}</span>
-        <button className="button quiet small" disabled={pending} onClick={() => void perform(async () => {
-          await api(`/sources/${row.id}`, { active: !row.active }, "PATCH");
-        })}>{row.active ? "Pause" : "Resume"}</button></div>) : <Empty title="No live sources" text="Add a local path to monitor it." />}
-    </section>
-    <section className="panel source-list">
-      <div className="panel-head"><div><h2>Historical imports</h2><p>{status?.replay.active ? `${status.replay.remaining} of ${status.replay.total} events remaining` : "Replays preserve recorded event times."}</p></div>
-        <label className="select-wrap"><select aria-label="Replay speed" value={speed} onChange={event => setSpeed(Number(event.target.value))}>
-          {[1, 5, 10, 25, 100].map(value => <option key={value} value={value}>{value} events/s</option>)}</select><ChevronDown size={14} /></label></div>
-      {imports.length ? imports.map(row => <div className="source-row" key={row.id}><FileText size={18} />
-        <span><strong>{row.label}</strong><small>{dateTime(row.created)}</small></span>
-        <button className="button quiet small" onClick={() => { chooseMode("historical"); explore(); }}>View historical logs</button>
-        <button className="button quiet small" disabled={pending || !!status?.replay.active} onClick={() => void perform(async () => {
-          await api("/replay", { source_id: row.id, speed }); chooseMode("replay"); setMessage("Replay started.");
-        })}><Play size={14} /> Replay</button>
-      </div>) : <Empty title="No historical imports" text="Import a log file to analyze or replay it." />}
-    </section>
-  </>;
-}
-
-export function EvaluationView() {
-  const { data, error } = useRemote<Evaluation>("/evaluation");
-  const ml = data?.ml, rag = data?.rag, system = data?.system;
-  return <>
-    <PageTitle title="Evaluation" text="Measured model quality, retrieval relevance, and local processing performance." />
-    {error && <ErrorLine message={error} />}
-    {!data && !error && <Loading />}
-    {data && <>
-      <section className="panel evaluation-panel">
-        <div className="panel-head"><div><h2>Anomaly detection benchmark</h2><p>{ml?.dataset ?? "Held-out log classification"}</p></div></div>
-        {ml ? <>
-          <div className="padded"><p>{ml.scope}</p><div className="partition-list">{Object.entries(ml.partitions).map(([key, value]) =>
-            <span key={key}><strong>{number(value.blocks)}</strong> {key} blocks <small>{value.anomalies} labelled anomalies</small></span>)}</div></div>
-          <div className="table-scroll"><table className="eval-table"><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>False-positive rate</th><th>Inference</th></tr></thead>
-            <tbody>{Object.entries(ml.models).map(([name, value]) => <tr key={name} className={name === ml.selected_on_validation ? "winner" : ""}>
-              <th>{name}{name === ml.selected_on_validation && <small>Selected on validation</small>}</th>
-              <td>{percent(value.test.precision)}</td><td>{percent(value.test.recall)}</td><td>{value.test.f1.toFixed(3)}</td>
-              <td>{(value.test.false_positive_rate * 100).toFixed(3)}%</td><td>{value.test_inference_ms} ms</td>
-            </tr>)}</tbody></table></div>
-          <details className="padded result-details"><summary>Held-out confusion matrices and error profiles</summary>
-            <div className="matrix-list">{Object.entries(ml.models).map(([name, value]) => <p key={name}><strong>{name}</strong> {JSON.stringify(value.test.confusion_matrix)}</p>)}</div>
-            <p className="muted">Rows are actual classes. Columns are predicted classes. Normal precedes anomaly.</p>
-            <pre>{JSON.stringify(ml.test_error_profiles, null, 2)}</pre></details>
-        </> : <Empty title="Benchmark has not been run" text="Generate the comparison with the evaluation script." />}
-      </section>
-      <div className="evaluation-grid">
-        <section className="panel evaluation-panel">
-          <div className="panel-head"><div><h2>Retrieval quality</h2><p>{rag ? `${rag.queries} labelled troubleshooting queries` : "Runbook relevance and ranking"}</p></div></div>
-          {rag ? <><div className="table-scroll"><table className="eval-table"><thead><tr><th>Method</th><th>Recall@3</th><th>MRR</th><th>nDCG@3</th></tr></thead>
-            <tbody>{Object.entries(rag.retrieval).map(([name, value]) => <tr key={name}><th>{name}</th><td>{value.recall_at_3.toFixed(3)}</td><td>{value.mrr.toFixed(3)}</td><td>{value.ndcg_at_3.toFixed(3)}</td></tr>)}</tbody></table></div>
-            {rag.llm && <div className="padded"><h3>Local explanation checks</h3>
-              {Object.entries(rag.llm).map(([label, value]) => <p key={label}><strong>{label}</strong> · {value.valid_citations}/{value.cases} valid citations · {value.expected_concept}/{value.cases} expected concept</p>)}</div>}</>
-            : <Empty title="No retrieval results" text="Run the local retrieval evaluation to populate this table." />}
-        </section>
-        <section className="panel evaluation-panel">
-          <div className="panel-head"><div><h2>Processing performance</h2><p>Measured on this project's test workload</p></div></div>
-          {system ? <dl className="measurements">{Object.entries(system.measurements).map(([key, value]) =>
-            <div key={key}><dt>{key.replaceAll("_", " ")}</dt><dd>{number(value)} <small>{system.unit_notes[key]}</small></dd></div>)}</dl>
-            : <Empty title="No performance run yet" text="Run the operational benchmark to measure the local pipeline." />}
-        </section>
-      </div>
-    </>}
   </>;
 }

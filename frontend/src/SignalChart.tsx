@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Activity, ChartNoAxesCombined } from "lucide-react";
 import { type Bucket, shortTime } from "./api";
 
 type Series = "logs" | "errors" | "anomalies";
-const lines: { key: Series; name: string; color: string }[] = [
-  { key: "logs", name: "Log volume", color: "#477c66" },
-  { key: "errors", name: "Errors", color: "#bf654e" },
-  { key: "anomalies", name: "Anomalies", color: "#726caa" },
+const seriesDefinitions: { key: Series; name: string; color: string }[] = [
+  { key: "logs", name: "Log volume", color: "#218c83" },
+  { key: "errors", name: "Errors", color: "#be6848" },
+  { key: "anomalies", name: "Anomalies", color: "#7255ae" },
 ];
+const height = 240;
+const margin = { left: 41, right: 17, top: 16, bottom: 36 };
 
 export function SignalChart({ points, widthSeconds, openEvents }: {
   points: Bucket[]; widthSeconds: number; openEvents: (start: number, end: number) => void;
@@ -17,21 +18,20 @@ export function SignalChart({ points, widthSeconds, openEvents }: {
   const [width, setWidth] = useState(640);
   const [series, setSeries] = useState<Series[]>(["logs", "errors", "anomalies"]);
   const [at, setAt] = useState<number | null>(null);
-  const height = 234;
-  const margin = { left: 36, right: 17, top: 17, bottom: 28 };
+  const selected = seriesDefinitions.filter(line => series.includes(line.key));
   const plot = Math.max(10, width - margin.left - margin.right);
-  const firstMax = Math.max(4, ...points.flatMap(point => series.map(name => point[name])));
-  const quantum = 10 ** Math.floor(Math.log10(firstMax / 4));
-  const step = Math.ceil(firstMax / 4 / quantum) * quantum;
-  const max = step * 4;
-  const x = (index: number) => margin.left + plot * index / Math.max(1, points.length - 1);
-  const y = (value: number) => height - margin.bottom - (height - margin.top - margin.bottom) * value / max;
+  const bin = plot / Math.max(points.length, 1);
+  const maximum = Math.max(4, ...points.flatMap(point => series.map(name => point[name])));
+  const power = 10 ** Math.floor(Math.log10(maximum / 4));
+  const step = Math.ceil(maximum / 4 / power) * power;
+  const bottom = height - margin.bottom;
+  const x = (index: number) => margin.left + (index + 0.5) * bin;
 
   useEffect(() => {
     if (!viewport.current) return;
-    const measure = new ResizeObserver(entries => setWidth(entries[0].contentRect.width));
-    measure.observe(viewport.current);
-    return () => measure.disconnect();
+    const observer = new ResizeObserver(entries => setWidth(entries[0].contentRect.width));
+    observer.observe(viewport.current);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -44,91 +44,86 @@ export function SignalChart({ points, widthSeconds, openEvents }: {
     ctx.scale(ratio, ratio);
     ctx.font = "11px Manrope Variable, sans-serif";
     ctx.textBaseline = "middle";
+    const y = (value: number) => bottom - (bottom - margin.top) * value / (4 * step);
     for (let index = 0; index <= 4; index++) {
       const level = index * step;
-      ctx.strokeStyle = "#e7e9e0";
-      ctx.fillStyle = "#737e73";
+      const gridY = Math.round(y(level)) + 0.5;
+      ctx.strokeStyle = index === 0 ? "#c9d4de" : "#e5ebf0";
+      ctx.fillStyle = "#657887";
       ctx.beginPath();
-      ctx.moveTo(margin.left, y(level));
-      ctx.lineTo(width - margin.right, y(level));
+      ctx.moveTo(margin.left, gridY);
+      ctx.lineTo(width - margin.right, gridY);
       ctx.stroke();
       ctx.textAlign = "right";
-      ctx.fillText(level.toLocaleString(), margin.left - 9, y(level));
+      ctx.fillText(level.toLocaleString(), margin.left - 9, gridY);
     }
-    if (points.length === 0) return;
-    ctx.fillStyle = "#737e73";
-    ctx.textAlign = "center";
-    const labels = width < 380 ? [0, 10, 20, 29] : [0, 6, 12, 18, 24, 29];
-    labels.filter(index => index < points.length)
-      .forEach(index => ctx.fillText(shortTime(points[index].ts), x(index), height - 9));
-    for (const line of lines.filter(item => series.includes(item.key))) {
-      if (line.key === "logs") {
-        ctx.beginPath();
-        ctx.moveTo(x(0), y(0));
-        points.forEach((point, index) => ctx.lineTo(x(index), y(point.logs)));
-        ctx.lineTo(x(points.length - 1), y(0));
-        ctx.closePath();
-        ctx.fillStyle = "#e0ebe0";
-        ctx.fill();
-      }
-      ctx.beginPath();
-      points.forEach((point, index) => index === 0
-        ? ctx.moveTo(x(index), y(point[line.key])) : ctx.lineTo(x(index), y(point[line.key])));
-      ctx.lineWidth = line.key === "logs" ? 2.4 : 1.7;
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = line.color;
-      ctx.stroke();
-    }
+    if (!points.length) return;
     if (at !== null && points[at]) {
-      ctx.strokeStyle = "#708075";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(x(at), margin.top);
-      ctx.lineTo(x(at), y(0));
-      ctx.stroke();
-      ctx.setLineDash([]);
-      for (const line of lines.filter(item => series.includes(item.key))) {
-        ctx.beginPath();
-        ctx.arc(x(at), y(points[at][line.key]), 3.6, 0, 2 * Math.PI);
-        ctx.fillStyle = line.color;
-        ctx.fill();
+      ctx.fillStyle = "#eaf2f5";
+      ctx.fillRect(x(at) - bin / 2, margin.top, bin, bottom - margin.top);
+    }
+    const columns = seriesDefinitions.filter(line => series.includes(line.key));
+    const barWidth = Math.max(1, Math.min(11, bin * 0.7 / Math.max(columns.length, 1)));
+    for (const [index, point] of points.entries()) {
+      for (const [offset, column] of columns.entries()) {
+        if (!point[column.key]) continue;
+        ctx.fillStyle = column.color;
+        const left = x(index) + (offset - columns.length / 2) * barWidth;
+        ctx.fillRect(left, y(point[column.key]), Math.max(1, barWidth - 1), bottom - y(point[column.key]));
       }
     }
-  }, [at, points, series, width, max, step]);
+    ctx.fillStyle = "#657887";
+    ctx.textAlign = "center";
+    const interval = width < 420 ? 10 : 6;
+    points.forEach((point, index) => {
+      if (index % interval === 0 || index === points.length - 1) {
+        ctx.fillText(shortTime(point.ts), x(index), bottom + 16);
+      }
+    });
+  }, [at, bin, bottom, points, series, step, width]);
 
   const active = at === null ? null : points[at];
+  function indexAt(clientX: number, node: HTMLCanvasElement) {
+    const offset = clientX - node.getBoundingClientRect().left;
+    return Math.max(0, Math.min(points.length - 1, Math.floor((offset - margin.left) / bin)));
+  }
+  function openAt(index: number) {
+    const point = points[index];
+    if (point) openEvents(point.ts, point.ts + widthSeconds);
+  }
+
   return <section className="panel signal-panel">
     <div className="panel-head">
-      <div><h2><Activity size={18} /> Signal activity</h2><p>Events per {widthSeconds >= 60 ? widthSeconds / 60 + " min" : widthSeconds + " sec"}</p></div>
+      <div className="chart-heading"><h2>Signal activity</h2><span>Events per {widthSeconds >= 60 ? widthSeconds / 60 + " min" : widthSeconds + " sec"}</span></div>
       <div className="chart-legend">
-        {lines.map(line => <button key={line.key} aria-pressed={series.includes(line.key)}
+        {seriesDefinitions.map(line => <button key={line.key} aria-pressed={series.includes(line.key)}
           onClick={() => setSeries(value => value.includes(line.key) ? value.filter(key => key !== line.key) : [...value, line.key])}>
           <span style={{ background: line.color }} />{line.name}</button>)}
       </div>
     </div>
     <div className="chart" ref={viewport}>
-      <canvas ref={canvas} style={{ height }} tabIndex={0} role="img"
-        aria-label="Timeline of log volume, errors and anomalies. Use arrow keys to inspect a time bin and Enter to open its logs."
+      <canvas ref={canvas} style={{ height }} tabIndex={0} role="button"
+        aria-label="Signal timeline. Use arrow keys to select a time bin and Enter to open its logs."
         onPointerMove={event => {
-          const offset = event.clientX - event.currentTarget.getBoundingClientRect().left;
-          setAt(Math.max(0, Math.min(points.length - 1, Math.round((offset - margin.left) / plot * (points.length - 1)))));
+          if (points.length) setAt(indexAt(event.clientX, event.currentTarget));
         }}
         onPointerLeave={() => setAt(null)} onBlur={() => setAt(null)}
-        onClick={() => { if (active) openEvents(active.ts, active.ts + widthSeconds); }}
+        onClick={event => openAt(event.detail ? indexAt(event.clientX, event.currentTarget) : at ?? points.length - 1)}
         onKeyDown={event => {
+          if (!points.length) return;
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();
-            setAt(value => Math.max(0, Math.min(points.length - 1, (value ?? 0) + (event.key === "ArrowRight" ? 1 : -1))));
-          } else if (event.key === "Enter" && active) {
-            openEvents(active.ts, active.ts + widthSeconds);
+            setAt(value => value === null ? points.length - 1 :
+              Math.max(0, Math.min(points.length - 1, value + (event.key === "ArrowRight" ? 1 : -1))));
+          } else if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openAt(at ?? points.length - 1);
           }
         }} />
-      {!points.some(point => point.logs) && <div className="chart-empty"><ChartNoAxesCombined size={20} /><span>No events in this window</span></div>}
-      {active && at !== null && <div className="chart-tooltip" aria-live="polite" style={{ left: Math.max(0, Math.min(x(at) + 12, width - 155)) }}>
+      {!points.some(point => point.logs) && <div className="chart-empty">No events in this window</div>}
+      {active && at !== null && <div className="chart-tooltip" aria-live="polite" style={{ left: Math.max(0, Math.min(x(at) + 9, width - 148)) }}>
         <strong>{shortTime(active.ts)}</strong>
-        <span>{active.logs} logs · {active.errors} errors</span>
-        <span>{active.anomalies} anomalies</span>
+        {selected.map(item => <span key={item.key}>{item.name} <b>{active[item.key]}</b></span>)}
       </div>}
     </div>
   </section>;

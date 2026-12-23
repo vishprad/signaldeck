@@ -1,0 +1,1354 @@
+{
+  "controlled": {
+    "events": 389,
+    "statistical_anomaly_labels": 71,
+    "declared_error_labels": 18,
+    "statistical_anomaly": {
+      "true_positives": 71,
+      "false_positives": 0,
+      "misses": 0,
+      "true_negatives": 318,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "declared_error": {
+      "true_positives": 18,
+      "false_positives": 0,
+      "misses": 0,
+      "true_negatives": 371,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "incorrect_merges_pairs": 0,
+    "cross_source_merge_pairs": 0,
+    "incorrect_splits_pairs": 0,
+    "unlinked_expected_events": 0,
+    "unexpected_linked_events": 0,
+    "profiles": {
+      "api": {
+        "true_positives": 64,
+        "false_positives": 0,
+        "misses": 0,
+        "true_negatives": 96,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "batch": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "misses": 0,
+        "true_negatives": 115,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0
+      },
+      "checkout-east": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "misses": 0,
+        "true_negatives": 3,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0
+      },
+      "checkout-west": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "misses": 0,
+        "true_negatives": 3,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0
+      },
+      "worker": {
+        "true_positives": 7,
+        "false_positives": 0,
+        "misses": 0,
+        "true_negatives": 101,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      }
+    }
+  },
+  "mixed_incidents": {
+    "events": 14,
+    "statistical_anomaly_labels": 0,
+    "declared_error_labels": 14,
+    "statistical_anomaly": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "misses": 0,
+      "true_negatives": 14,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "false_positive_rate": 0.0
+    },
+    "declared_error": {
+      "true_positives": 14,
+      "false_positives": 0,
+      "misses": 0,
+      "true_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null
+    },
+    "incorrect_merges_pairs": 0,
+    "cross_source_merge_pairs": 0,
+    "incorrect_splits_pairs": 0,
+    "unlinked_expected_events": 0,
+    "unexpected_linked_events": 0,
+    "profiles": {
+      "mixed": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "misses": 0,
+        "true_negatives": 14,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0
+      }
+    }
+  },
+  "bgl": {
+    "raw": {
+      "records": 2000,
+      "external_alert_labels": 143,
+      "source_declared_errors_vs_alert_tags": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "misses": 143,
+        "true_negatives": 1857,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      },
+      "statistical_flags_vs_alert_tags": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "misses": 143,
+        "true_negatives": 1857,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      },
+      "finding_counts": {
+        "uncertain": 1998,
+        "diagnostic": 2
+      }
+    },
+    "label-free JSON": {
+      "records": 2000,
+      "external_alert_labels": 143,
+      "source_declared_errors_vs_alert_tags": {
+        "true_positives": 143,
+        "false_positives": 245,
+        "misses": 0,
+        "true_negatives": 1612,
+        "precision": 0.36855670103092786,
+        "recall": 1.0,
+        "f1": 0.5386064030131826,
+        "false_positive_rate": 0.13193322563274099
+      },
+      "statistical_flags_vs_alert_tags": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "misses": 143,
+        "true_negatives": 1857,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0
+      },
+      "finding_counts": {
+        "normal": 1605,
+        "known error": 388,
+        "uncertain": 7
+      }
+    }
+  },
+  "hadoop": {
+    "jobs": 55,
+    "externally_labelled_fault_runs": 44,
+    "records": 180896,
+    "logs_with_structured_duration": 0,
+    "labels_without_ingested_logs": [],
+    "declared_error_signals": {
+      "true_positives": 19,
+      "false_positives": 2,
+      "misses": 25,
+      "true_negatives": 9,
+      "precision": 0.9047619047619048,
+      "recall": 0.4318181818181818,
+      "f1": 0.5846153846153846,
+      "false_positive_rate": 0.18181818181818182
+    },
+    "statistical_signals": {
+      "true_positives": 8,
+      "false_positives": 1,
+      "misses": 36,
+      "true_negatives": 10,
+      "precision": 0.8888888888888888,
+      "recall": 0.18181818181818182,
+      "f1": 0.3018867924528302,
+      "false_positive_rate": 0.09090909090909091
+    },
+    "diagnostic_signals": {
+      "true_positives": 23,
+      "false_positives": 2,
+      "misses": 21,
+      "true_negatives": 9,
+      "precision": 0.92,
+      "recall": 0.5227272727272727,
+      "f1": 0.6666666666666666,
+      "false_positive_rate": 0.18181818181818182
+    },
+    "any_observed_signal": {
+      "true_positives": 31,
+      "false_positives": 3,
+      "misses": 13,
+      "true_negatives": 8,
+      "precision": 0.9117647058823529,
+      "recall": 0.7045454545454546,
+      "f1": 0.7948717948717948,
+      "false_positive_rate": 0.2727272727272727
+    },
+    "by_fault": {
+      "Disk full": {
+        "jobs": 9,
+        "errors": 6,
+        "anomalies": 0,
+        "diagnostic_messages": 3
+      },
+      "Machine down": {
+        "jobs": 28,
+        "errors": 10,
+        "anomalies": 3,
+        "diagnostic_messages": 16
+      },
+      "Network disconnection": {
+        "jobs": 7,
+        "errors": 3,
+        "anomalies": 5,
+        "diagnostic_messages": 4
+      },
+      "Normal": {
+        "jobs": 11,
+        "errors": 2,
+        "anomalies": 1,
+        "diagnostic_messages": 2
+      }
+    },
+    "fault_runs_without_selected_signals": [
+      "application_1445062781478_0014",
+      "application_1445062781478_0020",
+      "application_1445076437777_0001",
+      "application_1445087491445_0006",
+      "application_1445087491445_0008",
+      "application_1445094324383_0001",
+      "application_1445175094696_0001",
+      "application_1445175094696_0002",
+      "application_1445182159119_0001",
+      "application_1445182159119_0005",
+      "application_1445182159119_0011",
+      "application_1445182159119_0017",
+      "application_1445182159119_0019"
+    ],
+    "fault_run_observability": {
+      "matching_succeeded_history_filename": 37,
+      "matching_failed_or_killed_history_filename": 0,
+      "signal_free_with_succeeded_history_filename": 12,
+      "signal_free_with_excluded_nonzero_exit": 12
+    },
+    "details": {
+      "application_1445062781478_0011": {
+        "application": "PageRank",
+        "injected_fault": "Normal",
+        "records": 2045,
+        "unparsed_nonempty_lines": 64,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 24,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 42,
+        "containers": 14,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445062781478_0012": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 3800,
+        "unparsed_nonempty_lines": 118,
+        "diagnostic_messages": 4,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 24,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 4
+        },
+        "logger_count": 42,
+        "containers": 18,
+        "errors": 1,
+        "anomalies": 1
+      },
+      "application_1445062781478_0013": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 3840,
+        "unparsed_nonempty_lines": 373,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 42,
+        "containers": 27,
+        "errors": 3,
+        "anomalies": 0
+      },
+      "application_1445062781478_0014": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 2809,
+        "unparsed_nonempty_lines": 78,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 43,
+        "containers": 15,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445062781478_0015": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 2735,
+        "unparsed_nonempty_lines": 86,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 42,
+        "containers": 15,
+        "errors": 1,
+        "anomalies": 0
+      },
+      "application_1445062781478_0016": {
+        "application": "PageRank",
+        "injected_fault": "Normal",
+        "records": 2121,
+        "unparsed_nonempty_lines": 62,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 26,
+        "matching_job_history_states": [],
+        "diagnostic_categories": {},
+        "logger_count": 40,
+        "containers": 15,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445062781478_0017": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 8098,
+        "unparsed_nonempty_lines": 120,
+        "diagnostic_messages": 6,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 24,
+        "matching_job_history_states": [],
+        "diagnostic_categories": {
+          "operation timeout": 3,
+          "worker loss": 3
+        },
+        "logger_count": 41,
+        "containers": 17,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445062781478_0018": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 3992,
+        "unparsed_nonempty_lines": 188,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 30,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 42,
+        "containers": 23,
+        "errors": 2,
+        "anomalies": 0
+      },
+      "application_1445062781478_0019": {
+        "application": "PageRank",
+        "injected_fault": "Normal",
+        "records": 2075,
+        "unparsed_nonempty_lines": 72,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 26,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 15,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445062781478_0020": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 2118,
+        "unparsed_nonempty_lines": 86,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 16,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445076437777_0001": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 3123,
+        "unparsed_nonempty_lines": 276,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 0,
+        "matching_job_history_states": [],
+        "diagnostic_categories": {},
+        "logger_count": 40,
+        "containers": 21,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445076437777_0002": {
+        "application": "PageRank",
+        "injected_fault": "Normal",
+        "records": 1841,
+        "unparsed_nonempty_lines": 46,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 24,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 14,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445076437777_0003": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 2913,
+        "unparsed_nonempty_lines": 108,
+        "diagnostic_messages": 1,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 30,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 1
+        },
+        "logger_count": 42,
+        "containers": 17,
+        "errors": 2,
+        "anomalies": 0
+      },
+      "application_1445076437777_0004": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 2196,
+        "unparsed_nonempty_lines": 46,
+        "diagnostic_messages": 3,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 22,
+        "matching_job_history_states": [],
+        "diagnostic_categories": {
+          "operation timeout": 1,
+          "worker loss": 2
+        },
+        "logger_count": 35,
+        "containers": 13,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445076437777_0005": {
+        "application": "PageRank",
+        "injected_fault": "Normal",
+        "records": 2251,
+        "unparsed_nonempty_lines": 142,
+        "diagnostic_messages": 1,
+        "excluded_lines_with_diagnostics": 2,
+        "excluded_lines_with_nonzero_exit": 26,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "connection failure": 1
+        },
+        "logger_count": 43,
+        "containers": 15,
+        "errors": 1,
+        "anomalies": 0
+      },
+      "application_1445087491445_0001": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 4036,
+        "unparsed_nonempty_lines": 150,
+        "diagnostic_messages": 2,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 46,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 2
+        },
+        "logger_count": 42,
+        "containers": 24,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445087491445_0002": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 4613,
+        "unparsed_nonempty_lines": 1399,
+        "diagnostic_messages": 5,
+        "excluded_lines_with_diagnostics": 59,
+        "excluded_lines_with_nonzero_exit": 32,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 4,
+          "operation timeout": 1
+        },
+        "logger_count": 44,
+        "containers": 24,
+        "errors": 6,
+        "anomalies": 3
+      },
+      "application_1445087491445_0003": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 4388,
+        "unparsed_nonempty_lines": 156,
+        "diagnostic_messages": 1,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 44,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 1
+        },
+        "logger_count": 42,
+        "containers": 24,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445087491445_0004": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 5446,
+        "unparsed_nonempty_lines": 240,
+        "diagnostic_messages": 13,
+        "excluded_lines_with_diagnostics": 1,
+        "excluded_lines_with_nonzero_exit": 36,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 12,
+          "connection failure": 1
+        },
+        "logger_count": 42,
+        "containers": 31,
+        "errors": 3,
+        "anomalies": 3
+      },
+      "application_1445087491445_0005": {
+        "application": "WordCount",
+        "injected_fault": "Normal",
+        "records": 3666,
+        "unparsed_nonempty_lines": 312,
+        "diagnostic_messages": 10,
+        "excluded_lines_with_diagnostics": 4,
+        "excluded_lines_with_nonzero_exit": 36,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 8,
+          "connection failure": 2
+        },
+        "logger_count": 43,
+        "containers": 28,
+        "errors": 0,
+        "anomalies": 5
+      },
+      "application_1445087491445_0006": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 2284,
+        "unparsed_nonempty_lines": 61,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 20,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 43,
+        "containers": 14,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445087491445_0007": {
+        "application": "WordCount",
+        "injected_fault": "Normal",
+        "records": 1960,
+        "unparsed_nonempty_lines": 87,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 20,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 42,
+        "containers": 14,
+        "errors": 1,
+        "anomalies": 0
+      },
+      "application_1445087491445_0008": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 2551,
+        "unparsed_nonempty_lines": 79,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 22,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 43,
+        "containers": 15,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445087491445_0009": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 2596,
+        "unparsed_nonempty_lines": 112,
+        "diagnostic_messages": 6,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [],
+        "diagnostic_categories": {
+          "worker loss": 5,
+          "operation timeout": 1
+        },
+        "logger_count": 41,
+        "containers": 19,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445087491445_0010": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 3177,
+        "unparsed_nonempty_lines": 128,
+        "diagnostic_messages": 10,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 30,
+        "matching_job_history_states": [],
+        "diagnostic_categories": {
+          "worker loss": 9,
+          "operation timeout": 1
+        },
+        "logger_count": 42,
+        "containers": 22,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445094324383_0001": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 2133,
+        "unparsed_nonempty_lines": 44,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 22,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 13,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445094324383_0002": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 3034,
+        "unparsed_nonempty_lines": 54,
+        "diagnostic_messages": 2,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 20,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 2
+        },
+        "logger_count": 41,
+        "containers": 14,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445094324383_0003": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 3015,
+        "unparsed_nonempty_lines": 111,
+        "diagnostic_messages": 2,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 30,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 2
+        },
+        "logger_count": 41,
+        "containers": 18,
+        "errors": 1,
+        "anomalies": 0
+      },
+      "application_1445094324383_0004": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 3838,
+        "unparsed_nonempty_lines": 120,
+        "diagnostic_messages": 3,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 26,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 3
+        },
+        "logger_count": 41,
+        "containers": 19,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445094324383_0005": {
+        "application": "WordCount",
+        "injected_fault": "Machine down",
+        "records": 4582,
+        "unparsed_nonempty_lines": 140,
+        "diagnostic_messages": 13,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 34,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 13
+        },
+        "logger_count": 41,
+        "containers": 23,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445144423722_0020": {
+        "application": "PageRank",
+        "injected_fault": "Network disconnection",
+        "records": 7930,
+        "unparsed_nonempty_lines": 55631,
+        "diagnostic_messages": 16,
+        "excluded_lines_with_diagnostics": 2813,
+        "excluded_lines_with_nonzero_exit": 34,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "connection failure": 16
+        },
+        "logger_count": 48,
+        "containers": 30,
+        "errors": 156,
+        "anomalies": 51
+      },
+      "application_1445144423722_0021": {
+        "application": "PageRank",
+        "injected_fault": "Normal",
+        "records": 1748,
+        "unparsed_nonempty_lines": 48,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 24,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 42,
+        "containers": 13,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445144423722_0022": {
+        "application": "PageRank",
+        "injected_fault": "Network disconnection",
+        "records": 3098,
+        "unparsed_nonempty_lines": 508,
+        "diagnostic_messages": 6,
+        "excluded_lines_with_diagnostics": 4,
+        "excluded_lines_with_nonzero_exit": 26,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 2,
+          "connection failure": 4
+        },
+        "logger_count": 43,
+        "containers": 17,
+        "errors": 0,
+        "anomalies": 1
+      },
+      "application_1445144423722_0023": {
+        "application": "PageRank",
+        "injected_fault": "Network disconnection",
+        "records": 7075,
+        "unparsed_nonempty_lines": 55464,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 2833,
+        "excluded_lines_with_nonzero_exit": 30,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 47,
+        "containers": 22,
+        "errors": 164,
+        "anomalies": 50
+      },
+      "application_1445144423722_0024": {
+        "application": "PageRank",
+        "injected_fault": "Normal",
+        "records": 2982,
+        "unparsed_nonempty_lines": 48,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 26,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 13,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445175094696_0001": {
+        "application": "WordCount",
+        "injected_fault": "Network disconnection",
+        "records": 2635,
+        "unparsed_nonempty_lines": 98,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 30,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 42,
+        "containers": 16,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445175094696_0002": {
+        "application": "WordCount",
+        "injected_fault": "Network disconnection",
+        "records": 2739,
+        "unparsed_nonempty_lines": 108,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 42,
+        "containers": 17,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445175094696_0003": {
+        "application": "WordCount",
+        "injected_fault": "Network disconnection",
+        "records": 8304,
+        "unparsed_nonempty_lines": 92328,
+        "diagnostic_messages": 4,
+        "excluded_lines_with_diagnostics": 4943,
+        "excluded_lines_with_nonzero_exit": 22,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "connection failure": 3,
+          "worker loss": 1
+        },
+        "logger_count": 47,
+        "containers": 19,
+        "errors": 174,
+        "anomalies": 50
+      },
+      "application_1445175094696_0004": {
+        "application": "WordCount",
+        "injected_fault": "Network disconnection",
+        "records": 963,
+        "unparsed_nonempty_lines": 939,
+        "diagnostic_messages": 10,
+        "excluded_lines_with_diagnostics": 16,
+        "excluded_lines_with_nonzero_exit": 0,
+        "matching_job_history_states": [],
+        "diagnostic_categories": {
+          "connection failure": 10
+        },
+        "logger_count": 18,
+        "containers": 15,
+        "errors": 0,
+        "anomalies": 3
+      },
+      "application_1445175094696_0005": {
+        "application": "WordCount",
+        "injected_fault": "Normal",
+        "records": 1882,
+        "unparsed_nonempty_lines": 44,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 22,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 13,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445182159119_0001": {
+        "application": "WordCount",
+        "injected_fault": "Disk full",
+        "records": 1699,
+        "unparsed_nonempty_lines": 28,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 18,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 12,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445182159119_0002": {
+        "application": "WordCount",
+        "injected_fault": "Disk full",
+        "records": 3533,
+        "unparsed_nonempty_lines": 183,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 34,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 22,
+        "errors": 1,
+        "anomalies": 0
+      },
+      "application_1445182159119_0003": {
+        "application": "WordCount",
+        "injected_fault": "Disk full",
+        "records": 3491,
+        "unparsed_nonempty_lines": 198,
+        "diagnostic_messages": 1,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 1
+        },
+        "logger_count": 41,
+        "containers": 18,
+        "errors": 2,
+        "anomalies": 0
+      },
+      "application_1445182159119_0004": {
+        "application": "WordCount",
+        "injected_fault": "Disk full",
+        "records": 3561,
+        "unparsed_nonempty_lines": 269,
+        "diagnostic_messages": 1,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 24,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 1
+        },
+        "logger_count": 41,
+        "containers": 17,
+        "errors": 7,
+        "anomalies": 0
+      },
+      "application_1445182159119_0005": {
+        "application": "WordCount",
+        "injected_fault": "Disk full",
+        "records": 1696,
+        "unparsed_nonempty_lines": 42,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 20,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 12,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445182159119_0011": {
+        "application": "PageRank",
+        "injected_fault": "Disk full",
+        "records": 2885,
+        "unparsed_nonempty_lines": 102,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 32,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 17,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445182159119_0012": {
+        "application": "PageRank",
+        "injected_fault": "Normal",
+        "records": 1745,
+        "unparsed_nonempty_lines": 44,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 22,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 13,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445182159119_0013": {
+        "application": "PageRank",
+        "injected_fault": "Disk full",
+        "records": 2692,
+        "unparsed_nonempty_lines": 74,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 15,
+        "errors": 1,
+        "anomalies": 0
+      },
+      "application_1445182159119_0014": {
+        "application": "PageRank",
+        "injected_fault": "Disk full",
+        "records": 3755,
+        "unparsed_nonempty_lines": 237,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 20,
+        "errors": 3,
+        "anomalies": 0
+      },
+      "application_1445182159119_0015": {
+        "application": "PageRank",
+        "injected_fault": "Disk full",
+        "records": 2890,
+        "unparsed_nonempty_lines": 444,
+        "diagnostic_messages": 1,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 26,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "worker loss": 1
+        },
+        "logger_count": 41,
+        "containers": 19,
+        "errors": 6,
+        "anomalies": 0
+      },
+      "application_1445182159119_0016": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 4657,
+        "unparsed_nonempty_lines": 97,
+        "diagnostic_messages": 4,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 24,
+        "matching_job_history_states": [],
+        "diagnostic_categories": {
+          "operation timeout": 1,
+          "worker loss": 3
+        },
+        "logger_count": 35,
+        "containers": 16,
+        "errors": 2,
+        "anomalies": 0
+      },
+      "application_1445182159119_0017": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 1788,
+        "unparsed_nonempty_lines": 56,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 22,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 41,
+        "containers": 14,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445182159119_0018": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 3890,
+        "unparsed_nonempty_lines": 152,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 28,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 43,
+        "containers": 20,
+        "errors": 1,
+        "anomalies": 0
+      },
+      "application_1445182159119_0019": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 2677,
+        "unparsed_nonempty_lines": 139,
+        "diagnostic_messages": 0,
+        "excluded_lines_with_diagnostics": 0,
+        "excluded_lines_with_nonzero_exit": 26,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {},
+        "logger_count": 43,
+        "containers": 18,
+        "errors": 0,
+        "anomalies": 0
+      },
+      "application_1445182159119_0020": {
+        "application": "PageRank",
+        "injected_fault": "Machine down",
+        "records": 3305,
+        "unparsed_nonempty_lines": 198,
+        "diagnostic_messages": 3,
+        "excluded_lines_with_diagnostics": 6,
+        "excluded_lines_with_nonzero_exit": 16,
+        "matching_job_history_states": [
+          "SUCCEEDED"
+        ],
+        "diagnostic_categories": {
+          "connection failure": 3
+        },
+        "logger_count": 43,
+        "containers": 13,
+        "errors": 0,
+        "anomalies": 0
+      }
+    },
+    "unit": "Job with one or more signals. Labels describe fault injection, without verifying terminal job failure."
+  },
+  "openstack": {
+    "instances": 1875,
+    "labelled_fault_instances": 4,
+    "missing_labelled_instances": [],
+    "records": 50494,
+    "fault_instance_observability": [
+      {
+        "records": 27,
+        "duration_records": 2,
+        "source_severities": {
+          "INFO": 27
+        },
+        "http_statuses": {
+          "200": 1,
+          "204": 1
+        }
+      },
+      {
+        "records": 27,
+        "duration_records": 2,
+        "source_severities": {
+          "INFO": 27
+        },
+        "http_statuses": {
+          "200": 1,
+          "204": 1
+        }
+      },
+      {
+        "records": 27,
+        "duration_records": 2,
+        "source_severities": {
+          "INFO": 27
+        },
+        "http_statuses": {
+          "200": 1,
+          "204": 1
+        }
+      },
+      {
+        "records": 27,
+        "duration_records": 2,
+        "source_severities": {
+          "INFO": 27
+        },
+        "http_statuses": {
+          "200": 1,
+          "204": 1
+        }
+      }
+    ],
+    "declared_error_signals": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "misses": 4,
+      "true_negatives": 1871,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0
+    },
+    "statistical_signals": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "misses": 4,
+      "true_negatives": 1871,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0
+    },
+    "diagnostic_signals": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "misses": 4,
+      "true_negatives": 1871,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0
+    },
+    "any_observed_signal": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "misses": 4,
+      "true_negatives": 1871,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0
+    },
+    "unit": "Whole UUID-linked instance stream from normal files or explicitly labelled abnormal VMs."
+  }
+}

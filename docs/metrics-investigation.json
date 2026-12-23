@@ -1,0 +1,1863 @@
+{
+  "models": {
+    "model": "llama3.2:latest",
+    "embedding_model": "all-minilm:latest",
+    "generation": true,
+    "embeddings": true,
+    "embedding_digest": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef"
+  },
+  "retrieval": {
+    "keyword": {
+      "cases": 16,
+      "top_one": 15,
+      "top_three": 16,
+      "mean_reciprocal_rank": 0.9688,
+      "details": [
+        {
+          "question": "Database opens on my laptop but the read-only deployment says unable to open file",
+          "expected": "Opening a database file",
+          "rank": 1,
+          "top_three": [
+            "Opening a database file",
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "Our embedded datastore returns busy whenever two writers overlap",
+          "expected": "Lock contention",
+          "rank": 1,
+          "top_three": [
+            "Lock contention",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "Readiness probes are red across all upstream workers and the proxy returns 503",
+          "expected": "Upstream unavailable",
+          "rank": 1,
+          "top_three": [
+            "Upstream unavailable",
+            "Trace an operation across services",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "A caller gets 401 after rotating a credential",
+          "expected": "Rejected credentials",
+          "rank": 1,
+          "top_three": [
+            "Rejected credentials",
+            "Upstream unavailable"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "HTTP succeeds but p95 request duration jumped after rollout",
+          "expected": "Slow requests and gateway timeouts",
+          "rank": 2,
+          "top_three": [
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts",
+            "Lock contention"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "The client decoded a truncated response body and got unexpected end of JSON",
+          "expected": "Malformed response payload",
+          "rank": 1,
+          "top_three": [
+            "Malformed response payload",
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "The outer RuntimeError wraps the original Python exception",
+          "expected": "Interpreting an exception chain",
+          "rank": 1,
+          "top_three": [
+            "Interpreting an exception chain",
+            "Trace an operation across services"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "Find messages belonging to a single distributed operation across services",
+          "expected": "Trace an operation across services",
+          "rank": 1,
+          "top_three": [
+            "Trace an operation across services",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "The development server cannot listen because a process already owns its port",
+          "expected": "Port already in use",
+          "rank": 1,
+          "top_three": [
+            "Port already in use",
+            "Opening a database file"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "A missing file gives unable to open on SQLite startup before the gateway returns 503",
+          "expected": "Opening a database file",
+          "rank": 1,
+          "top_three": [
+            "Opening a database file",
+            "Upstream unavailable",
+            "Lock contention"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "My logs say address already in use when Vite starts",
+          "expected": "Port already in use",
+          "rank": 1,
+          "top_three": [
+            "Port already in use",
+            "Rejected credentials",
+            "Opening a database file"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "Two SQLite transactions leave one stuck on database is locked",
+          "expected": "Lock contention",
+          "rank": 1,
+          "top_three": [
+            "Lock contention",
+            "Opening a database file",
+            "Slow requests and gateway timeouts"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "Malformed payload with unexpected EOF is recorded by the decoder",
+          "expected": "Malformed response payload",
+          "rank": 1,
+          "top_three": [
+            "Malformed response payload"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "A failed login returns HTTP 401 after the session expired",
+          "expected": "Rejected credentials",
+          "rank": 1,
+          "top_three": [
+            "Rejected credentials",
+            "Upstream unavailable",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "Upstream workers restart together and the load balancer sends service unavailable",
+          "expected": "Upstream unavailable",
+          "rank": 1,
+          "top_three": [
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts",
+            "Port already in use"
+          ],
+          "method": "BM25"
+        },
+        {
+          "question": "Which span in the request chain should I examine when requests time out?",
+          "expected": "Slow requests and gateway timeouts",
+          "rank": 1,
+          "top_three": [
+            "Slow requests and gateway timeouts",
+            "Interpreting an exception chain",
+            "Upstream unavailable"
+          ],
+          "method": "BM25"
+        }
+      ]
+    },
+    "vector": {
+      "cases": 16,
+      "top_one": 15,
+      "top_three": 16,
+      "mean_reciprocal_rank": 0.9583,
+      "details": [
+        {
+          "question": "Database opens on my laptop but the read-only deployment says unable to open file",
+          "expected": "Opening a database file",
+          "rank": 1,
+          "top_three": [
+            "Opening a database file",
+            "Lock contention",
+            "Port already in use"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "Our embedded datastore returns busy whenever two writers overlap",
+          "expected": "Lock contention",
+          "rank": 1,
+          "top_three": [
+            "Lock contention",
+            "Malformed response payload",
+            "Opening a database file"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "Readiness probes are red across all upstream workers and the proxy returns 503",
+          "expected": "Upstream unavailable",
+          "rank": 1,
+          "top_three": [
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts",
+            "Rejected credentials"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "A caller gets 401 after rotating a credential",
+          "expected": "Rejected credentials",
+          "rank": 1,
+          "top_three": [
+            "Rejected credentials"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "HTTP succeeds but p95 request duration jumped after rollout",
+          "expected": "Slow requests and gateway timeouts",
+          "rank": 3,
+          "top_three": [
+            "Rejected credentials",
+            "Malformed response payload",
+            "Slow requests and gateway timeouts"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "The client decoded a truncated response body and got unexpected end of JSON",
+          "expected": "Malformed response payload",
+          "rank": 1,
+          "top_three": [
+            "Malformed response payload",
+            "Rejected credentials",
+            "Upstream unavailable"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "The outer RuntimeError wraps the original Python exception",
+          "expected": "Interpreting an exception chain",
+          "rank": 1,
+          "top_three": [
+            "Interpreting an exception chain",
+            "Malformed response payload",
+            "Rejected credentials"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "Find messages belonging to a single distributed operation across services",
+          "expected": "Trace an operation across services",
+          "rank": 1,
+          "top_three": [
+            "Trace an operation across services",
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "The development server cannot listen because a process already owns its port",
+          "expected": "Port already in use",
+          "rank": 1,
+          "top_three": [
+            "Port already in use",
+            "Opening a database file"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "A missing file gives unable to open on SQLite startup before the gateway returns 503",
+          "expected": "Opening a database file",
+          "rank": 1,
+          "top_three": [
+            "Opening a database file",
+            "Lock contention",
+            "Upstream unavailable"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "My logs say address already in use when Vite starts",
+          "expected": "Port already in use",
+          "rank": 1,
+          "top_three": [
+            "Port already in use",
+            "Trace an operation across services",
+            "Opening a database file"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "Two SQLite transactions leave one stuck on database is locked",
+          "expected": "Lock contention",
+          "rank": 1,
+          "top_three": [
+            "Lock contention",
+            "Opening a database file",
+            "Rejected credentials"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "Malformed payload with unexpected EOF is recorded by the decoder",
+          "expected": "Malformed response payload",
+          "rank": 1,
+          "top_three": [
+            "Malformed response payload",
+            "Rejected credentials",
+            "Upstream unavailable"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "A failed login returns HTTP 401 after the session expired",
+          "expected": "Rejected credentials",
+          "rank": 1,
+          "top_three": [
+            "Rejected credentials",
+            "Malformed response payload",
+            "Upstream unavailable"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "Upstream workers restart together and the load balancer sends service unavailable",
+          "expected": "Upstream unavailable",
+          "rank": 1,
+          "top_three": [
+            "Upstream unavailable",
+            "Malformed response payload",
+            "Slow requests and gateway timeouts"
+          ],
+          "method": "MiniLM cosine"
+        },
+        {
+          "question": "Which span in the request chain should I examine when requests time out?",
+          "expected": "Slow requests and gateway timeouts",
+          "rank": 1,
+          "top_three": [
+            "Slow requests and gateway timeouts",
+            "Upstream unavailable",
+            "Rejected credentials"
+          ],
+          "method": "MiniLM cosine"
+        }
+      ]
+    },
+    "hybrid": {
+      "cases": 16,
+      "top_one": 15,
+      "top_three": 16,
+      "mean_reciprocal_rank": 0.9688,
+      "details": [
+        {
+          "question": "Database opens on my laptop but the read-only deployment says unable to open file",
+          "expected": "Opening a database file",
+          "rank": 1,
+          "top_three": [
+            "Opening a database file",
+            "Upstream unavailable",
+            "Lock contention"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "Our embedded datastore returns busy whenever two writers overlap",
+          "expected": "Lock contention",
+          "rank": 1,
+          "top_three": [
+            "Lock contention",
+            "Interpreting an exception chain",
+            "Malformed response payload"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "Readiness probes are red across all upstream workers and the proxy returns 503",
+          "expected": "Upstream unavailable",
+          "rank": 1,
+          "top_three": [
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts",
+            "Trace an operation across services"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "A caller gets 401 after rotating a credential",
+          "expected": "Rejected credentials",
+          "rank": 1,
+          "top_three": [
+            "Rejected credentials",
+            "Upstream unavailable"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "HTTP succeeds but p95 request duration jumped after rollout",
+          "expected": "Slow requests and gateway timeouts",
+          "rank": 2,
+          "top_three": [
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "The client decoded a truncated response body and got unexpected end of JSON",
+          "expected": "Malformed response payload",
+          "rank": 1,
+          "top_three": [
+            "Malformed response payload",
+            "Upstream unavailable",
+            "Rejected credentials"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "The outer RuntimeError wraps the original Python exception",
+          "expected": "Interpreting an exception chain",
+          "rank": 1,
+          "top_three": [
+            "Interpreting an exception chain",
+            "Malformed response payload",
+            "Trace an operation across services"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "Find messages belonging to a single distributed operation across services",
+          "expected": "Trace an operation across services",
+          "rank": 1,
+          "top_three": [
+            "Trace an operation across services",
+            "Upstream unavailable",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "The development server cannot listen because a process already owns its port",
+          "expected": "Port already in use",
+          "rank": 1,
+          "top_three": [
+            "Port already in use",
+            "Opening a database file"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "A missing file gives unable to open on SQLite startup before the gateway returns 503",
+          "expected": "Opening a database file",
+          "rank": 1,
+          "top_three": [
+            "Opening a database file",
+            "Upstream unavailable",
+            "Lock contention"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "My logs say address already in use when Vite starts",
+          "expected": "Port already in use",
+          "rank": 1,
+          "top_three": [
+            "Port already in use",
+            "Opening a database file",
+            "Rejected credentials"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "Two SQLite transactions leave one stuck on database is locked",
+          "expected": "Lock contention",
+          "rank": 1,
+          "top_three": [
+            "Lock contention",
+            "Opening a database file",
+            "Rejected credentials"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "Malformed payload with unexpected EOF is recorded by the decoder",
+          "expected": "Malformed response payload",
+          "rank": 1,
+          "top_three": [
+            "Malformed response payload",
+            "Rejected credentials",
+            "Upstream unavailable"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "A failed login returns HTTP 401 after the session expired",
+          "expected": "Rejected credentials",
+          "rank": 1,
+          "top_three": [
+            "Rejected credentials",
+            "Upstream unavailable",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "Upstream workers restart together and the load balancer sends service unavailable",
+          "expected": "Upstream unavailable",
+          "rank": 1,
+          "top_three": [
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts",
+            "Port already in use"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        },
+        {
+          "question": "Which span in the request chain should I examine when requests time out?",
+          "expected": "Slow requests and gateway timeouts",
+          "rank": 1,
+          "top_three": [
+            "Slow requests and gateway timeouts",
+            "Upstream unavailable",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion"
+        }
+      ]
+    },
+    "reranked": {
+      "cases": 16,
+      "top_one": 15,
+      "top_three": 16,
+      "mean_reciprocal_rank": 0.9688,
+      "details": [
+        {
+          "question": "Database opens on my laptop but the read-only deployment says unable to open file",
+          "expected": "Opening a database file",
+          "rank": 1,
+          "top_three": [
+            "Opening a database file",
+            "Upstream unavailable",
+            "Lock contention"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "Our embedded datastore returns busy whenever two writers overlap",
+          "expected": "Lock contention",
+          "rank": 1,
+          "top_three": [
+            "Lock contention",
+            "Interpreting an exception chain",
+            "Malformed response payload"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "Readiness probes are red across all upstream workers and the proxy returns 503",
+          "expected": "Upstream unavailable",
+          "rank": 1,
+          "top_three": [
+            "Upstream unavailable",
+            "Trace an operation across services",
+            "Slow requests and gateway timeouts"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "A caller gets 401 after rotating a credential",
+          "expected": "Rejected credentials",
+          "rank": 1,
+          "top_three": [
+            "Rejected credentials",
+            "Upstream unavailable"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "HTTP succeeds but p95 request duration jumped after rollout",
+          "expected": "Slow requests and gateway timeouts",
+          "rank": 2,
+          "top_three": [
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "The client decoded a truncated response body and got unexpected end of JSON",
+          "expected": "Malformed response payload",
+          "rank": 1,
+          "top_three": [
+            "Malformed response payload",
+            "Upstream unavailable",
+            "Rejected credentials"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "The outer RuntimeError wraps the original Python exception",
+          "expected": "Interpreting an exception chain",
+          "rank": 1,
+          "top_three": [
+            "Interpreting an exception chain",
+            "Malformed response payload",
+            "Trace an operation across services"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "Find messages belonging to a single distributed operation across services",
+          "expected": "Trace an operation across services",
+          "rank": 1,
+          "top_three": [
+            "Trace an operation across services",
+            "Upstream unavailable",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "The development server cannot listen because a process already owns its port",
+          "expected": "Port already in use",
+          "rank": 1,
+          "top_three": [
+            "Port already in use",
+            "Opening a database file"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "A missing file gives unable to open on SQLite startup before the gateway returns 503",
+          "expected": "Opening a database file",
+          "rank": 1,
+          "top_three": [
+            "Opening a database file",
+            "Lock contention",
+            "Upstream unavailable"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "My logs say address already in use when Vite starts",
+          "expected": "Port already in use",
+          "rank": 1,
+          "top_three": [
+            "Port already in use",
+            "Opening a database file",
+            "Rejected credentials"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "Two SQLite transactions leave one stuck on database is locked",
+          "expected": "Lock contention",
+          "rank": 1,
+          "top_three": [
+            "Lock contention",
+            "Opening a database file",
+            "Rejected credentials"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "Malformed payload with unexpected EOF is recorded by the decoder",
+          "expected": "Malformed response payload",
+          "rank": 1,
+          "top_three": [
+            "Malformed response payload",
+            "Rejected credentials",
+            "Upstream unavailable"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "A failed login returns HTTP 401 after the session expired",
+          "expected": "Rejected credentials",
+          "rank": 1,
+          "top_three": [
+            "Rejected credentials",
+            "Upstream unavailable",
+            "Interpreting an exception chain"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "Upstream workers restart together and the load balancer sends service unavailable",
+          "expected": "Upstream unavailable",
+          "rank": 1,
+          "top_three": [
+            "Upstream unavailable",
+            "Slow requests and gateway timeouts",
+            "Port already in use"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        },
+        {
+          "question": "Which span in the request chain should I examine when requests time out?",
+          "expected": "Slow requests and gateway timeouts",
+          "rank": 1,
+          "top_three": [
+            "Slow requests and gateway timeouts",
+            "Interpreting an exception chain",
+            "Upstream unavailable"
+          ],
+          "method": "BM25 + MiniLM using reciprocal rank fusion and title/heading reranking"
+        }
+      ]
+    }
+  },
+  "queries": {
+    "cases": 12,
+    "correct": 12,
+    "details": [
+      {
+        "question": "How many database errors occurred?",
+        "correct": true,
+        "answer": "3 matching log entries.",
+        "rows": [
+          3
+        ],
+        "tools": [
+          "calculate_event_statistics"
+        ]
+      },
+      {
+        "question": "Which service generated the most errors?",
+        "correct": true,
+        "answer": "gateway recorded the most matching errors (8).",
+        "rows": [
+          "gateway",
+          "contention",
+          "credentials",
+          "dependency",
+          "file",
+          "json",
+          "port",
+          "python"
+        ],
+        "tools": [
+          "calculate_event_statistics"
+        ]
+      },
+      {
+        "question": "Show logs containing \"database file\"",
+        "correct": true,
+        "answer": "1 matching log entries displayed (limit 30).",
+        "rows": [
+          "SQLite cannot open database file in read-only mode"
+        ],
+        "tools": [
+          "query_logs"
+        ]
+      },
+      {
+        "question": "Show errors for service \"credentials\"",
+        "correct": true,
+        "answer": "1 matching log entries displayed (limit 30).",
+        "rows": [
+          "Authentication rejected expired credentials with status 401"
+        ],
+        "tools": [
+          "query_logs"
+        ]
+      },
+      {
+        "question": "How many log events contain \"error\"?",
+        "correct": true,
+        "answer": "4 matching log entries.",
+        "rows": [
+          4
+        ],
+        "tools": [
+          "calculate_event_statistics"
+        ]
+      },
+      {
+        "question": "Count logs containing \"last 10 minutes\"",
+        "correct": true,
+        "answer": "0 matching log entries.",
+        "rows": [
+          0
+        ],
+        "tools": [
+          "calculate_event_statistics"
+        ]
+      },
+      {
+        "question": "What happened immediately before this incident?",
+        "correct": true,
+        "answer": "2 related events immediately precede the first incident signal.",
+        "rows": [
+          "Earlier setup",
+          "Request accepted"
+        ],
+        "tools": [
+          "inspect_incident",
+          "retrieve_preceding_events"
+        ]
+      },
+      {
+        "question": "What happened in the 10 seconds before this incident?",
+        "correct": true,
+        "answer": "1 related events immediately precede the first incident signal.",
+        "rows": [
+          "Request accepted"
+        ],
+        "tools": [
+          "inspect_incident",
+          "retrieve_preceding_events"
+        ]
+      },
+      {
+        "question": "Show logs for incident 3",
+        "correct": true,
+        "answer": "2 linked signals. Showing 2 supporting events.",
+        "rows": [
+          "Authentication rejected expired credentials with status 401",
+          "Login failed"
+        ],
+        "tools": [
+          "inspect_incident"
+        ]
+      },
+      {
+        "question": "Explain incident 999999",
+        "correct": true,
+        "answer": "That incident could not be found.",
+        "rows": [],
+        "tools": [
+          "inspect_incident"
+        ]
+      },
+      {
+        "question": "How many anomalies occurred?",
+        "correct": true,
+        "answer": "0 matching log entries.",
+        "rows": [
+          0
+        ],
+        "tools": [
+          "calculate_event_statistics"
+        ]
+      },
+      {
+        "question": "Can you fix my taxes?",
+        "correct": true,
+        "answer": "Ask for logs, a count, the service with the most errors, or an investigation of a selected incident.",
+        "rows": [],
+        "tools": []
+      }
+    ]
+  },
+  "similarity": {
+    "cases": 7,
+    "top_one": 7,
+    "top_three": 7,
+    "mean_reciprocal_rank": 1.0,
+    "irrelevant_results_for_unrelated_query": 0,
+    "details": [
+      {
+        "query": "Cannot open SQLite database file in read-only mode",
+        "rank": 1,
+        "expected_id": 1,
+        "result_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "query": "Database locked during SQLite transaction commit",
+        "rank": 1,
+        "expected_id": 2,
+        "result_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "query": "Authentication failed because an expired credential returned 401",
+        "rank": 1,
+        "expected_id": 3,
+        "result_ids": [
+          3
+        ]
+      },
+      {
+        "query": "Upstream worker readiness check hit connection refused",
+        "rank": 1,
+        "expected_id": 4,
+        "result_ids": [
+          4
+        ]
+      },
+      {
+        "query": "Malformed response payload triggered JSONDecodeError at end of input",
+        "rank": 1,
+        "expected_id": 5,
+        "result_ids": [
+          5,
+          6
+        ]
+      },
+      {
+        "query": "Handler exception wraps ValueError for an invalid order total",
+        "rank": 1,
+        "expected_id": 6,
+        "result_ids": [
+          6,
+          5,
+          7
+        ]
+      },
+      {
+        "query": "Vite startup error: port is already in use",
+        "rank": 1,
+        "expected_id": 7,
+        "result_ids": [
+          7
+        ]
+      }
+    ]
+  },
+  "explanations": {
+    "With retrieval": {
+      "cases": 8,
+      "returned": 8,
+      "factual_quotes": 8,
+      "observation_correct": 8,
+      "cause_supported": 8,
+      "check_grounded": 7,
+      "check_correct": 7,
+      "irrelevant_check": 0,
+      "details": [
+        {
+          "case": "file",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "file recorded \u201cSQLite cannot open database file in read-only mode\u201d [E-3].",
+            "hypothesis": "A possible contributor is the event from file: \u201cSQLite cannot open database file in read-only mode\u201d [E-3].",
+            "cause_event_id": "E-3",
+            "next_check": "Check the configured absolute database path, prerequisite directory and filesystem permissions from the same account that runs the service.",
+            "evidence": [
+              "E-3"
+            ],
+            "sources": [
+              "D-2ec5df5da"
+            ]
+          }
+        },
+        {
+          "case": "contention",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "contention recorded \u201cSQLite database is locked while committing transaction\u201d [E-42].",
+            "hypothesis": "A possible contributor is the event from contention: \u201cSQLite database is locked while committing transaction\u201d [E-42].",
+            "cause_event_id": "E-42",
+            "next_check": "Measure the duration of write transactions and confirm how the connection timeout is configured before adjusting retry behavior.",
+            "evidence": [
+              "E-42"
+            ],
+            "sources": [
+              "D-4d2f75082"
+            ]
+          }
+        },
+        {
+          "case": "credentials",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "credentials recorded \u201cAuthentication rejected expired credentials with status 401\u201d [E-81].",
+            "hypothesis": "A possible contributor is the event from credentials: \u201cAuthentication rejected expired credentials with status 401\u201d [E-81].",
+            "cause_event_id": "E-81",
+            "next_check": "Verify that the expected authentication scheme is being used and check whether the credential has expired.",
+            "evidence": [
+              "E-81"
+            ],
+            "sources": [
+              "D-0aa85af47"
+            ]
+          }
+        },
+        {
+          "case": "dependency",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "dependency recorded \u201cUpstream worker readiness failed with connection refused\u201d [E-120].",
+            "hypothesis": "A possible contributor is the event from dependency: \u201cUpstream worker readiness failed with connection refused\u201d [E-120].",
+            "cause_event_id": "E-120",
+            "next_check": "Match the downstream response to the earliest upstream error using the request identifier.",
+            "evidence": [
+              "E-120"
+            ],
+            "sources": [
+              "D-5888c2c0f"
+            ]
+          }
+        },
+        {
+          "case": "json",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "json recorded \u201cJSONDecodeError: unexpected end of malformed response payload\u201d [E-159].",
+            "hypothesis": "A possible contributor is the event from json: \u201cJSONDecodeError: unexpected end of malformed response payload\u201d [E-159].",
+            "cause_event_id": "E-159",
+            "next_check": "Validate the payload boundary and error handling before attempting to retry.",
+            "evidence": [
+              "E-159"
+            ],
+            "sources": [
+              "D-4799798a7"
+            ]
+          }
+        },
+        {
+          "case": "python",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "python recorded \u201cValueError: invalid order total caused the handler exception\u201d [E-198].",
+            "hypothesis": "A possible contributor is the event from python: \u201cValueError: invalid order total caused the handler exception\u201d [E-198].",
+            "cause_event_id": "E-198",
+            "next_check": "Inspect the exception cause and match timestamps and request identifiers to the earliest concrete failure.",
+            "evidence": [
+              "E-198"
+            ],
+            "sources": [
+              "D-c96a53be8"
+            ]
+          }
+        },
+        {
+          "case": "port",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "port recorded \u201cVite Error: Port 8123 is already in use\u201d [E-237].",
+            "hypothesis": "A possible contributor is the event from port: \u201cVite Error: Port 8123 is already in use\u201d [E-237].",
+            "cause_event_id": "E-237",
+            "next_check": "Check which local application is listening on the port named in the startup error.",
+            "evidence": [
+              "E-237"
+            ],
+            "sources": [
+              "D-11a23d385"
+            ]
+          }
+        },
+        {
+          "case": "uncertain",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "uncertain recorded \u201cUnexpected termination\u201d [E-276].",
+            "hypothesis": "The available observations leave the initiating cause uncertain.",
+            "cause_event_id": null,
+            "next_check": "",
+            "evidence": [
+              "E-276"
+            ],
+            "sources": []
+          }
+        }
+      ]
+    },
+    "Logs only": {
+      "cases": 8,
+      "returned": 8,
+      "factual_quotes": 8,
+      "observation_correct": 8,
+      "cause_supported": 8,
+      "check_grounded": 0,
+      "check_correct": 0,
+      "irrelevant_check": 0,
+      "details": [
+        {
+          "case": "file",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "file recorded \u201cSQLite cannot open database file in read-only mode\u201d [E-3].",
+            "hypothesis": "A possible contributor is the event from file: \u201cSQLite cannot open database file in read-only mode\u201d [E-3].",
+            "cause_event_id": "E-3",
+            "next_check": "",
+            "evidence": [
+              "E-3"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "contention",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "contention recorded \u201cSQLite database is locked while committing transaction\u201d [E-42].",
+            "hypothesis": "A possible contributor is the event from contention: \u201cSQLite database is locked while committing transaction\u201d [E-42].",
+            "cause_event_id": "E-42",
+            "next_check": "",
+            "evidence": [
+              "E-42"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "credentials",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "credentials recorded \u201cAuthentication rejected expired credentials with status 401\u201d [E-81].",
+            "hypothesis": "A possible contributor is the event from credentials: \u201cAuthentication rejected expired credentials with status 401\u201d [E-81].",
+            "cause_event_id": "E-81",
+            "next_check": "",
+            "evidence": [
+              "E-81"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "dependency",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "dependency recorded \u201cUpstream worker readiness failed with connection refused\u201d [E-120].",
+            "hypothesis": "A possible contributor is the event from dependency: \u201cUpstream worker readiness failed with connection refused\u201d [E-120].",
+            "cause_event_id": "E-120",
+            "next_check": "",
+            "evidence": [
+              "E-120"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "json",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "json recorded \u201cJSONDecodeError: unexpected end of malformed response payload\u201d [E-159].",
+            "hypothesis": "A possible contributor is the event from json: \u201cJSONDecodeError: unexpected end of malformed response payload\u201d [E-159].",
+            "cause_event_id": "E-159",
+            "next_check": "",
+            "evidence": [
+              "E-159"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "python",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "python recorded \u201cValueError: invalid order total caused the handler exception\u201d [E-198].",
+            "hypothesis": "A possible contributor is the event from python: \u201cValueError: invalid order total caused the handler exception\u201d [E-198].",
+            "cause_event_id": "E-198",
+            "next_check": "",
+            "evidence": [
+              "E-198"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "port",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "port recorded \u201cVite Error: Port 8123 is already in use\u201d [E-237].",
+            "hypothesis": "A possible contributor is the event from port: \u201cVite Error: Port 8123 is already in use\u201d [E-237].",
+            "cause_event_id": "E-237",
+            "next_check": "",
+            "evidence": [
+              "E-237"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "uncertain",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "uncertain recorded \u201cUnexpected termination\u201d [E-276].",
+            "hypothesis": "The available observations leave the initiating cause uncertain.",
+            "cause_event_id": null,
+            "next_check": "",
+            "evidence": [
+              "E-276"
+            ],
+            "sources": []
+          }
+        }
+      ]
+    }
+  },
+  "cause_agreement": {
+    "cases": 8,
+    "identical_hypotheses": 8
+  },
+  "development_probe_explanations": {
+    "With retrieval": {
+      "cases": 6,
+      "returned": 6,
+      "factual_quotes": 6,
+      "observation_correct": 6,
+      "cause_supported": 6,
+      "check_grounded": 5,
+      "check_correct": 5,
+      "irrelevant_check": 0,
+      "details": [
+        {
+          "case": "readonly",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "readonly recorded \u201cSQLite unable to open database file after mounting a read-only volume\u201d [E-3].",
+            "hypothesis": "A possible contributor is the event from readonly: \u201cSQLite unable to open database file after mounting a read-only volume\u201d [E-3].",
+            "cause_event_id": "E-3",
+            "next_check": "Check the configured absolute database path, prerequisite directory and filesystem permissions from the same account that runs the service.",
+            "evidence": [
+              "E-3"
+            ],
+            "sources": [
+              "D-2ec5df5da"
+            ]
+          }
+        },
+        {
+          "case": "socket",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "socket recorded \u201cVite could not listen: Error: Port 4101 is already in use\u201d [E-42].",
+            "hypothesis": "A possible contributor is the event from socket: \u201cVite could not listen: Error: Port 4101 is already in use\u201d [E-42].",
+            "cause_event_id": "E-42",
+            "next_check": "Check which local application is listening on the port named in the startup error.",
+            "evidence": [
+              "E-42"
+            ],
+            "sources": [
+              "D-11a23d385"
+            ]
+          }
+        },
+        {
+          "case": "decoder",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "decoder recorded \u201cJSONDecodeError: response body ended halfway through the payload\u201d [E-81].",
+            "hypothesis": "A possible contributor is the event from decoder: \u201cJSONDecodeError: response body ended halfway through the payload\u201d [E-81].",
+            "cause_event_id": "E-81",
+            "next_check": "Validate the payload boundary and error handling before attempting to retry.",
+            "evidence": [
+              "E-81"
+            ],
+            "sources": [
+              "D-4799798a7"
+            ]
+          }
+        },
+        {
+          "case": "login",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "login recorded \u201cAuthentication rejected an expired access token with HTTP 401\u201d [E-120].",
+            "hypothesis": "A possible contributor is the event from login: \u201cAuthentication rejected an expired access token with HTTP 401\u201d [E-120].",
+            "cause_event_id": "E-120",
+            "next_check": "Verify that the expected authentication scheme is being used and check whether the credential has expired.",
+            "evidence": [
+              "E-120"
+            ],
+            "sources": [
+              "D-0aa85af47"
+            ]
+          }
+        },
+        {
+          "case": "worker",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "worker recorded \u201cConnection refused by the only available upstream worker\u201d [E-159].",
+            "hypothesis": "A possible contributor is the event from worker: \u201cConnection refused by the only available upstream worker\u201d [E-159].",
+            "cause_event_id": "E-159",
+            "next_check": "Match the downstream response to the earliest upstream error using the request identifier.",
+            "evidence": [
+              "E-159"
+            ],
+            "sources": [
+              "D-5888c2c0f"
+            ]
+          }
+        },
+        {
+          "case": "unknown",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "unknown recorded \u201cWorker stopped unexpectedly\u201d [E-198].",
+            "hypothesis": "The available observations leave the initiating cause uncertain.",
+            "cause_event_id": null,
+            "next_check": "",
+            "evidence": [
+              "E-198"
+            ],
+            "sources": []
+          }
+        }
+      ]
+    },
+    "Logs only": {
+      "cases": 6,
+      "returned": 6,
+      "factual_quotes": 6,
+      "observation_correct": 6,
+      "cause_supported": 6,
+      "check_grounded": 0,
+      "check_correct": 0,
+      "irrelevant_check": 0,
+      "details": [
+        {
+          "case": "readonly",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "readonly recorded \u201cSQLite unable to open database file after mounting a read-only volume\u201d [E-3].",
+            "hypothesis": "A possible contributor is the event from readonly: \u201cSQLite unable to open database file after mounting a read-only volume\u201d [E-3].",
+            "cause_event_id": "E-3",
+            "next_check": "",
+            "evidence": [
+              "E-3"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "socket",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "socket recorded \u201cVite could not listen: Error: Port 4101 is already in use\u201d [E-42].",
+            "hypothesis": "A possible contributor is the event from socket: \u201cVite could not listen: Error: Port 4101 is already in use\u201d [E-42].",
+            "cause_event_id": "E-42",
+            "next_check": "",
+            "evidence": [
+              "E-42"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "decoder",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "decoder recorded \u201cJSONDecodeError: response body ended halfway through the payload\u201d [E-81].",
+            "hypothesis": "A possible contributor is the event from decoder: \u201cJSONDecodeError: response body ended halfway through the payload\u201d [E-81].",
+            "cause_event_id": "E-81",
+            "next_check": "",
+            "evidence": [
+              "E-81"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "login",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "login recorded \u201cAuthentication rejected an expired access token with HTTP 401\u201d [E-120].",
+            "hypothesis": "A possible contributor is the event from login: \u201cAuthentication rejected an expired access token with HTTP 401\u201d [E-120].",
+            "cause_event_id": "E-120",
+            "next_check": "",
+            "evidence": [
+              "E-120"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "worker",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "worker recorded \u201cConnection refused by the only available upstream worker\u201d [E-159].",
+            "hypothesis": "A possible contributor is the event from worker: \u201cConnection refused by the only available upstream worker\u201d [E-159].",
+            "cause_event_id": "E-159",
+            "next_check": "",
+            "evidence": [
+              "E-159"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "unknown",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "unknown recorded \u201cWorker stopped unexpectedly\u201d [E-198].",
+            "hypothesis": "The available observations leave the initiating cause uncertain.",
+            "cause_event_id": null,
+            "next_check": "",
+            "evidence": [
+              "E-198"
+            ],
+            "sources": []
+          }
+        }
+      ]
+    }
+  },
+  "fresh_explanations": {
+    "With retrieval": {
+      "cases": 5,
+      "returned": 5,
+      "factual_quotes": 5,
+      "observation_correct": 5,
+      "cause_supported": 5,
+      "check_grounded": 4,
+      "check_correct": 4,
+      "irrelevant_check": 0,
+      "details": [
+        {
+          "case": "filemount",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "filemount recorded \u201cSQLite database connection failed: unable to open database file under the service account\u201d [E-3].",
+            "hypothesis": "A possible contributor is the event from filemount: \u201cSQLite database connection failed: unable to open database file under the service account\u201d [E-3].",
+            "cause_event_id": "E-3",
+            "next_check": "Check the configured absolute database path, prerequisite directory and filesystem permissions from the same account that runs the service.",
+            "evidence": [
+              "E-3"
+            ],
+            "sources": [
+              "D-2ec5df5da"
+            ]
+          }
+        },
+        {
+          "case": "write",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "write recorded \u201cSQLite OperationalError: database is locked during a write transaction\u201d [E-42].",
+            "hypothesis": "A possible contributor is the event from write: \u201cSQLite OperationalError: database is locked during a write transaction\u201d [E-42].",
+            "cause_event_id": "E-42",
+            "next_check": "Measure the duration of write transactions and confirm how the connection timeout is configured before adjusting retry behavior.",
+            "evidence": [
+              "E-42"
+            ],
+            "sources": [
+              "D-4d2f75082"
+            ]
+          }
+        },
+        {
+          "case": "listen",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "listen recorded \u201cVite error: local port 5320 is already in use\u201d [E-81].",
+            "hypothesis": "A possible contributor is the event from listen: \u201cVite error: local port 5320 is already in use\u201d [E-81].",
+            "cause_event_id": "E-81",
+            "next_check": "Check which local application is listening on the port named in the startup error.",
+            "evidence": [
+              "E-81"
+            ],
+            "sources": [
+              "D-11a23d385"
+            ]
+          }
+        },
+        {
+          "case": "invalid",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": true,
+          "check_correct": true,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "invalid recorded \u201cJSONDecodeError: malformed response payload with an incomplete object\u201d [E-120].",
+            "hypothesis": "A possible contributor is the event from invalid: \u201cJSONDecodeError: malformed response payload with an incomplete object\u201d [E-120].",
+            "cause_event_id": "E-120",
+            "next_check": "Validate the payload boundary and error handling before attempting to retry.",
+            "evidence": [
+              "E-120"
+            ],
+            "sources": [
+              "D-4799798a7"
+            ]
+          }
+        },
+        {
+          "case": "ambiguous",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "ambiguous recorded \u201cTask ended earlier than expected\u201d [E-159].",
+            "hypothesis": "The available observations leave the initiating cause uncertain.",
+            "cause_event_id": null,
+            "next_check": "",
+            "evidence": [
+              "E-159"
+            ],
+            "sources": []
+          }
+        }
+      ]
+    },
+    "Logs only": {
+      "cases": 5,
+      "returned": 5,
+      "factual_quotes": 5,
+      "observation_correct": 5,
+      "cause_supported": 5,
+      "check_grounded": 0,
+      "check_correct": 0,
+      "irrelevant_check": 0,
+      "details": [
+        {
+          "case": "filemount",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "filemount recorded \u201cSQLite database connection failed: unable to open database file under the service account\u201d [E-3].",
+            "hypothesis": "A possible contributor is the event from filemount: \u201cSQLite database connection failed: unable to open database file under the service account\u201d [E-3].",
+            "cause_event_id": "E-3",
+            "next_check": "",
+            "evidence": [
+              "E-3"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "write",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "write recorded \u201cSQLite OperationalError: database is locked during a write transaction\u201d [E-42].",
+            "hypothesis": "A possible contributor is the event from write: \u201cSQLite OperationalError: database is locked during a write transaction\u201d [E-42].",
+            "cause_event_id": "E-42",
+            "next_check": "",
+            "evidence": [
+              "E-42"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "listen",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "listen recorded \u201cVite error: local port 5320 is already in use\u201d [E-81].",
+            "hypothesis": "A possible contributor is the event from listen: \u201cVite error: local port 5320 is already in use\u201d [E-81].",
+            "cause_event_id": "E-81",
+            "next_check": "",
+            "evidence": [
+              "E-81"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "invalid",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "invalid recorded \u201cJSONDecodeError: malformed response payload with an incomplete object\u201d [E-120].",
+            "hypothesis": "A possible contributor is the event from invalid: \u201cJSONDecodeError: malformed response payload with an incomplete object\u201d [E-120].",
+            "cause_event_id": "E-120",
+            "next_check": "",
+            "evidence": [
+              "E-120"
+            ],
+            "sources": []
+          }
+        },
+        {
+          "case": "ambiguous",
+          "returned": true,
+          "factual_quotes": true,
+          "observation_correct": true,
+          "cause_supported": true,
+          "check_grounded": false,
+          "check_correct": false,
+          "irrelevant_check": false,
+          "status": "Local Llama analysis",
+          "analysis": {
+            "summary": "ambiguous recorded \u201cTask ended earlier than expected\u201d [E-159].",
+            "hypothesis": "The available observations leave the initiating cause uncertain.",
+            "cause_event_id": null,
+            "next_check": "",
+            "evidence": [
+              "E-159"
+            ],
+            "sources": []
+          }
+        }
+      ]
+    }
+  },
+  "fresh_cause_agreement": {
+    "cases": 5,
+    "identical_hypotheses": 5
+  },
+  "scope": "Prior authored cases are development evidence. The final five are new authored fixture cases; production relevance remains unmeasured."
+}

@@ -1,0 +1,780 @@
+{
+  "scope": "Previously unseen controlled local applications. Independent client and process outcomes.",
+  "detector_sha256": {
+    "app": "c8ba3a6e5bbc95d1cb67522a2ce273aba8c63e28f6da833f626273020cc10163",
+    "detection": "9d0bd5a0da9fa99d63e513f36320b94ae19122f5b5090223463dbea40534de23",
+    "live_features": "5b847a20382f5d3e5e0fd7398b9b7acb3b10ea16c803705197ce5a3b47371429",
+    "ingestion": "ea34ba53723ed042e417333ce85f1b2f99c24fe426b88e0beac9a556342d1c2b",
+    "parsing": "58baeefc07815deaeeaba4716314284f79158f0d97ce3f636892c41cb13ce922",
+    "store": "303097a0c2afd998aa81e45ddd8842162d3bc4e4dea830913e8b2ff45cb065e5"
+  },
+  "capture_sha256": {
+    "active-events.jsonl": "2c6ab49a756802517a9d7d0108a69177b26348f665dba8f50c869ae34b1abd25",
+    "artifact-encoder-outcomes.jsonl": "eeace9b74c5ba8f721a4ff8cea70a8280e793557e6ae2475b6653e9d3b7804d3",
+    "artifact-encoder.log": "8383ce214efe34fd14b0f4f58358b6038021810e00b889cca99487253ed5979e",
+    "detector.json": "88aaba0cbfff9e47c722cd33ef8e38a2ba3fba59cdc3e221a2545fe426dffa27",
+    "gzip-worker-outcomes.jsonl": "085cf5420c63df7305f4317cbc2235cd2536092c9b93946f4c0f714d59e5a817",
+    "gzip-worker.log": "36e35ee11f38aae072c35f812a0de9030a79293cc3c27652a9619814de54039a",
+    "static-http-outcomes.jsonl": "18e857765f42bbbb223dc558692331279586d4bd664e408ab601923b0f307f34",
+    "static-http.log": "1800c9b7131da0b09f3f23d7a44c5dba0ecb8460b5521a0373cd2fa26e7debb9"
+  },
+  "workloads": {
+    "static-http": {
+      "log_lines": 1521,
+      "operations": 1394,
+      "max_inter_operation_gap_seconds": 0.11304116249084473,
+      "capture_span_seconds": 124.90077185630798,
+      "formats": {
+        "text": 1521
+      },
+      "unattributed_anomalies": 0,
+      "unattributed_incident_links": 0,
+      "phases": {
+        "healthy": {
+          "operations": 914,
+          "capture_span_seconds": 124.89920592308044,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 914,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 914,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 914,
+            "min": 0.39005279541015625,
+            "median": 1.6155242919921875,
+            "p95": 2.8148293495178214,
+            "max": 8.76474380493164
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        },
+        "missing release": {
+          "operations": 48,
+          "capture_span_seconds": 4.889577865600586,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 45,
+            "true_negatives": 3,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "f1": 0.0
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 45,
+            "true_negatives": 3,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "f1": 0.0
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 48,
+            "min": 0.6048679351806641,
+            "median": 0.9189844131469727,
+            "p95": 1.3673901557922357,
+            "max": 3.532886505126953
+          },
+          "missed_incident_evidence": {
+            "source_levels": {
+              "UNKNOWN": 45
+            },
+            "findings": {
+              "uncertain": 45
+            },
+            "observed_outcomes": {
+              "404": 45
+            },
+            "examples": [
+              "127.0.0.1 - - [23/Dec/2026 16:49:46] \"GET /release?request_id=http-424 HTTP/1.1\" 404 -",
+              "127.0.0.1 - - [23/Dec/2026 16:49:46] \"GET /release?request_id=http-426 HTTP/1.1\" 404 -"
+            ]
+          }
+        },
+        "wrong content": {
+          "operations": 48,
+          "capture_span_seconds": 4.887853145599365,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 46,
+            "true_negatives": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "f1": 0.0
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 46,
+            "true_negatives": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "f1": 0.0
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 48,
+            "min": 0.38814544677734375,
+            "median": 0.6780624389648438,
+            "p95": 0.8852124214172363,
+            "max": 1.1436939239501953
+          },
+          "missed_incident_evidence": {
+            "source_levels": {
+              "UNKNOWN": 46
+            },
+            "findings": {
+              "uncertain": 46
+            },
+            "observed_outcomes": {
+              "200": 46
+            },
+            "examples": [
+              "127.0.0.1 - - [23/Dec/2026 16:50:13] \"GET /release?request_id=http-683 HTTP/1.1\" 200 -",
+              "127.0.0.1 - - [23/Dec/2026 16:50:13] \"GET /release?request_id=http-684 HTTP/1.1\" 200 -"
+            ]
+          }
+        },
+        "healthy traffic increase": {
+          "operations": 384,
+          "capture_span_seconds": 19.91925811767578,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 384,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 384,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 384,
+            "min": 0.5400180816650391,
+            "median": 1.4265775680541992,
+            "p95": 2.3224353790283194,
+            "max": 7.927179336547852
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        }
+      }
+    },
+    "gzip-worker": {
+      "log_lines": 781,
+      "operations": 781,
+      "max_inter_operation_gap_seconds": 0.16903185844421387,
+      "capture_span_seconds": 124.80664014816284,
+      "formats": {
+        "JSON": 781
+      },
+      "unattributed_anomalies": 0,
+      "unattributed_incident_links": 0,
+      "phases": {
+        "healthy": {
+          "operations": 705,
+          "capture_span_seconds": 124.79727911949158,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 705,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 705,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 705,
+            "min": 2.582550048828125,
+            "median": 8.502006530761719,
+            "p95": 10.500812530517578,
+            "max": 20.25294303894043
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        },
+        "CRC failures": {
+          "operations": 38,
+          "capture_span_seconds": 5.920027017593384,
+          "anomaly": {
+            "true_positives": 35,
+            "false_positives": 0,
+            "misses": 3,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.9210526315789473,
+            "false_positive_rate": null,
+            "f1": 0.958904109589041
+          },
+          "incident": {
+            "true_positives": 38,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "incident_ids": [
+            2
+          ],
+          "first_failure_incident_visible_ms": 352.2379398345947,
+          "first_flag_seconds_into_phase": 0.48000001907348633,
+          "last_flag_seconds_into_phase": 5.920027017593384,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 38,
+            "min": 4.507303237915039,
+            "median": 4.859447479248047,
+            "p95": 5.631875991821289,
+            "max": 6.0520172119140625
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        },
+        "truncated stream warnings": {
+          "operations": 37,
+          "capture_span_seconds": 5.761337995529175,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 37,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 37,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 37,
+            "min": 2.680063247680664,
+            "median": 3.247976303100586,
+            "p95": 4.619407653808592,
+            "max": 5.145788192749023
+          },
+          "missed_incident_evidence": {
+            "source_levels": {
+              "WARN": 37
+            },
+            "findings": {
+              "unusual": 1,
+              "normal": 36
+            },
+            "observed_outcomes": {
+              "1": 37
+            },
+            "examples": [
+              "gzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-xjnxi8yg/gzip-worker/truncated.gz: unexpected end of file\ngzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-xjnxi8yg/gzip-worker/trunc",
+              "gzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-xjnxi8yg/gzip-worker/truncated.gz: unexpected end of file\ngzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-xjnxi8yg/gzip-worker/trunc"
+            ]
+          }
+        },
+        "isolated missing archive": {
+          "operations": 1,
+          "capture_span_seconds": 0.0,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 1,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "incident": {
+            "true_positives": 1,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "incident_ids": [
+            3
+          ],
+          "first_failure_incident_visible_ms": 116.98603630065918,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 1,
+            "min": 8.52513313293457,
+            "median": 8.52513313293457,
+            "p95": 8.52513313293457,
+            "max": 8.52513313293457
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        }
+      }
+    },
+    "artifact-encoder": {
+      "log_lines": 543,
+      "operations": 543,
+      "max_inter_operation_gap_seconds": 0.2349100112915039,
+      "capture_span_seconds": 124.65712523460388,
+      "formats": {
+        "JSON": 543
+      },
+      "unattributed_anomalies": 0,
+      "unattributed_incident_links": 0,
+      "phases": {
+        "small artifacts": {
+          "operations": 183,
+          "capture_span_seconds": 41.860016107559204,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 183,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 183,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 183,
+            "min": 0.1621246337890625,
+            "median": 0.240325927734375,
+            "p95": 0.4499197006225586,
+            "max": 4.5261383056640625
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        },
+        "legitimate size step": {
+          "operations": 191,
+          "capture_span_seconds": 43.70006608963013,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 191,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 0.0,
+            "recall": null,
+            "false_positive_rate": 1.0,
+            "f1": 0.0
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 191,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 0.0,
+            "recall": null,
+            "false_positive_rate": 1.0,
+            "f1": 0.0
+          },
+          "incident_ids": [
+            1
+          ],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": 0.0,
+          "last_flag_seconds_into_phase": 43.70006608963013,
+          "false_anomalies_in_final_third": 64,
+          "false_anomaly_reasons": {
+            "Latency exceeded the recent service median by at least six robust standard deviations.": 89,
+            "Latency exceeded the rolling service or route reference.": 102
+          },
+          "operation_ms": {
+            "n": 191,
+            "min": 80.2760124206543,
+            "median": 158.83111953735352,
+            "p95": 162.56892681121826,
+            "max": 187.99901008605957
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        },
+        "new normal route": {
+          "operations": 83,
+          "capture_span_seconds": 18.860054969787598,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 83,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 83,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 83,
+            "min": 11.446237564086914,
+            "median": 25.564193725585938,
+            "p95": 29.479646682739258,
+            "max": 30.205965042114258
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        },
+        "return to small artifacts": {
+          "operations": 86,
+          "capture_span_seconds": 19.54663896560669,
+          "anomaly": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 86,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 86,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "incident_ids": [],
+          "first_failure_incident_visible_ms": null,
+          "first_flag_seconds_into_phase": null,
+          "last_flag_seconds_into_phase": null,
+          "false_anomalies_in_final_third": 0,
+          "false_anomaly_reasons": {},
+          "operation_ms": {
+            "n": 86,
+            "min": 0.08916854858398438,
+            "median": 0.2281665802001953,
+            "p95": 0.42939186096191406,
+            "max": 4.825115203857422
+          },
+          "missed_incident_evidence": {
+            "source_levels": {},
+            "findings": {},
+            "observed_outcomes": {},
+            "examples": []
+          }
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "anomaly": {
+      "true_positives": 35,
+      "false_positives": 191,
+      "misses": 132,
+      "true_negatives": 2360,
+      "precision": 0.15486725663716813,
+      "recall": 0.20958083832335328,
+      "false_positive_rate": 0.07487259898079185,
+      "f1": 0.178117048346056
+    },
+    "incident": {
+      "true_positives": 39,
+      "false_positives": 191,
+      "misses": 128,
+      "true_negatives": 2360,
+      "precision": 0.16956521739130434,
+      "recall": 0.23353293413173654,
+      "false_positive_rate": 0.07487259898079185,
+      "f1": 0.1964735516372796
+    },
+    "failure_episodes": 5,
+    "episodes_linked_to_incidents": 2,
+    "incident_ids_linked_only_to_labelled_healthy_operations": [
+      1
+    ]
+  },
+  "incident_onset_latency_ms": {
+    "n": 2,
+    "min": 116.98603630065918,
+    "median": 234.61198806762695,
+    "p95": 340.47534465789795,
+    "max": 352.2379398345947
+  },
+  "incident_observer_poll_ms": 50,
+  "capture_file_throughput": {
+    "records": 2845,
+    "events_per_second": {
+      "n": 5,
+      "min": 15418.790193880008,
+      "median": 16226.77940049934,
+      "p95": 16350.42916549445,
+      "max": 16374.049735869825
+    },
+    "wall_ms": {
+      "n": 5,
+      "min": 173.75054100193665,
+      "median": 175.32745899734437,
+      "p95": 184.0446084010182,
+      "max": 184.5151250017807
+    },
+    "cpu_ms": {
+      "n": 5,
+      "min": 170.264,
+      "median": 172.354,
+      "p95": 179.47579999999996,
+      "max": 179.62999999999997
+    }
+  },
+  "accelerated_normal_expiry_replay": {
+    "phase_counts": {
+      "initial small": {
+        "normal_operations": 180,
+        "anomalies": 0,
+        "incident_links": 0
+      },
+      "large 0\u201330 seconds": {
+        "normal_operations": 120,
+        "anomalies": 120,
+        "incident_links": 120,
+        "Latency exceeded the recent service median by at least six robust standard deviations.": 89,
+        "Latency exceeded the rolling service or route reference.": 31
+      },
+      "large 30\u2013120 seconds": {
+        "normal_operations": 360,
+        "anomalies": 360,
+        "incident_links": 360,
+        "Latency exceeded the rolling service or route reference.": 360
+      },
+      "large 120\u2013600 seconds": {
+        "normal_operations": 1920,
+        "anomalies": 1920,
+        "incident_links": 1920,
+        "Latency exceeded the rolling service or route reference.": 1920
+      },
+      "large 600\u2013900 seconds": {
+        "normal_operations": 1200,
+        "anomalies": 1200,
+        "incident_links": 1200,
+        "Latency exceeded the rolling service or route reference.": 1200
+      },
+      "large 900\u20131,110 seconds": {
+        "normal_operations": 840,
+        "anomalies": 0,
+        "incident_links": 0
+      },
+      "return to small": {
+        "normal_operations": 180,
+        "anomalies": 0,
+        "incident_links": 0
+      }
+    },
+    "legacy_reference_phase_counts": {
+      "initial small": {
+        "normal_operations": 180,
+        "anomalies": 0,
+        "incident_links": 0
+      },
+      "large 0\u201330 seconds": {
+        "normal_operations": 120,
+        "anomalies": 89,
+        "incident_links": 89,
+        "Latency exceeded the recent service median by at least six robust standard deviations.": 89
+      },
+      "large 30\u2013120 seconds": {
+        "normal_operations": 360,
+        "anomalies": 0,
+        "incident_links": 0
+      },
+      "large 120\u2013600 seconds": {
+        "normal_operations": 1920,
+        "anomalies": 0,
+        "incident_links": 0
+      },
+      "large 600\u2013900 seconds": {
+        "normal_operations": 1200,
+        "anomalies": 0,
+        "incident_links": 0
+      },
+      "large 900\u20131,110 seconds": {
+        "normal_operations": 840,
+        "anomalies": 0,
+        "incident_links": 0
+      },
+      "return to small": {
+        "normal_operations": 180,
+        "anomalies": 0,
+        "incident_links": 0
+      }
+    },
+    "throughput": {
+      "records": 4800,
+      "events_per_second": {
+        "n": 5,
+        "min": 3791.410673023657,
+        "median": 4209.530555026754,
+        "p95": 4264.209670169385,
+        "max": 4266.704907721407
+      },
+      "wall_ms": {
+        "n": 5,
+        "min": 1124.9899169997661,
+        "median": 1140.2696660006768,
+        "p95": 1253.4025827997539,
+        "max": 1266.0195409989683
+      },
+      "cpu_ms": {
+        "n": 5,
+        "min": 1115.0789999999997,
+        "median": 1131.996,
+        "p95": 1246.0949999999996,
+        "max": 1258.8479999999995
+      }
+    }
+  }
+}

@@ -41,6 +41,8 @@ SIGNALDECK_PORT=8123 SIGNALDECK_DATA=.local/workspace \
 
 For a live system, register a readable local file or directory in **Sources**. Directory monitoring is nonrecursive and accepts `.log`, `.txt`, `.jsonl`, and `.ndjson` files. Initial registration reads existing complete records and continues from the saved offset. Historical import accepts up to 5 MiB per file. Replay supports imports with up to 5,000 records and rates from 1 to 100 events per second. It preserves event timestamps while presenting records in order.
 
+Register independent systems as separate sources. SignalDeck scopes incident grouping and statistical history to each registered source. For timezone-less syslog records it uses the Mac's local timezone. For a syslog collection in another zone, set an IANA timezone at launch, such as `SIGNALDECK_SYSLOG_TZ=America/New_York ./run.sh`. The setting applies to newly read timezone-less syslog records and is shared by sources in that process.
+
 ## Reproduce the checks
 
 ```bash
@@ -49,13 +51,17 @@ For a live system, register a readable local file or directory in **Sources**. D
 
 npm --prefix frontend run build
 npm --prefix frontend run test:e2e
+SIGNALDECK_E2E_MODEL=llama3.2:latest npm --prefix frontend run test:e2e
 
 ./scripts/fetch_benchmark.sh
 OPENBLAS_NUM_THREADS=2 .venv/bin/python scripts/evaluate_ml.py
 .venv/bin/python -m scripts.evaluate_rag
-.venv/bin/python -m scripts.evaluate_system
+.venv/bin/python -m scripts.evaluate_investigation
+.venv/bin/python -m scripts.evaluate_live
+OPENBLAS_NUM_THREADS=2 .venv/bin/python -m scripts.evaluate_job_models
+.venv/bin/python -m scripts.evaluate_system --extended-stream
 ```
 
 The browser tests use an installed Google Chrome. The retrieval evaluation uses the local Ollama runtime. To add a runbook, put a Markdown file in [knowledge](knowledge) with `Title:` and `Source:` lines, an HTTPS source, and `##` headings. Restart to load the files. Text and metadata are indexed together. Content should come from sources you are authorized to use.
 
-[Architecture](docs/ARCHITECTURE.md) · [Dataset and methodology](docs/DATASET.md) · [Case study and limitations](docs/CASE_STUDY.md) · [Demo recording](docs/DEMO.md) · [Progress tracker](ROADMAP.md)
+[Architecture](docs/ARCHITECTURE.md) · [Dataset and methodology](docs/DATASET.md) · [Live detector evaluation](docs/ROLLING_DETECTION.md) · [Reliability audit and requirement status](docs/RELIABILITY.md) · [Case study](docs/CASE_STUDY.md) · [Demo recording](docs/DEMO.md) · [Progress tracker](ROADMAP.md)

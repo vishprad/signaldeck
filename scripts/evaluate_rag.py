@@ -78,7 +78,12 @@ def evaluate():
                             for index, row in enumerate(rows) if row["level"] != "INFO"]
                 refs, _ = retrieval.search(f'{evidence[0]["service"]} {evidence[0]["message"]}', limit=3)
                 for label, references in (("With retrieval", refs), ("Logs only", [])):
-                    outcome, status = model.analyze(evidence, references, "What happened and what should I check first?")
+                    outcome, status = model.analyze(evidence, "What happened and what should I check first?")
+                    if outcome and outcome["cause_event_id"] and references:
+                        cause = next(row for row in evidence if row["id"] == outcome["cause_event_id"])
+                        check, _ = model.recommend(cause, references)
+                        if check:
+                            outcome.update(check)
                     records[label].append({
                         "scenario": scenario, "returned": outcome is not None, "valid_citations": outcome is not None,
                         "expected_concept": bool(outcome and re.search(concept, outcome["hypothesis"], re.I)),

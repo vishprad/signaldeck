@@ -1,8 +1,10 @@
 import json
 import math
+import os
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 LEVELS = {
     "TRACE": "DEBUG", "DEBUG": "DEBUG", "INFO": "INFO", "NOTICE": "INFO",
@@ -18,6 +20,13 @@ ISO = re.compile(
 HDFS = re.compile(
     rf"^(?P<time>\d{{6}} \d{{6}}) (?P<pid>\d+) (?={LEVEL_PATTERN})"
 )
+LOG4J = re.compile(rf"^(?P<level>{LEVEL_PATTERN})\s+\[[^\]]*\]\s+(?P<service>[\w.$]+):\s*(?P<message>.*)$")
+OPENSTACK = re.compile(
+    rf"^(?:\S+\.log\S*\s+)?(?P<time>\d{{4}}-\d{{2}}-\d{{2}} \d\d:\d\d:\d\d\.\d+)\s+"
+    rf"(?P<pid>\d+)\s+(?P<level>{LEVEL_PATTERN})\s+(?P<service>[\w.]+)\s+(?P<message>\[.*)$"
+)
+REQUEST_CONTEXT = re.compile(r"^\[(req-[0-9a-f-]{36})(?:\s[^\]]*)?\]\s*", re.I)
+HTTP_TIMING = re.compile(r"\bstatus: (\d{3}) len: \d+ time: (\d+(?:\.\d+)?)\b")
 SERVICE_LEVEL = re.compile(
     rf"^\[?(?P<level>{LEVEL_PATTERN})\]?\s+(?:(?P<service>[\w.$/@-]+):\s+)?(?P<message>.*)$",
     re.I,
@@ -26,6 +35,8 @@ SYSLOG = re.compile(
     r"^(?P<time>[A-Z][a-z]{2}\s+\d{1,2}\s+\d\d:\d\d:\d\d)\s+"
     r"\S+\s+(?P<service>[^:\s\[]+)(?:\[\d+\])?:\s*(?P<message>.*)$"
 )
+APACHE = re.compile(r"^\[(?P<time>[A-Z][a-z]{2} [A-Z][a-z]{2}\s+\d{1,2} \d\d:\d\d:\d\d \d{4})\]\s+"
+                    r"\[(?P<level>debug|info|notice|warn|error|crit|alert|emerg)\]\s+(?P<message>.*)$")
 SECRET = re.compile(
     r'(?i)(\b(?:authorization|api[_-]?key|password|passwd|secret|access[_-]?token|token)'
     r'["\']?\s*[:=]\s*)(?:"[^"]*"|\'[^\']*\'|(?:bearer\s+|basic\s+)?[^\s,;\]}]+)'
@@ -98,6 +109,23 @@ def template_for(message: str) -> tuple[str, list[str]]:
     return " ".join(PARAMETER.sub(substitute, message).lower().split())[:480], values[:40]
 
 
+def syslog_timestamp(value: str, observed: float) -> float:
+    zone_name = os.getenv("SIGNALDECK_SYSLOG_TZ")
+    zone = ZoneInfo(zone_name) if zone_name else None
+    reference = datetime.fromtimestamp(observed, zone).replace(tzinfo=None)
+    wall = datetime.strptime(f"2000 {value}", "%Y %b %d %H:%M:%S")
+    # A yearless December record received around New Year usually belongs to last year.
+    year = reference.year - (wall > reference.replace(year=2000) + timedelta(days=1))
+    wall = wall.replace(year=year)
+    candidates = {
+        wall.replace(tzinfo=zone, fold=fold).timestamp() for fold in (0, 1)
+    }
+    candidates = [ts for ts in candidates if datetime.fromtimestamp(ts, zone).replace(tzinfo=None) == wall]
+    if not candidates:
+        raise ValueError("Nonexistent local syslog time")
+    return max((ts for ts in candidates if ts <= observed), default=min(candidates))
+
+
 def parse(raw: str, fallback: float, default_service: str) -> Event:
     original = raw.strip("\r\n")
     raw = redact(original)[:16_384]
@@ -127,9 +155,22 @@ def parse(raw: str, fallback: float, default_service: str) -> Event:
                 if isinstance(data.get(key), (str, int, float)):
                     parameters[key] = data[key] if isinstance(data[key], (int, float)) else redact(data[key])[:400]
     if fmt == "text":
-        if match := ISO.match(raw):
+        if match := OPENSTACK.match(raw):
+            ts = timestamp(match["time"], fallback)
+            service, severity, message, fmt = match["service"], LEVELS[match["level"]], match["message"], "OpenStack"
+            parameters["pid"] = int(match["pid"])
+            if request := REQUEST_CONTEXT.match(message):
+                trace = request[1]
+            if metrics := HTTP_TIMING.search(message):
+                seconds = float(metrics[2])
+                if seconds <= 1e6:
+                    duration = seconds * 1000
+                parameters["status"] = int(metrics[1])
+        elif match := ISO.match(raw):
             ts = timestamp(match["time"], fallback)
             message, fmt = match["message"], "timestamped"
+            if header := LOG4J.match(message):
+                service, severity, message, fmt = header["service"], LEVELS[header["level"]], header["message"], "log4j"
         elif match := HDFS.match(raw):
             try:
                 date = datetime.strptime(match["time"], "%y%m%d %H%M%S")
@@ -139,16 +180,19 @@ def parse(raw: str, fallback: float, default_service: str) -> Event:
             except ValueError:
                 fmt = "malformed HDFS"
         elif match := SYSLOG.match(raw):
-            seen = datetime.fromtimestamp(fallback, timezone.utc)
             try:
-                date = datetime.strptime(f'{seen.year} {match["time"]}', "%Y %b %d %H:%M:%S")
-                ts = date.replace(tzinfo=timezone.utc).timestamp()
-                if ts > fallback + 86_400:
-                    ts = date.replace(year=seen.year - 1, tzinfo=timezone.utc).timestamp()
+                ts = syslog_timestamp(match["time"], fallback)
                 message, service, fmt = match["message"], match["service"], "syslog"
-            except ValueError:
+            except (ValueError, OverflowError, OSError):
                 fmt = "malformed syslog"
-        if match := SERVICE_LEVEL.match(message):
+        elif match := APACHE.match(raw):
+            try:
+                ts = datetime.strptime(match["time"], "%a %b %d %H:%M:%S %Y").replace(tzinfo=timezone.utc).timestamp()
+                severity = LEVELS.get(match["level"].upper(), "CRITICAL")
+                message, fmt = match["message"], "Apache error log"
+            except ValueError:
+                fmt = "malformed Apache time"
+        if severity == "UNKNOWN" and (match := SERVICE_LEVEL.match(message)):
             severity = LEVELS[match["level"].upper()]
             service, message = match["service"] or service, match["message"]
             if fmt == "text":

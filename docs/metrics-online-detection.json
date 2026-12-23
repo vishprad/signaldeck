@@ -1,0 +1,978 @@
+{
+  "features": [
+    "warm",
+    "declared",
+    "warn",
+    "diagnostic",
+    "server_status",
+    "client_status",
+    "latency_surprise",
+    "incident_rate_surprise",
+    "fast_rate_surprise",
+    "volume_surprise",
+    "unseen_template",
+    "template_surprise",
+    "transition_surprise",
+    "transition_supported",
+    "trace_prior_signals",
+    "trace_prior_events"
+  ],
+  "development": {
+    "leave_one_workload_out": {
+      "baseline": {
+        "true_positives": 71,
+        "false_positives": 0,
+        "misses": 0,
+        "true_negatives": 318,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "contextual rule": {
+        "true_positives": 71,
+        "false_positives": 0,
+        "misses": 0,
+        "true_negatives": 318,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "logistic regression": {
+        "true_positives": 0,
+        "false_positives": 1,
+        "misses": 71,
+        "true_negatives": 317,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0031446540880503146
+      },
+      "isolation forest": {
+        "true_positives": 0,
+        "false_positives": 2,
+        "misses": 71,
+        "true_negatives": 316,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.006289308176100629
+      },
+      "baseline + logistic": {
+        "true_positives": 71,
+        "false_positives": 1,
+        "misses": 0,
+        "true_negatives": 317,
+        "precision": 0.9861111111111112,
+        "recall": 1.0,
+        "f1": 0.993006993006993,
+        "false_positive_rate": 0.0031446540880503146
+      }
+    },
+    "events": 389,
+    "profiles": [
+      "api",
+      "batch",
+      "checkout-east",
+      "checkout-west",
+      "worker"
+    ],
+    "eligible": [
+      "contextual rule"
+    ],
+    "best_candidate_for_comparison": "contextual rule"
+  },
+  "config": {
+    "seed": 42,
+    "supervised_threshold": 0.65,
+    "isolation_fit_quantile": 0.01,
+    "history_limit": 256
+  },
+  "holdout": {
+    "capture_sha256": {
+      "node-labels.jsonl": "8d850dd35e849d3fab6265077a4849b004ed3da85a9202f77ab54472075cbf4f",
+      "node.jsonl": "29aed773c77127ae5b778e2e1e401c3926e98c0e415891d2d71938fc1344eaa8",
+      "sqlite-labels.jsonl": "e0e714688b77b68fdfaa985b4eb1b861d0520cd2e33f7f42657a8b1c7bee7e86",
+      "sqlite.jsonl": "8bfe60a03824842ac2912afe0fc1bbc2cc07b7d619329015a05226aa5e4b0352"
+    },
+    "workloads": {
+      "node": {
+        "events": 490,
+        "formats": {
+          "JSON": 490
+        },
+        "warm_events": 430,
+        "events_with_transition_support": 407,
+        "client_requests": 245,
+        "capture_span_seconds": 437.7304918766022,
+        "largest_inter_request_gap_seconds": 103.39136409759521,
+        "methods": {
+          "baseline": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 1,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null
+            ]
+          },
+          "contextual rule": {
+            "client_failures": {
+              "true_positives": 15,
+              "false_positives": 0,
+              "misses": 3,
+              "true_negatives": 227,
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 15,
+              "false_positives": 0,
+              "misses": 3,
+              "true_negatives": 227,
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 1,
+            "matched_failure_delay_ms": {
+              "n": 15,
+              "median": 1.1417865753173828,
+              "p95": 2.056431770324707,
+              "min": 1.0080337524414062,
+              "max": 2.135038375854492
+            },
+            "failure_episode_first_signal_ms": [
+              4058.1839084625244
+            ]
+          },
+          "logistic regression": {
+            "client_failures": {
+              "true_positives": 12,
+              "false_positives": 19,
+              "misses": 6,
+              "true_negatives": 208,
+              "precision": 0.3870967741935484,
+              "recall": 0.6666666666666666,
+              "f1": 0.4897959183673469,
+              "false_positive_rate": 0.08370044052863436
+            },
+            "injection_windows": {
+              "true_positives": 12,
+              "false_positives": 19,
+              "misses": 6,
+              "true_negatives": 208,
+              "precision": 0.3870967741935484,
+              "recall": 0.6666666666666666,
+              "f1": 0.4897959183673469,
+              "false_positive_rate": 0.08370044052863436
+            },
+            "healthy_slo_exceedances": 1,
+            "matched_failure_delay_ms": {
+              "n": 12,
+              "median": 1.0360479354858398,
+              "p95": 1.5382170677185052,
+              "min": 0.09894371032714844,
+              "max": 2.0227432250976562
+            },
+            "failure_episode_first_signal_ms": [
+              4657.183885574341
+            ]
+          },
+          "isolation forest": {
+            "client_failures": {
+              "true_positives": 18,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 227,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 18,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 227,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 1,
+            "matched_failure_delay_ms": {
+              "n": 18,
+              "median": 1.3089179992675781,
+              "p95": 3.0655026435851966,
+              "min": 1.0080337524414062,
+              "max": 8.06117057800293
+            },
+            "failure_episode_first_signal_ms": [
+              2.1839141845703125
+            ]
+          },
+          "baseline + logistic": {
+            "client_failures": {
+              "true_positives": 12,
+              "false_positives": 0,
+              "misses": 6,
+              "true_negatives": 227,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 12,
+              "false_positives": 0,
+              "misses": 6,
+              "true_negatives": 227,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 1,
+            "matched_failure_delay_ms": {
+              "n": 12,
+              "median": 1.1409521102905273,
+              "p95": 2.0732760429382324,
+              "min": 1.0080337524414062,
+              "max": 2.135038375854492
+            },
+            "failure_episode_first_signal_ms": [
+              4657.183885574341
+            ]
+          }
+        }
+      },
+      "sqlite": {
+        "events": 490,
+        "formats": {
+          "JSON": 490
+        },
+        "warm_events": 428,
+        "events_with_transition_support": 404,
+        "client_requests": 245,
+        "capture_span_seconds": 437.7327358722687,
+        "largest_inter_request_gap_seconds": 103.35671973228455,
+        "methods": {
+          "baseline": {
+            "client_failures": {
+              "true_positives": 3,
+              "false_positives": 0,
+              "misses": 22,
+              "true_negatives": 220,
+              "precision": 1.0,
+              "recall": 0.12,
+              "f1": 0.21428571428571427,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 3,
+              "false_positives": 0,
+              "misses": 22,
+              "true_negatives": 220,
+              "precision": 1.0,
+              "recall": 0.12,
+              "f1": 0.21428571428571427,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": {
+              "n": 3,
+              "median": 12.056112289428711,
+              "p95": 3285.23473739624,
+              "min": 10.451078414916992,
+              "max": 3648.921251296997
+            },
+            "failure_episode_first_signal_ms": [
+              3848.708152770996,
+              37510.39695739746
+            ]
+          },
+          "contextual rule": {
+            "client_failures": {
+              "true_positives": 20,
+              "false_positives": 0,
+              "misses": 5,
+              "true_negatives": 220,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 20,
+              "false_positives": 0,
+              "misses": 5,
+              "true_negatives": 220,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": {
+              "n": 20,
+              "median": 61.698079109191895,
+              "p95": 249.95572566986337,
+              "min": 8.807182312011719,
+              "max": 3648.921251296997
+            },
+            "failure_episode_first_signal_ms": [
+              3848.708152770996,
+              10.784149169921875
+            ]
+          },
+          "logistic regression": {
+            "client_failures": {
+              "true_positives": 14,
+              "false_positives": 24,
+              "misses": 11,
+              "true_negatives": 196,
+              "precision": 0.3684210526315789,
+              "recall": 0.56,
+              "f1": 0.4444444444444444,
+              "false_positive_rate": 0.10909090909090909
+            },
+            "injection_windows": {
+              "true_positives": 14,
+              "false_positives": 24,
+              "misses": 11,
+              "true_negatives": 196,
+              "precision": 0.3684210526315789,
+              "recall": 0.56,
+              "f1": 0.4444444444444444,
+              "false_positive_rate": 0.10909090909090909
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": {
+              "n": 14,
+              "median": 0.0,
+              "p95": 1323.3132600784288,
+              "min": 0.0,
+              "max": 3648.921251296997
+            },
+            "failure_episode_first_signal_ms": [
+              3848.708152770996,
+              37114.51196670532
+            ]
+          },
+          "isolation forest": {
+            "client_failures": {
+              "true_positives": 20,
+              "false_positives": 0,
+              "misses": 5,
+              "true_negatives": 220,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 20,
+              "false_positives": 0,
+              "misses": 5,
+              "true_negatives": 220,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": {
+              "n": 20,
+              "median": 62.29209899902344,
+              "p95": 249.95572566986337,
+              "min": 8.807182312011719,
+              "max": 3648.921251296997
+            },
+            "failure_episode_first_signal_ms": [
+              62.16001510620117,
+              10.784149169921875
+            ]
+          },
+          "baseline + logistic": {
+            "client_failures": {
+              "true_positives": 14,
+              "false_positives": 0,
+              "misses": 11,
+              "true_negatives": 220,
+              "precision": 1.0,
+              "recall": 0.56,
+              "f1": 0.717948717948718,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 14,
+              "false_positives": 0,
+              "misses": 11,
+              "true_negatives": 220,
+              "precision": 1.0,
+              "recall": 0.56,
+              "f1": 0.717948717948718,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": {
+              "n": 14,
+              "median": 62.75010108947754,
+              "p95": 1323.3132600784288,
+              "min": 10.451078414916992,
+              "max": 3648.921251296997
+            },
+            "failure_episode_first_signal_ms": [
+              3848.708152770996,
+              37114.51196670532
+            ]
+          }
+        }
+      },
+      "apache": {
+        "events": 1999,
+        "formats": {
+          "Apache error log": 1999
+        },
+        "warm_events": 1459,
+        "events_with_transition_support": 1267,
+        "methods": {
+          "baseline": {
+            "alerts": 0,
+            "alert_fraction": 0.0
+          },
+          "contextual rule": {
+            "alerts": 0,
+            "alert_fraction": 0.0
+          },
+          "logistic regression": {
+            "alerts": 0,
+            "alert_fraction": 0.0
+          },
+          "isolation forest": {
+            "alerts": 30,
+            "alert_fraction": 0.015007503751875938
+          },
+          "baseline + logistic": {
+            "alerts": 0,
+            "alert_fraction": 0.0
+          }
+        },
+        "sha256": "c7efa3eb686e3a96bd2f8f4457b2a7887e9cf2f3649327f1b4e87af841363ce8"
+      }
+    },
+    "timing": {
+      "baseline": {
+        "wall_ms": {
+          "n": 5,
+          "median": 176.4037079992704,
+          "p95": 180.11816640137113,
+          "min": 173.29674999928102,
+          "max": 180.27683300169883
+        },
+        "cpu_ms": {
+          "n": 5,
+          "median": 173.7409999999997,
+          "p95": 177.6229999999991,
+          "min": 170.74800000000013,
+          "max": 177.79099999999914
+        },
+        "records": [
+          1999,
+          1999,
+          1999,
+          1999,
+          1999
+        ],
+        "alerts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "contextual rule": {
+        "wall_ms": {
+          "n": 5,
+          "median": 358.0097920021217,
+          "p95": 388.0382829986047,
+          "min": 356.9842079996306,
+          "max": 394.3179579982825
+        },
+        "cpu_ms": {
+          "n": 5,
+          "median": 355.9200000000011,
+          "p95": 386.0021999999999,
+          "min": 355.2240000000007,
+          "max": 392.39999999999986
+        },
+        "records": [
+          1999,
+          1999,
+          1999,
+          1999,
+          1999
+        ],
+        "alerts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logistic regression": {
+        "wall_ms": {
+          "n": 5,
+          "median": 357.1750830014935,
+          "p95": 362.3531577984977,
+          "min": 355.4961669979093,
+          "max": 362.4706659975345
+        },
+        "cpu_ms": {
+          "n": 5,
+          "median": 354.65999999999997,
+          "p95": 359.73679999999956,
+          "min": 352.5960000000001,
+          "max": 359.89999999999964
+        },
+        "records": [
+          1999,
+          1999,
+          1999,
+          1999,
+          1999
+        ],
+        "alerts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "isolation forest": {
+        "wall_ms": {
+          "n": 5,
+          "median": 361.231165999925,
+          "p95": 367.35620880135684,
+          "min": 360.3265409983578,
+          "max": 368.84220900174114
+        },
+        "cpu_ms": {
+          "n": 5,
+          "median": 358.36699999999945,
+          "p95": 364.56900000000013,
+          "min": 357.4779999999995,
+          "max": 365.97100000000006
+        },
+        "records": [
+          1999,
+          1999,
+          1999,
+          1999,
+          1999
+        ],
+        "alerts": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      "baseline + logistic": {
+        "wall_ms": {
+          "n": 5,
+          "median": 357.84762500043144,
+          "p95": 359.8259748003329,
+          "min": 354.72049999953015,
+          "max": 360.01233299975866
+        },
+        "cpu_ms": {
+          "n": 5,
+          "median": 355.2519999999992,
+          "p95": 357.20059999999984,
+          "min": 352.2229999999995,
+          "max": 357.3459999999997
+        },
+        "records": [
+          1999,
+          1999,
+          1999,
+          1999,
+          1999
+        ],
+        "alerts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "memory": {
+      "baseline": {
+        "peak_mib": 159.09375,
+        "prior_peak_mib": 156.0,
+        "records": 1999
+      },
+      "contextual rule": {
+        "peak_mib": 160.96875,
+        "prior_peak_mib": 156.125,
+        "records": 1999
+      },
+      "logistic regression": {
+        "peak_mib": 161.03125,
+        "prior_peak_mib": 156.171875,
+        "records": 1999
+      },
+      "isolation forest": {
+        "peak_mib": 161.078125,
+        "prior_peak_mib": 156.171875,
+        "records": 1999
+      },
+      "baseline + logistic": {
+        "peak_mib": 160.78125,
+        "prior_peak_mib": 155.84375,
+        "records": 1999
+      }
+    }
+  },
+  "repeat_capture": {
+    "capture_sha256": {
+      "node-labels.jsonl": "3602323eb72cdf2d9510f7f14b85be923c46ddc22c2a4d3d634ff3d8fb5cb26e",
+      "node.jsonl": "aaa67b5f59210d364b4d1b717996a352f8e730e86c9a1eb1cc30b3b92f3fcdc5",
+      "sqlite-labels.jsonl": "715822429b1eee78b6740643b8c68500efc8012c865269af77f6dc2f67389346",
+      "sqlite.jsonl": "0e3d6ecad40950c1432eb64dbf5fde11fce39f851d6dc04d1898d2dca0cc4cb6"
+    },
+    "workloads": {
+      "node": {
+        "events": 490,
+        "formats": {
+          "JSON": 490
+        },
+        "warm_events": 0,
+        "events_with_transition_support": 0,
+        "client_requests": 245,
+        "capture_span_seconds": 48.81428027153015,
+        "largest_inter_request_gap_seconds": 0.23513102531433105,
+        "methods": {
+          "baseline": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null
+            ]
+          },
+          "contextual rule": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null
+            ]
+          },
+          "logistic regression": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null
+            ]
+          },
+          "isolation forest": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null
+            ]
+          },
+          "baseline + logistic": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 18,
+              "true_negatives": 227,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null
+            ]
+          }
+        }
+      },
+      "sqlite": {
+        "events": 490,
+        "formats": {
+          "JSON": 490
+        },
+        "warm_events": 0,
+        "events_with_transition_support": 0,
+        "client_requests": 245,
+        "capture_span_seconds": 48.81718397140503,
+        "largest_inter_request_gap_seconds": 0.2047739028930664,
+        "methods": {
+          "baseline": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null,
+              null
+            ]
+          },
+          "contextual rule": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null,
+              null
+            ]
+          },
+          "logistic regression": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null,
+              null
+            ]
+          },
+          "isolation forest": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null,
+              null
+            ]
+          },
+          "baseline + logistic": {
+            "client_failures": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "injection_windows": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 25,
+              "true_negatives": 220,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "healthy_slo_exceedances": 0,
+            "matched_failure_delay_ms": null,
+            "failure_episode_first_signal_ms": [
+              null,
+              null
+            ]
+          }
+        }
+      }
+    }
+  }
+}

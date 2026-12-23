@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
@@ -71,9 +72,14 @@ async def worker(store, demo, replay):
 
 
 def create_app(directory=None):
+    if zone := os.getenv("SIGNALDECK_SYSLOG_TZ"):
+        try:
+            ZoneInfo(zone)
+        except (ZoneInfoNotFoundError, ValueError) as error:
+            raise ValueError("SIGNALDECK_SYSLOG_TZ must name an installed IANA timezone") from error
     directory = Path(directory or os.getenv("SIGNALDECK_DATA", ROOT / ".local")).expanduser().resolve()
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    store = Store(directory / "signaldeck.sqlite3")
+    store = Store(directory / "signaldeck.sqlite3", rolling_live=os.getenv("SIGNALDECK_LIVE_DETECTOR") != "baseline")
     model = LocalModel()
     retrieval = Retrieval(store, model, ROOT / "knowledge")
     demo, replay = Demo(store, directory / "demo"), Replay(store)
@@ -240,9 +246,9 @@ def create_app(directory=None):
     @app.get("/api/evaluation")
     def evaluation():
         results = {}
-        for name in ("ml", "rag", "system"):
+        for name in ("ml", "rag", "system", "live", "investigation", "job-models"):
             path = ROOT / "docs" / f"metrics-{name}.json"
-            results[name] = json.loads(path.read_text()) if path.is_file() else None
+            results[name.replace("-", "_")] = json.loads(path.read_text()) if path.is_file() else None
         return results
 
     @app.get("/api/updates")

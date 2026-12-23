@@ -1,4 +1,5 @@
-"""Measure ingestion, demo detection, correlation, retrieval, and bounded assistant routing."""
+"""Measure ingestion, recovery, demo correlation and bounded assistant routing."""
+import argparse
 import csv
 import itertools
 import json
@@ -202,13 +203,80 @@ def background_latency(folder):
     return {"append_to_api_median": round(median(samples), 2), "append_to_api_max": round(max(samples), 2)}
 
 
+def sustained_recovery(folder, batches=24):
+    watched = folder / "sustained.log"
+    watched.touch()
+    workspace = folder / "sustained-workspace"
+    size, pause = 250, 0.5
+    latencies = []
+
+    def append(first, count):
+        with watched.open("a") as stream:
+            stream.writelines(f"INFO sustained: sequence {index}\n" for index in range(first, first + count))
+
+    def await_count(client, expected):
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            result = client.get("/api/dashboard?mode=live").json()
+            if result["events"] == expected:
+                return
+            time.sleep(0.02)
+        raise RuntimeError(f"Did not observe {expected} unique events")
+
+    time_start, cpu_start = time.perf_counter(), time.process_time()
+    with TestClient(create_app(workspace)) as client:
+        client.post("/api/sources", json={"path": str(watched)}).raise_for_status()
+        for batch in range(batches):
+            scheduled = time_start + batch * pause
+            time.sleep(max(0, scheduled - time.perf_counter()))
+            before = time.perf_counter()
+            append(batch * size, size)
+            await_count(client, (batch + 1) * size)
+            latencies.append((time.perf_counter() - before) * 1000)
+    sustained_seconds = time.perf_counter() - time_start
+    cpu = time.process_time() - cpu_start
+    with watched.open("a") as stream:
+        stream.write("INFO sustained: during downtime\nINFO sustained: partial")
+    with TestClient(create_app(workspace)) as client:
+        await_count(client, batches * size + 1)
+        with watched.open("a") as stream:
+            stream.write(" completed\n")
+        await_count(client, batches * size + 2)
+        watched.rename(watched.with_suffix(".log.1"))
+        append(batches * size + 2, 1)
+        await_count(client, batches * size + 3)
+        rows = client.app.state.store.rows("SELECT count(*) AS total,count(DISTINCT message) AS unique_count FROM events")[0]
+    if rows["total"] != rows["unique_count"] or rows["total"] != batches * size + 3:
+        raise RuntimeError(f"Recovery lost or duplicated records: {rows}")
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    disk = sum(file.stat().st_size for file in workspace.glob("signaldeck.sqlite3*"))
+    return {
+        "sustained_records": batches * size, "sustained_seconds": round(sustained_seconds, 2),
+        "sustained_batch_visibility_median": round(median(latencies), 2),
+        "sustained_batch_visibility_p95": round(sorted(latencies)[int(0.95 * (len(latencies) - 1))], 2),
+        "sustained_cpu_core_utilization": round(cpu / sustained_seconds * 100, 1),
+        "sustained_process_peak_rss": round(rss / ((1024 if sys.platform == "darwin" else 1) * 1024), 1),
+        "sustained_database_mib": round(disk / 1024**2, 2),
+        "recovery_unique_records": rows["unique_count"],
+    }
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extended-stream", action="store_true", help="Also test a 30,000-event, one-minute paced stream.")
+    parser.add_argument("--output", type=Path, default=ROOT / "docs/metrics-system.json")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="signaldeck-system-") as temporary:
         folder = Path(temporary)
         store, measurements = benchmark(folder)
         measurements.update(run_demo(store, folder))
         measurements.update(parsing_oracle())
         measurements.update(background_latency(folder))
+        measurements.update(sustained_recovery(folder))
+        if args.extended_stream:
+            extended = folder / "extended"
+            extended.mkdir()
+            measurements.update({f"extended_{key}": value for key, value in sustained_recovery(extended, 120).items()})
     result = {
         "measurements": measurements,
         "unit_notes": {
@@ -222,6 +290,12 @@ if __name__ == "__main__":
             "hdfs_oracle_lines": "labelled records", "hdfs_parser_field_accuracy": "%",
             "hdfs_template_pair_precision": "%", "hdfs_template_pair_recall": "%",
             "append_to_api_median": "ms over six writes", "append_to_api_max": "ms over six writes",
+            "sustained_records": "events", "sustained_seconds": "seconds",
+            "sustained_batch_visibility_median": "ms", "sustained_batch_visibility_p95": "ms",
+            "sustained_cpu_core_utilization": "% of one core",
+            "sustained_process_peak_rss": "MiB (benchmark process lifetime)",
+            "sustained_database_mib": "MiB including SQLite sidecar files",
+            "recovery_unique_records": "after append during shutdown, partial line and rotation",
         },
         "workload": "24,000 appended plain-text records and six controlled scenarios; 12 baseline requests and 5 scenario requests per session.",
         "limitations": [
@@ -230,5 +304,10 @@ if __name__ == "__main__":
             "Grouping labels pair requests from the same injected scenario and session. The comparison does not establish production accuracy.",
         ],
     }
-    (ROOT / "docs" / "metrics-system.json").write_text(json.dumps(result, indent=2) + "\n")
+    if args.extended_stream:
+        result["unit_notes"].update({
+            key: result["unit_notes"][key.removeprefix("extended_")]
+            for key in measurements if key.startswith("extended_")
+        })
+    args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

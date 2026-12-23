@@ -4,8 +4,8 @@
   "retrieval": {
     "BM25": {
       "recall_at_3": 0.9583,
-      "mrr": 0.9444,
-      "ndcg_at_3": 0.9261
+      "mrr": 0.9028,
+      "ndcg_at_3": 0.8953
     },
     "MiniLM": {
       "recall_at_3": 0.9583,
@@ -19,8 +19,8 @@
     },
     "Hybrid + reranking": {
       "recall_at_3": 0.9583,
-      "mrr": 0.9167,
-      "ndcg_at_3": 0.9063
+      "mrr": 0.875,
+      "ndcg_at_3": 0.8755
     }
   },
   "rankings": {
@@ -31,11 +31,12 @@
           "Opening a database file"
         ],
         "top_three": [
+          "Port already in use",
           "Opening a database file"
         ],
         "recall_at_3": 1.0,
-        "mrr": 1.0,
-        "ndcg_at_3": 1.0
+        "mrr": 0.5,
+        "ndcg_at_3": 0.6309297535714575
       },
       {
         "query": "Concurrent writers get a busy error while a transaction is running",
@@ -44,8 +45,8 @@
         ],
         "top_three": [
           "Lock contention",
-          "Malformed response payload",
-          "Upstream unavailable"
+          "Port already in use",
+          "Malformed response payload"
         ],
         "recall_at_3": 1.0,
         "mrr": 1.0,
@@ -58,7 +59,8 @@
         ],
         "top_three": [
           "Upstream unavailable",
-          "Slow requests and gateway timeouts"
+          "Slow requests and gateway timeouts",
+          "Port already in use"
         ],
         "recall_at_3": 1.0,
         "mrr": 1.0,
@@ -97,8 +99,8 @@
         ],
         "top_three": [
           "Rejected credentials",
-          "Lock contention",
-          "Interpreting an exception chain"
+          "Port already in use",
+          "Lock contention"
         ],
         "recall_at_3": 1.0,
         "mrr": 1.0,
@@ -197,8 +199,8 @@
         ],
         "top_three": [
           "Opening a database file",
-          "Malformed response payload",
-          "Rejected credentials"
+          "Port already in use",
+          "Malformed response payload"
         ],
         "recall_at_3": 1.0,
         "mrr": 1.0,
@@ -368,8 +370,8 @@
         ],
         "top_three": [
           "Opening a database file",
-          "Malformed response payload",
-          "Rejected credentials"
+          "Port already in use",
+          "Malformed response payload"
         ],
         "recall_at_3": 1.0,
         "mrr": 1.0,
@@ -439,7 +441,7 @@
         "top_three": [
           "Rejected credentials",
           "Interpreting an exception chain",
-          "Lock contention"
+          "Port already in use"
         ],
         "recall_at_3": 1.0,
         "mrr": 1.0,
@@ -538,13 +540,13 @@
           "Opening a database file"
         ],
         "top_three": [
+          "Port already in use",
           "Opening a database file",
-          "Malformed response payload",
-          "Rejected credentials"
+          "Malformed response payload"
         ],
         "recall_at_3": 1.0,
-        "mrr": 1.0,
-        "ndcg_at_3": 1.0
+        "mrr": 0.5,
+        "ndcg_at_3": 0.6309297535714575
       },
       {
         "query": "Concurrent writers get a busy error while a transaction is running",
@@ -610,7 +612,7 @@
         "top_three": [
           "Rejected credentials",
           "Interpreting an exception chain",
-          "Lock contention"
+          "Port already in use"
         ],
         "recall_at_3": 1.0,
         "mrr": 1.0,
@@ -726,11 +728,13 @@
         "expected_concept": true,
         "status": "Local Llama analysis",
         "output": {
-          "summary": "orders-db recorded \u201cSQLite database connection failed: unable to open database file\u201d [E-2].",
-          "hypothesis": "A possible contributor is the event from orders-db: \u201cSQLite database connection failed: unable to open database file\u201d [E-2].",
+          "summary": "gateway recorded \u201cOrder request failed\u201d [E-4].",
+          "hypothesis": "A possible contributor is the event from orders: \u201cDatabase unavailable during order lookup\u201d [E-3].",
+          "cause_event_id": "E-3",
           "next_check": "Check the configured absolute database path, prerequisite directory and filesystem permissions from the same account that runs the service.",
           "evidence": [
-            "E-2"
+            "E-4",
+            "E-3"
           ],
           "sources": [
             "D-2ec5df5da"
@@ -744,11 +748,11 @@
         "expected_concept": true,
         "status": "Local Llama analysis",
         "output": {
-          "summary": "gateway recorded \u201cOrder request failed\u201d [E-3].",
+          "summary": "orders recorded \u201cJSONDecodeError while decoding order payload: Expecting property name enclosed in double quotes\u201d [E-2].",
           "hypothesis": "A possible contributor is the event from orders: \u201cJSONDecodeError while decoding order payload: Expecting property name enclosed in double quotes\u201d [E-2].",
-          "next_check": "Check the content type and a safely redacted excerpt of the input at the logged error position.",
+          "cause_event_id": "E-2",
+          "next_check": "Validate the payload boundary and error handling before attempting to retry.",
           "evidence": [
-            "E-3",
             "E-2"
           ],
           "sources": [
@@ -765,6 +769,7 @@
         "output": {
           "summary": "identity recorded \u201cAuthentication rejected invalid credentials\u201d [E-2].",
           "hypothesis": "A possible contributor is the event from identity: \u201cAuthentication rejected invalid credentials\u201d [E-2].",
+          "cause_event_id": "E-2",
           "next_check": "Verify that the expected authentication scheme is being used and check whether the credential has expired.",
           "evidence": [
             "E-2"
@@ -783,6 +788,7 @@
         "output": {
           "summary": "gateway recorded \u201cOrder request upstream failure\u201d [E-3].",
           "hypothesis": "A possible contributor is the event from orders: \u201cUpstream order worker is unavailable\u201d [E-2].",
+          "cause_event_id": "E-2",
           "next_check": "Inspect dependency health, worker readiness, saturation, and recent restarts.",
           "evidence": [
             "E-3",
@@ -802,11 +808,13 @@
         "expected_concept": true,
         "status": "Local Llama analysis",
         "output": {
-          "summary": "orders-db recorded \u201cSQLite database connection failed: unable to open database file\u201d [E-2].",
-          "hypothesis": "A possible contributor is the event from orders-db: \u201cSQLite database connection failed: unable to open database file\u201d [E-2].",
+          "summary": "gateway recorded \u201cOrder request failed\u201d [E-4].",
+          "hypothesis": "A possible contributor is the event from orders: \u201cDatabase unavailable during order lookup\u201d [E-3].",
+          "cause_event_id": "E-3",
           "next_check": "",
           "evidence": [
-            "E-2"
+            "E-4",
+            "E-3"
           ],
           "sources": []
         }
@@ -818,11 +826,11 @@
         "expected_concept": true,
         "status": "Local Llama analysis",
         "output": {
-          "summary": "gateway recorded \u201cOrder request failed\u201d [E-3].",
+          "summary": "orders recorded \u201cJSONDecodeError while decoding order payload: Expecting property name enclosed in double quotes\u201d [E-2].",
           "hypothesis": "A possible contributor is the event from orders: \u201cJSONDecodeError while decoding order payload: Expecting property name enclosed in double quotes\u201d [E-2].",
+          "cause_event_id": "E-2",
           "next_check": "",
           "evidence": [
-            "E-3",
             "E-2"
           ],
           "sources": []
@@ -837,6 +845,7 @@
         "output": {
           "summary": "identity recorded \u201cAuthentication rejected invalid credentials\u201d [E-2].",
           "hypothesis": "A possible contributor is the event from identity: \u201cAuthentication rejected invalid credentials\u201d [E-2].",
+          "cause_event_id": "E-2",
           "next_check": "",
           "evidence": [
             "E-2"
@@ -853,6 +862,7 @@
         "output": {
           "summary": "gateway recorded \u201cOrder request upstream failure\u201d [E-3].",
           "hypothesis": "A possible contributor is the event from orders: \u201cUpstream order worker is unavailable\u201d [E-2].",
+          "cause_event_id": "E-2",
           "next_check": "",
           "evidence": [
             "E-3",

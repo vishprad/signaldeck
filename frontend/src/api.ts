@@ -54,25 +54,67 @@ export interface Source {
 export interface AssistantResponse {
   answer: string; analysis: Analysis | null; generation: string | null; retrieval?: string;
   rows: Record<string, string | number | null>[]; sources: Citation[]; similar: Match[];
-  trace: { tool: string; records: number; elapsed_ms: number; result: string }[];
+  trace: { tool: string; records: number; elapsed_ms: number; result: string; status?: string }[];
   query: { sql: string; parameters: unknown[] } | null;
 }
 
 export interface Metric {
   precision: number; recall: number; f1: number; false_positive_rate: number; confusion_matrix: number[][];
 }
+interface DetectionCounts { true_positives: number; false_positives: number; misses: number }
+interface IncidentPairs {
+  incorrect_merges_pairs: number; incorrect_splits_pairs: number; unlinked_expected_events: number;
+}
+interface SessionEvaluation {
+  declared_error_signals?: DetectionCounts; statistical_signals?: DetectionCounts;
+  diagnostic_signals?: DetectionCounts; any_observed_signal?: DetectionCounts;
+}
+interface ExplanationEvaluation {
+  cases: number; factual_quotes: number; observation_correct: number; cause_supported: number;
+  check_correct: number; irrelevant_check: number;
+}
+interface RankedEvaluation { cases: number; top_one: number; top_three: number; mean_reciprocal_rank: number }
 export interface Evaluation {
   ml: {
     dataset: string; selected_on_validation: string; scope: string;
     partitions: Record<string, { blocks: number; anomalies: number; groups: number }>;
     models: Record<string, { test: Metric; validation: Metric; threshold: number; test_inference_ms: number }>;
     test_error_profiles: Record<string, Record<string, number>[]>;
+    split_method?: string;
+    pre_hash_overlap?: Record<string, Record<string, { signatures_across_partitions: number; test_blocks_sharing_signature: number }>>;
+    original_split?: { selected_on_validation: string; models: Record<string, { test: Metric }> };
   } | null;
   rag: {
     queries: number; retrieval: Record<string, { recall_at_3: number; mrr: number; ndcg_at_3: number }>;
+    scope?: string; llm_scope?: string;
     llm?: Record<string, { cases: number; returned: number; valid_citations: number; expected_concept: number }>;
   } | null;
-  system: { measurements: Record<string, number>; unit_notes: Record<string, string> } | null;
+  system: { measurements: Record<string, number>; unit_notes: Record<string, string>; workload?: string; limitations?: string[] } | null;
+  live: {
+    controlled: {
+      events: number; statistical_anomaly: DetectionCounts; declared_error: DetectionCounts;
+      incorrect_merges_pairs: number; incorrect_splits_pairs: number; unlinked_expected_events: number;
+      cross_source_merge_pairs: number;
+    };
+    mixed_incidents?: IncidentPairs;
+    hadoop?: SessionEvaluation & {
+      jobs?: number; externally_labelled_fault_runs?: number;
+      fault_run_observability?: { matching_succeeded_history_filename: number };
+    };
+    openstack?: SessionEvaluation & { instances?: number; labelled_fault_instances?: number };
+  } | null;
+  job_models?: {
+    jobs: number; campaigns: number; scope: string;
+    models: Record<string, DetectionCounts & { f1: number | null }>;
+  } | null;
+  investigation: {
+    retrieval: Record<string, RankedEvaluation>;
+    similarity: RankedEvaluation & { irrelevant_results_for_unrelated_query: number };
+    queries: { cases: number; correct: number };
+    explanations: Record<string, ExplanationEvaluation>;
+    fresh_explanations?: Record<string, ExplanationEvaluation>;
+    fresh_cause_agreement?: { cases?: number; identical_hypotheses?: number };
+  } | null;
 }
 
 export async function api<T>(path: string, body?: unknown, method = "POST", signal?: AbortSignal): Promise<T> {

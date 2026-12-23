@@ -2,166 +2,202 @@
   "dataset": "LogHub HDFS_v1 block-level dev shard",
   "revision": "289e18b1e4b45eae891d24b2d0f2c021a4e4d6c9",
   "checksum": "6df4b8cc5ac8444edd89afb8065ce0b3b069cc98b173d9c0211f3336d59cb731",
-  "split_method": "Deterministic split by normalized, run-collapsed template sequence",
+  "split_method": "Group normalized run-collapsed sequences and identical pre-hash event-count signatures",
   "partitions": {
     "train": {
-      "blocks": 21000,
-      "anomalies": 942,
-      "groups": 1386
+      "blocks": 6142,
+      "anomalies": 1026,
+      "groups": 88
     },
     "validation": {
-      "blocks": 8383,
-      "anomalies": 400,
-      "groups": 448
+      "blocks": 34162,
+      "anomalies": 567,
+      "groups": 40
     },
     "test": {
-      "blocks": 28123,
-      "anomalies": 342,
-      "groups": 431
+      "blocks": 17202,
+      "anomalies": 91,
+      "groups": 26
     }
   },
-  "selected_on_validation": "Logistic regression",
+  "selected_on_validation": "Template frequency",
   "models": {
     "Robust length + severity": {
-      "threshold": 1.4,
-      "test_inference_ms": 5.02,
+      "threshold": 17.0,
       "validation": {
-        "precision": 0.16541666666666666,
-        "recall": 0.9925,
-        "f1": 0.2835714285714286,
-        "false_positive_rate": 0.2509081798822498,
+        "precision": 0.9629629629629629,
+        "recall": 0.5502645502645502,
+        "f1": 0.7003367003367004,
+        "false_positive_rate": 0.000357196011311207,
         "confusion_matrix": [
           [
-            5980,
-            2003
+            33583,
+            12
           ],
           [
-            3,
-            397
+            255,
+            312
           ]
         ]
       },
+      "test_inference_ms": 3.25,
       "test": {
-        "precision": 0.0951417004048583,
-        "recall": 0.9619883040935673,
-        "f1": 0.1731578947368421,
-        "false_positive_rate": 0.11263093481156186,
+        "precision": 0.15083798882681565,
+        "recall": 0.2967032967032967,
+        "f1": 0.2,
+        "false_positive_rate": 0.008883174566068611,
         "confusion_matrix": [
           [
-            24652,
-            3129
+            16959,
+            152
           ],
           [
-            13,
-            329
+            64,
+            27
           ]
         ]
       }
     },
     "Template frequency": {
-      "threshold": 2.454590473142821,
-      "test_inference_ms": 44.81,
+      "threshold": 2.409394823540471,
       "validation": {
-        "precision": 0.8281573498964804,
+        "precision": 0.9895287958115183,
         "recall": 1.0,
-        "f1": 0.9060022650056625,
-        "false_positive_rate": 0.0103970938243768,
+        "f1": 0.9947368421052631,
+        "false_positive_rate": 0.0001785980056556035,
         "confusion_matrix": [
           [
-            7900,
-            83
+            33589,
+            6
           ],
           [
             0,
-            400
+            567
           ]
         ]
       },
+      "test_inference_ms": 25.19,
       "test": {
-        "precision": 0.5988372093023255,
-        "recall": 0.6023391812865497,
-        "f1": 0.6005830903790087,
-        "false_positive_rate": 0.004967423778841655,
+        "precision": 0.674074074074074,
+        "recall": 1.0,
+        "f1": 0.8053097345132744,
+        "false_positive_rate": 0.002571445269125124,
         "confusion_matrix": [
           [
-            27643,
-            138
+            17067,
+            44
           ],
           [
-            136,
-            206
+            0,
+            91
           ]
         ]
       }
     },
     "Isolation Forest": {
-      "threshold": 0.5325627512440235,
-      "test_inference_ms": 155.42,
+      "threshold": 0.5716908787975797,
       "validation": {
-        "precision": 0.5799086757990868,
-        "recall": 0.635,
-        "f1": 0.6062052505966588,
-        "false_positive_rate": 0.02304897908054616,
+        "precision": 0.9530612244897959,
+        "recall": 0.8236331569664903,
+        "f1": 0.8836329233680227,
+        "false_positive_rate": 0.0006846256883464801,
         "confusion_matrix": [
           [
-            7799,
-            184
+            33572,
+            23
           ],
           [
-            146,
-            254
+            100,
+            467
           ]
         ]
       },
+      "test_inference_ms": 91.16,
       "test": {
-        "precision": 0.49640287769784175,
-        "recall": 0.6052631578947368,
-        "f1": 0.5454545454545454,
-        "false_positive_rate": 0.007559123141715561,
+        "precision": 0.22044728434504793,
+        "recall": 0.7582417582417582,
+        "f1": 0.3415841584158416,
+        "false_positive_rate": 0.014259832856057506,
         "confusion_matrix": [
           [
-            27571,
-            210
+            16867,
+            244
           ],
           [
-            135,
-            207
+            22,
+            69
           ]
         ]
       }
     },
     "Logistic regression": {
-      "threshold": 3.7515538072233703,
-      "test_inference_ms": 168.17,
+      "threshold": 8.971389495983935,
       "validation": {
-        "precision": 0.9949494949494949,
-        "recall": 0.985,
-        "f1": 0.9899497487437185,
-        "false_positive_rate": 0.0002505323813102844,
+        "precision": 0.9436008676789588,
+        "recall": 0.7671957671957672,
+        "f1": 0.8463035019455253,
+        "false_positive_rate": 0.0007739246911742819,
         "confusion_matrix": [
           [
-            7981,
-            2
+            33569,
+            26
           ],
           [
-            6,
-            394
+            132,
+            435
           ]
         ]
       },
+      "test_inference_ms": 68.64,
       "test": {
-        "precision": 0.9912023460410557,
-        "recall": 0.9883040935672515,
-        "f1": 0.9897510980966325,
-        "false_positive_rate": 0.00010798747345307944,
+        "precision": 0.9473684210526315,
+        "recall": 0.5934065934065934,
+        "f1": 0.7297297297297297,
+        "false_positive_rate": 0.00017532581380398575,
         "confusion_matrix": [
           [
-            27778,
+            17108,
             3
           ],
           [
-            4,
-            338
+            37,
+            54
+          ]
+        ]
+      }
+    },
+    "Logistic regression without transitions": {
+      "threshold": 1.8355906065943595,
+      "validation": {
+        "precision": 0.9947089947089947,
+        "recall": 0.9947089947089947,
+        "f1": 0.9947089947089947,
+        "false_positive_rate": 8.929900282780175e-05,
+        "confusion_matrix": [
+          [
+            33592,
+            3
+          ],
+          [
+            3,
+            564
+          ]
+        ]
+      },
+      "test_inference_ms": 64.21,
+      "test": {
+        "precision": 0.7079646017699115,
+        "recall": 0.8791208791208791,
+        "f1": 0.7843137254901961,
+        "false_positive_rate": 0.001928583951843843,
+        "confusion_matrix": [
+          [
+            17078,
+            33
+          ],
+          [
+            11,
+            80
           ]
         ]
       }
@@ -170,39 +206,250 @@
   "test_error_profiles": {
     "false_positives": [
       {
-        "events": 28,
-        "warn_or_error": 1,
+        "events": 37,
+        "warn_or_error": 0,
         "unseen_events": 0,
-        "blocks": 2
+        "blocks": 31
       },
       {
         "events": 20,
         "warn_or_error": 0,
         "unseen_events": 0,
-        "blocks": 1
-      }
-    ],
-    "missed_anomalies": [
+        "blocks": 11
+      },
       {
-        "events": 29,
-        "warn_or_error": 4,
+        "events": 28,
+        "warn_or_error": 1,
         "unseen_events": 0,
         "blocks": 2
-      },
-      {
-        "events": 30,
-        "warn_or_error": 2,
-        "unseen_events": 0,
-        "blocks": 1
-      },
-      {
-        "events": 22,
-        "warn_or_error": 0,
-        "unseen_events": 0,
-        "blocks": 1
       }
-    ]
+    ],
+    "missed_anomalies": []
   },
-  "duration_seconds": 4.66,
+  "original_split": {
+    "partitions": {
+      "train": {
+        "blocks": 21000,
+        "anomalies": 942,
+        "groups": 1386
+      },
+      "validation": {
+        "blocks": 8383,
+        "anomalies": 400,
+        "groups": 448
+      },
+      "test": {
+        "blocks": 28123,
+        "anomalies": 342,
+        "groups": 431
+      }
+    },
+    "selected_on_validation": "Logistic regression",
+    "models": {
+      "Robust length + severity": {
+        "threshold": 1.4,
+        "validation": {
+          "precision": 0.16541666666666666,
+          "recall": 0.9925,
+          "f1": 0.2835714285714286,
+          "false_positive_rate": 0.2509081798822498,
+          "confusion_matrix": [
+            [
+              5980,
+              2003
+            ],
+            [
+              3,
+              397
+            ]
+          ]
+        },
+        "test_inference_ms": 5.1,
+        "test": {
+          "precision": 0.0951417004048583,
+          "recall": 0.9619883040935673,
+          "f1": 0.1731578947368421,
+          "false_positive_rate": 0.11263093481156186,
+          "confusion_matrix": [
+            [
+              24652,
+              3129
+            ],
+            [
+              13,
+              329
+            ]
+          ]
+        }
+      },
+      "Template frequency": {
+        "threshold": 2.454590473142821,
+        "validation": {
+          "precision": 0.8281573498964804,
+          "recall": 1.0,
+          "f1": 0.9060022650056625,
+          "false_positive_rate": 0.0103970938243768,
+          "confusion_matrix": [
+            [
+              7900,
+              83
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        "test_inference_ms": 42.76,
+        "test": {
+          "precision": 0.5988372093023255,
+          "recall": 0.6023391812865497,
+          "f1": 0.6005830903790087,
+          "false_positive_rate": 0.004967423778841655,
+          "confusion_matrix": [
+            [
+              27643,
+              138
+            ],
+            [
+              136,
+              206
+            ]
+          ]
+        }
+      },
+      "Isolation Forest": {
+        "threshold": 0.5325627512440235,
+        "validation": {
+          "precision": 0.5799086757990868,
+          "recall": 0.635,
+          "f1": 0.6062052505966588,
+          "false_positive_rate": 0.02304897908054616,
+          "confusion_matrix": [
+            [
+              7799,
+              184
+            ],
+            [
+              146,
+              254
+            ]
+          ]
+        },
+        "test_inference_ms": 150.19,
+        "test": {
+          "precision": 0.49640287769784175,
+          "recall": 0.6052631578947368,
+          "f1": 0.5454545454545454,
+          "false_positive_rate": 0.007559123141715561,
+          "confusion_matrix": [
+            [
+              27571,
+              210
+            ],
+            [
+              135,
+              207
+            ]
+          ]
+        }
+      },
+      "Logistic regression": {
+        "threshold": 3.7515538072233703,
+        "validation": {
+          "precision": 0.9949494949494949,
+          "recall": 0.985,
+          "f1": 0.9899497487437185,
+          "false_positive_rate": 0.0002505323813102844,
+          "confusion_matrix": [
+            [
+              7981,
+              2
+            ],
+            [
+              6,
+              394
+            ]
+          ]
+        },
+        "test_inference_ms": 168.43,
+        "test": {
+          "precision": 0.9912023460410557,
+          "recall": 0.9883040935672515,
+          "f1": 0.9897510980966325,
+          "false_positive_rate": 0.00010798747345307944,
+          "confusion_matrix": [
+            [
+              27778,
+              3
+            ],
+            [
+              4,
+              338
+            ]
+          ]
+        }
+      }
+    },
+    "test_error_profiles": {
+      "false_positives": [
+        {
+          "events": 28,
+          "warn_or_error": 1,
+          "unseen_events": 0,
+          "blocks": 2
+        },
+        {
+          "events": 20,
+          "warn_or_error": 0,
+          "unseen_events": 0,
+          "blocks": 1
+        }
+      ],
+      "missed_anomalies": [
+        {
+          "events": 29,
+          "warn_or_error": 4,
+          "unseen_events": 0,
+          "blocks": 2
+        },
+        {
+          "events": 30,
+          "warn_or_error": 2,
+          "unseen_events": 0,
+          "blocks": 1
+        },
+        {
+          "events": 22,
+          "warn_or_error": 0,
+          "unseen_events": 0,
+          "blocks": 1
+        }
+      ]
+    }
+  },
+  "pre_hash_overlap": {
+    "original": {
+      "full": {
+        "signatures_across_partitions": 181,
+        "test_blocks_sharing_signature": 2121
+      },
+      "without_transitions": {
+        "signatures_across_partitions": 123,
+        "test_blocks_sharing_signature": 28104
+      }
+    },
+    "strict": {
+      "full": {
+        "signatures_across_partitions": 0,
+        "test_blocks_sharing_signature": 0
+      },
+      "without_transitions": {
+        "signatures_across_partitions": 0,
+        "test_blocks_sharing_signature": 0
+      }
+    }
+  },
+  "duration_seconds": 6.03,
   "scope": "Block-level offline benchmark. The dashboard uses a separate online service baseline."
 }

@@ -1,14 +1,11 @@
 # SignalDeck progress
 
-| Module | Verified implementation |
+| Module | Current evidence |
 | --- | --- |
-| Environment and startup | Apple M4, 16 GiB RAM, Python 3.13, Node 24 and local Ollama. One-command React build and backend launch. |
-| Ingestion and parsing | Live file and directory monitoring, historical import, replay, persisted offsets, rotation and copy-truncate tests, partial-line handling, masking and HDFS parsing oracle. |
-| Detection and incidents | Operational baselines, known errors, anomaly explanations, request and template grouping, timelines and report export. Controlled demo precision, recall and grouping measured. |
-| Benchmark model comparison | Four methods measured with duplicate-grouped train, validation, and held-out HDFS partitions. Error profiles and confusion matrices recorded. |
-| Hybrid retrieval and local analysis | Section-aware ingestion, persistent MiniLM vectors, BM25, reciprocal rank fusion, measured reranking, historical similarity, constrained local Llama selection and reference links. |
-| Investigation assistant | Read-only log statistics, incident inspection, related context, similarity, documentation, local analysis and actual tool traces. |
-| Interface | Overview, log explorer, sources, timeline, assistant and evaluation views. Desktop and mobile browser verification. |
-| Portfolio | Reproducible scripts, measured results, data attribution, case study, verified résumé bullets, and recording instructions. |
-
-The [case study](docs/CASE_STUDY.md) records the limits of the controlled and benchmark evidence.
+| Local runtime | Python, React, SQLite and free local Ollama on the development Mac. The core workflow also runs with the model unavailable. |
+| Ingestion and parsing | Background live files, persistent checkpoints, import and replay, rotation and recovery regressions, plus a 2,000-line parsing oracle and timezone tests. |
+| Detection and incidents | Controlled event-level known errors, anomalies and group-pair measures. Independent job-level Hadoop scores expose missed failures. Source-level isolation prevents cross-source merges in the tested cases. |
+| Offline HDFS | Original and strict feature-grouped splits, four base approaches, a transition ablation and validation-only threshold and model selection. |
+| Investigation | Held-out runbook and history ranking, answers checked against exact records, paired citation and cause checks, and bounded tool failure traces. |
+| Dashboard | Chrome tests cover live file input, reconnect, import, replay, demo, powered and offline investigations, citation links, status and report export. |
+| Open limits | See the original 15 requirements and explicit verification limits in the [reliability report](docs/RELIABILITY.md). |

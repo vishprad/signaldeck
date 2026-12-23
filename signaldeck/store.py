@@ -5,8 +5,10 @@ import time
 from collections import defaultdict, deque
 from contextlib import contextmanager
 from pathlib import Path
+from threading import Lock
 
-from .detection import detect
+from .detection import detect, diagnostic_signal
+from .live_features import RollingContexts, contextual_rule
 from .parsing import ERRORS, Event
 
 SCHEMA = """
@@ -29,17 +31,16 @@ CREATE TABLE IF NOT EXISTS events (
 );
 CREATE INDEX IF NOT EXISTS events_mode_time ON events(mode,ts DESC,id DESC);
 CREATE INDEX IF NOT EXISTS events_time ON events(ts DESC);
-CREATE INDEX IF NOT EXISTS events_scope ON events(mode,session,service,ts DESC);
 CREATE INDEX IF NOT EXISTS events_trace ON events(mode,session,trace,ts);
 CREATE INDEX IF NOT EXISTS events_observed ON events(mode,observed DESC);
 CREATE TABLE IF NOT EXISTS incidents (
     id INTEGER PRIMARY KEY, mode TEXT NOT NULL, session TEXT NOT NULL, service TEXT NOT NULL,
+    source INTEGER REFERENCES sources(id),
     family TEXT NOT NULL, template TEXT NOT NULL, trace TEXT NOT NULL,
     title TEXT NOT NULL, severity TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open',
     started REAL NOT NULL, updated REAL NOT NULL, count INTEGER NOT NULL DEFAULT 1,
     analysis TEXT
 );
-CREATE INDEX IF NOT EXISTS incidents_scope ON incidents(mode,session,service,updated DESC);
 CREATE INDEX IF NOT EXISTS incidents_activity ON incidents(mode,updated DESC);
 CREATE TABLE IF NOT EXISTS incident_events (
     incident INTEGER REFERENCES incidents(id), event INTEGER REFERENCES events(id),
@@ -66,12 +67,27 @@ MAX_QUERY_ROWS = 200
 
 
 class Store:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, observe_batch=None, rolling_live=False):
         self.path = path
+        self.observe_batch = observe_batch
+        self.live_contexts = RollingContexts() if rolling_live else None
+        self.live_lock = Lock()
         path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect(write=True) as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
+            db.execute("BEGIN IMMEDIATE")
+            if "source" not in {row["name"] for row in db.execute("PRAGMA table_info(incidents)")}:
+                db.execute("ALTER TABLE incidents ADD COLUMN source INTEGER REFERENCES sources(id)")
+                db.execute(
+                    "UPDATE incidents SET source=(SELECT min(e.source) FROM incident_events x "
+                    "JOIN events e ON e.id=x.event WHERE x.incident=incidents.id "
+                    "HAVING count(DISTINCT e.source)=1)"
+                )
+            db.execute("CREATE INDEX IF NOT EXISTS incidents_source_service ON incidents(source,service,updated DESC)")
+            db.execute("CREATE INDEX IF NOT EXISTS events_source_service ON events(source,service,ts DESC,id DESC)")
+            db.execute("DROP INDEX IF EXISTS incidents_scope")
+            db.execute("DROP INDEX IF EXISTS events_scope")
         os.chmod(path, 0o600)
 
     @contextmanager
@@ -115,41 +131,79 @@ class Store:
             return bool(result.rowcount)
 
     def ingest(self, source, records: list[tuple[str, Event]], checkpoint=None) -> int:
+        if self.live_contexts is None or source["mode"] != "live":
+            return self._ingest(source, records, checkpoint, None)
+        with self.live_lock:
+            try:
+                return self._ingest(source, records, checkpoint, self.live_contexts)
+            except BaseException:
+                self.live_contexts.discard_source(source["id"])
+                raise
+
+    def _ingest(self, source, records, checkpoint, rolling):
         if not records and checkpoint is None:
             return 0
         observed = time.time()
         inserted = 0
+        source_id = source["id"]
         scope = source["mode"], source["session"]
         history = {}
+        observations = [] if self.observe_batch is not None else None
         with self.connect(write=True) as db:
             db.execute("BEGIN IMMEDIATE")
             for key, event in records:
                 cached = history.get(event.service)
                 if cached is None or (cached and cached[-1]["ts"] > event.ts):
                     recent = db.execute(
-                        "SELECT ts,severity,duration,template FROM events "
-                        "WHERE mode=? AND session=? AND service=? AND ts<=? ORDER BY ts DESC LIMIT 96",
-                        (*scope, event.service, event.ts),
+                        "SELECT ts,severity,duration,template,coalesce(json_extract(parameters,'$.legacy_verdict'),verdict) AS verdict, "
+                        "json_extract(parameters,'$.diagnostic') AS diagnostic "
+                        "FROM events "
+                        "WHERE source=? AND service=? AND ts<=? ORDER BY ts DESC,id DESC LIMIT 96",
+                        (source_id, event.service, event.ts),
                     ).fetchall()
                     history[event.service] = deque(map(dict, reversed(recent)), maxlen=96)
                 samples = history[event.service]
-                verdict, score, reason = detect(event, [row for row in samples if row["ts"] <= event.ts])
+                diagnostic = diagnostic_signal(event.message)
+                verdict, score, reason = detect(event, samples, diagnostic)
+                parameters = {**event.parameters, "diagnostic": diagnostic} if diagnostic else event.parameters
                 family = event.family or ("latency" if verdict == "anomaly" and "Latency" in reason else "")
                 cursor = db.execute(
                     "INSERT OR IGNORE INTO events(source,event_key,ts,observed,mode,session,severity,service,"
                     "message,raw,template,parameters,trace,duration,family,format,verdict,score,reason) "
                     "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (source["id"], key, event.ts, observed, *scope, event.severity, event.service,
-                     event.message, event.raw, event.template, json.dumps(event.parameters), event.trace,
+                    (source_id, key, event.ts, observed, *scope, event.severity, event.service,
+                     event.message, event.raw, event.template, json.dumps(parameters), event.trace,
                      event.duration, family, event.format, verdict, score, reason),
                 )
                 if not cursor.rowcount:
                     continue
                 inserted += 1
+                if observations is not None:
+                    observations.append((event, diagnostic, verdict))
                 samples.append({"ts": event.ts, "severity": event.severity,
-                                "template": event.template, "duration": event.duration})
+                                "template": event.template, "duration": event.duration, "verdict": verdict, "diagnostic": diagnostic})
+                if rolling is not None:
+                    values = rolling.observe(source_id, event, diagnostic)
+                    if verdict != "anomaly" and contextual_rule(values):
+                        latency, rate, fast = values[6:9]
+                        if latency >= 6:
+                            rolling_score = latency
+                            rolling_reason = "Latency exceeded the rolling service or route reference."
+                            family = event.family or "latency"
+                        elif max(rate, fast) >= 3:
+                            rolling_score = max(rate, fast)
+                            rolling_reason = "Operational error signals exceeded the older rolling service reference."
+                        else:
+                            rolling_score = values[12]
+                            rolling_reason = "An unusual event transition followed a related trace signal."
+                        db.execute(
+                            "UPDATE events SET verdict='anomaly',score=?,reason=?,family=?,"
+                            "parameters=json_set(parameters,'$.legacy_verdict',?) WHERE id=?",
+                            (round(rolling_score, 2), rolling_reason, family, verdict, cursor.lastrowid),
+                        )
+                        verdict = "anomaly"
                 if event.severity in ERRORS or verdict == "anomaly":
-                    correlate(db, scope, cursor.lastrowid, event, family)
+                    correlate(db, scope, source_id, cursor.lastrowid, event, family)
             if checkpoint is not None:
                 db.execute(
                     "INSERT INTO checkpoints VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(source,path) DO UPDATE SET "
@@ -160,6 +214,8 @@ class Store:
                 db.execute("UPDATE sources SET state='monitoring' WHERE id=?", (source["id"],))
             if inserted:
                 touch(db)
+        if observations:
+            self.observe_batch(source_id, observations)
         return inserted
 
     def events(self, mode="all", start=0, end=None, severity="", service="", q="", verdict="", limit=100, before=None):
@@ -193,17 +249,28 @@ class Store:
             "SELECT e.* FROM incident_events x JOIN events e ON x.event=e.id WHERE x.incident=? "
             "ORDER BY e.ts,e.id LIMIT 200", (incident_id,),
         )
-        context = self.rows(
-            "SELECT id,ts,service,severity,message,raw,trace FROM events WHERE mode=? AND session=? "
-            "AND ts>=? AND ts<=? AND (service=? OR trace IN (SELECT trace FROM incident_traces WHERE incident=?)) "
-            "AND id NOT IN (SELECT event FROM incident_events WHERE incident=?) ORDER BY ts DESC LIMIT 30",
-            (incident["mode"], incident["session"], incident["started"] - 60,
-             incident["updated"] + 30, incident["service"], incident_id, incident_id),
-        )
         incident["events"] = events
-        incident["context"] = list(reversed(context))
+        incident["context"] = self.incident_context(incident)
         incident["analysis"] = json.loads(incident["analysis"]) if incident["analysis"] else None
         return incident
+
+    def incident_context(self, incident, *, preceding=False, seconds=60):
+        end = incident["started"] if preceding else incident["updated"] + 30
+        comparison = "<" if preceding else "<="
+        if incident["source"] is None:
+            # Keep legacy mixed-source incidents readable while excluding them from future correlation.
+            sources = "source IN (SELECT e.source FROM incident_events x JOIN events e ON e.id=x.event WHERE x.incident=?)"
+            source = incident["id"]
+        else:
+            sources = "source=?"
+            source = incident["source"]
+        return list(reversed(self.rows(
+            "SELECT id,source,ts,service,severity,message,raw,trace FROM events "
+            f"WHERE {sources} AND ts>=? AND ts{comparison}? "
+            "AND (service=? OR trace IN (SELECT trace FROM incident_traces WHERE incident=?)) "
+            "AND id NOT IN (SELECT event FROM incident_events WHERE incident=?) ORDER BY ts DESC,id DESC LIMIT 30",
+            (source, incident["started"] - seconds, end, incident["service"], incident["id"], incident["id"]),
+        )))
 
     def overview(self, mode, minutes):
         now = time.time()
@@ -249,21 +316,34 @@ def touch(db):
     db.execute("UPDATE changes SET version=version+1 WHERE singleton=1")
 
 
-def correlate(db, scope, event_id, event, family):
+TRACE_IDLE_SECONDS = 90
+REPEAT_GAP_SECONDS = 5
+
+
+def correlate(db, scope, source_id, event_id, event, family):
     related = None
     if event.trace:
         related = db.execute(
             "SELECT i.id,i.severity,i.count FROM incident_traces t JOIN incidents i ON i.id=t.incident "
-            "WHERE t.mode=? AND t.session=? AND t.trace=? AND i.status<>'resolved' "
-            "AND i.updated>=? AND i.started<=? ORDER BY i.updated DESC LIMIT 1",
-            (*scope, event.trace, event.ts - 90, event.ts + 90),
+            "WHERE t.mode=? AND t.session=? AND t.trace=? AND i.source=? AND i.status<>'resolved' "
+            "AND EXISTS (SELECT 1 FROM incident_events x JOIN events e ON e.id=x.event "
+            "WHERE x.incident=i.id AND e.trace=t.trace AND e.ts BETWEEN ? AND ?) "
+            "ORDER BY i.updated DESC LIMIT 1",
+            (*scope, event.trace, source_id, event.ts - TRACE_IDLE_SECONDS, event.ts + TRACE_IDLE_SECONDS),
         ).fetchone()
     if related is None:
         related = db.execute(
-            "SELECT id,severity,count FROM incidents WHERE mode=? AND session=? AND service=? "
-            "AND status<>'resolved' AND updated>=? AND started<=? AND ((?<>'' AND family=?) OR template=?) "
-            "ORDER BY updated DESC LIMIT 1",
-            (*scope, event.service, event.ts - 90, event.ts + 90, family, family, event.template),
+            "SELECT i.id,i.severity,i.count FROM incidents i WHERE i.source=? AND i.service=? "
+            "AND i.status<>'resolved' AND i.updated>=? AND i.started<=? AND i.template=? "
+            "AND EXISTS (SELECT 1 FROM incident_events x JOIN events e ON e.id=x.event "
+            "WHERE x.incident=i.id AND e.service=i.service AND e.template=i.template AND e.ts BETWEEN ? AND ? "
+            "AND (json_extract(e.parameters,'$.host') IS NULL OR ? IS NULL OR json_extract(e.parameters,'$.host')=?) "
+            "AND (json_extract(e.parameters,'$.route') IS NULL OR ? IS NULL OR json_extract(e.parameters,'$.route')=?)) "
+            "ORDER BY i.updated DESC LIMIT 1",
+            (source_id, event.service, event.ts - REPEAT_GAP_SECONDS, event.ts + REPEAT_GAP_SECONDS, event.template,
+             event.ts - REPEAT_GAP_SECONDS, event.ts + REPEAT_GAP_SECONDS,
+             event.parameters.get("host"), event.parameters.get("host"),
+             event.parameters.get("route"), event.parameters.get("route")),
         ).fetchone()
     weight = {"low": 0, "medium": 1, "high": 2, "critical": 3}
     severity = (
@@ -282,9 +362,9 @@ def correlate(db, scope, event_id, event, family):
     else:
         title = LABELS.get(family, f"{event.service} reported an error")
         incident_id = db.execute(
-            "INSERT INTO incidents(mode,session,service,family,template,trace,title,severity,started,updated) "
-            "VALUES(?,?,?,?,?,?,?,?,?,?)",
-            (*scope, event.service, family, event.template, event.trace, title, severity, event.ts, event.ts),
+            "INSERT INTO incidents(mode,session,source,service,family,template,trace,title,severity,started,updated) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            (*scope, source_id, event.service, family, event.template, event.trace, title, severity, event.ts, event.ts),
         ).lastrowid
     db.execute("INSERT INTO incident_events VALUES(?,?)", (incident_id, event_id))
     if event.trace:

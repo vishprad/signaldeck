@@ -57,6 +57,41 @@ def partition(family):
     return "train" if bucket < 60 else "validation" if bucket < 80 else "test"
 
 
+def signature(row, *, transitions):
+    # Event counts determine all retained aggregate features except the explicit severity count.
+    counts = ((key, count) for key, count in row[4].items() if transitions or key.startswith("event:"))
+    return row[5], tuple(sorted(counts))
+
+
+def grouped_splits(rows):
+    parents = {}
+    seen = {}
+
+    def root(family):
+        parents.setdefault(family, family)
+        while parents[family] != family:
+            parents[family] = parents[parents[family]]
+            family = parents[family]
+        return family
+
+    for row in rows:
+        previous = seen.setdefault(signature(row, transitions=False), row[0])
+        left, right = sorted((root(row[0]), root(previous)))
+        parents[right] = left
+    return {family: root(family) for family in parents}
+
+
+def overlap(rows, groups, *, transitions):
+    observed = {}
+    for row in rows:
+        key = signature(row, transitions=transitions)
+        split = partition(groups.get(row[0], row[0]))
+        observed.setdefault(key, Counter())[split] += 1
+    shared = [counts for counts in observed.values() if len(counts) > 1]
+    return {"signatures_across_partitions": len(shared), "test_blocks_sharing_signature":
+            sum(counts["test"] for counts in shared if counts["train"] or counts["validation"])}
+
+
 def metrics(labels, scores, cutoff):
     tn, fp, fn, tp = map(int, confusion_matrix(labels, scores >= cutoff, labels=[0, 1]).ravel())
     return {
@@ -73,17 +108,13 @@ def threshold(labels, scores):
     return float(thresholds[tied[-1]])
 
 
-def run(path, output):
-    started = time.perf_counter()
-    with path.open("rb") as source:
-        if hashlib.file_digest(source, "sha256").hexdigest() != SHA256:
-            raise ValueError("Benchmark shard checksum differs from the expected digest")
+def evaluate_split(rows, groups, *, ablate=False):
     splits = {name: [] for name in ("train", "validation", "test")}
-    for row in feature_rows(path):
-        splits[partition(row[0])].append(row)
+    for row in rows:
+        splits[partition(groups.get(row[0], row[0]))].append(row)
     summary = {
         name: {"blocks": len(rows), "anomalies": sum(row[2] for row in rows),
-               "groups": len({row[0] for row in rows})} for name, rows in splits.items()
+               "groups": len({groups.get(row[0], row[0]) for row in rows})} for name, rows in splits.items()
     }
     if any(not 0 < item["anomalies"] < item["blocks"] for item in summary.values()):
         raise ValueError(f"Deterministic group split lacks both labels: {summary}")
@@ -95,15 +126,17 @@ def run(path, output):
     mad = max(1.0, np.median([abs(len(row[3]) - expected_length) for row in train_normal]))
     frontend = FeatureHasher(n_features=128, input_type="dict", alternate_sign=False)
 
-    def features(rows):
-        vectors = frontend.transform(row[4] for row in rows).toarray()
+    def features(rows, *, without_transitions=False):
+        items = ({key: count for key, count in row[4].items() if key.startswith("event:")}
+                 if without_transitions else row[4] for row in rows)
+        vectors = frontend.transform(items).toarray()
         stats = np.asarray([
             [len(row[3]), row[5], len(set(row[3])),
              sum(key not in vocabulary for key in row[3]),
              sum(pair not in transitions for pair in itertools.pairwise(row[3]))]
             for row in rows
         ])
-        return np.log1p(np.column_stack((vectors, stats)))
+        return np.log1p(np.column_stack((vectors, stats[:, :4] if without_transitions else stats)))
 
     def statistical(rows):
         return np.asarray([abs(len(row[3]) - expected_length) / mad + 2 * row[5] for row in rows])
@@ -132,21 +165,32 @@ def run(path, output):
 
     test_labels = np.asarray([row[2] for row in test])
     validation_labels = np.asarray([row[2] for row in validation])
-    results = {}
     methods = {"Robust length + severity": statistical, "Template frequency": frequency,
                "Isolation Forest": isolation, "Logistic regression": supervised}
+    if ablate:
+        event_vectors = features(train, without_transitions=True)
+        event_scale = StandardScaler()
+        event_regression = LogisticRegression(max_iter=350, class_weight="balanced", random_state=SEED)
+        event_regression.fit(event_scale.fit_transform(event_vectors), labels)
+
+        def event_only(rows):
+            return event_regression.decision_function(event_scale.transform(features(rows, without_transitions=True)))
+
+        methods["Logistic regression without transitions"] = event_only
+
+    # Freeze each threshold and the model choice using validation before scoring test rows.
+    results = {}
     for name, scorer in methods.items():
         v_scores = scorer(validation)
         cutoff = threshold(validation_labels, v_scores)
+        results[name] = {"threshold": cutoff, "validation": metrics(validation_labels, v_scores, cutoff)}
+    winner = max(results, key=lambda name: results[name]["validation"]["f1"])
+    for name, scorer in methods.items():
         tic = time.perf_counter()
         scores = scorer(test)
         milliseconds = (time.perf_counter() - tic) * 1_000
-        results[name] = {
-            "threshold": cutoff, "test_inference_ms": round(milliseconds, 2),
-            "validation": metrics(validation_labels, v_scores, cutoff),
-            "test": metrics(test_labels, scores, cutoff),
-        }
-    winner = max(results, key=lambda name: results[name]["validation"]["f1"])
+        results[name].update(test_inference_ms=round(milliseconds, 2),
+                             test=metrics(test_labels, scores, results[name]["threshold"]))
     winner_cutoff = results[winner]["threshold"]
     verdicts = methods[winner](test) >= winner_cutoff
 
@@ -157,11 +201,32 @@ def run(path, output):
         return [{"events": int(length), "warn_or_error": int(level), "unseen_events": int(unseen), "blocks": count}
                 for (length, level, unseen), count in grouped.most_common(6)]
 
-    result = {
-        "dataset": "LogHub HDFS_v1 block-level dev shard", "revision": REVISION,
-        "checksum": SHA256, "split_method": "Deterministic split by normalized, run-collapsed template sequence",
+    return {
         "partitions": summary, "selected_on_validation": winner, "models": results,
         "test_error_profiles": {"false_positives": errors(0, True), "missed_anomalies": errors(1, False)},
+    }
+
+
+def run(path, output):
+    started = time.perf_counter()
+    with path.open("rb") as source:
+        if hashlib.file_digest(source, "sha256").hexdigest() != SHA256:
+            raise ValueError("Benchmark shard checksum differs from the expected digest")
+    rows = list(feature_rows(path))
+    strict_groups = grouped_splits(rows)
+    baseline = evaluate_split(rows, {})
+    strict = evaluate_split(rows, strict_groups, ablate=True)
+    audits = {
+        label: {kind: overlap(rows, groups, transitions=transitions)
+                for kind, transitions in (("full", True), ("without_transitions", False))}
+        for label, groups in (("original", {}), ("strict", strict_groups))
+    }
+    if any(audit["signatures_across_partitions"] for audit in audits["strict"].values()):
+        raise RuntimeError("Identical pre-hash feature signatures cross the strict split")
+    result = {
+        "dataset": "LogHub HDFS_v1 block-level dev shard", "revision": REVISION,
+        "checksum": SHA256, "split_method": "Group normalized run-collapsed sequences and identical pre-hash event-count signatures",
+        **strict, "original_split": baseline, "pre_hash_overlap": audits,
         "duration_seconds": round(time.perf_counter() - started, 2),
         "scope": "Block-level offline benchmark. The dashboard uses a separate online service baseline.",
     }
