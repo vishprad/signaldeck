@@ -2,8 +2,6 @@
 
 SignalDeck watches local application logs, correlates errors and anomalies into incidents, and supports investigation with original events, similar incidents, and cited runbooks. The application runs on your Mac with a React interface, a Python service, and a local SQLite database.
 
-Inspired by the universal log preprocessing problem in SIH26156.
-
 ## Run locally
 
 From the project folder in Codex, run:
