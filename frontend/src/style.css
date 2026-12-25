@@ -336,3 +336,9 @@ tbody tr:hover, .active-row { background: var(--wash-hover); }
   .coverage-row { grid-template-columns: minmax(106px,2fr) minmax(30px,1fr) 50px; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .loading svg { animation: none; } }
+
+.finding.workload-shift { color: var(--accent); }
+.signal-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.signal-list li { padding: 1px 6px; border-radius: 4px; font-size: 11px; border: 1px solid var(--line); }
+.signal-list li.present { color: var(--accent); background: var(--accent-weak); border-color: transparent; }
+.signal-list li.absent { color: var(--muted); text-decoration: line-through; }

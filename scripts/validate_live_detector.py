@@ -4,6 +4,7 @@ import functools
 import gzip
 import hashlib
 import json
+import os
 import random
 import subprocess
 import time
@@ -177,6 +178,8 @@ def incident_observer(store, stop, timeline):
 
 
 def collect(output):
+    # This archived validation exercises the rolling detector; the adaptive default is evaluated separately.
+    os.environ["SIGNALDECK_LIVE_DETECTOR"] = "rolling"
     output.mkdir(parents=True, exist_ok=False)
     frozen = detector_digest()
     operations = (static_http, gzip_worker, artifact_encoder)

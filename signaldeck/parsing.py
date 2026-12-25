@@ -37,6 +37,20 @@ SYSLOG = re.compile(
 )
 APACHE = re.compile(r"^\[(?P<time>[A-Z][a-z]{2} [A-Z][a-z]{2}\s+\d{1,2} \d\d:\d\d:\d\d \d{4})\]\s+"
                     r"\[(?P<level>debug|info|notice|warn|error|crit|alert|emerg)\]\s+(?P<message>.*)$")
+# Common/Combined Log Format and Python http.server access lines.
+HTTP_ACCESS = re.compile(
+    r'^(?P<host>\S+) \S+ \S+ \[(?P<time>\d{1,2}/[A-Z][a-z]{2}/\d{4}[: ]\d\d:\d\d:\d\d(?: [+-]\d{4})?)\] '
+    r'"(?P<method>[A-Z]{3,10}) (?P<target>\S+) HTTP/[\d.]+" (?P<status>\d{3}) (?P<size>\d+|-)'
+    r'(?: "[^"]*" "[^"]*")?(?: (?P<seconds>\d+\.\d+))?\s*$'
+)
+QUERY_TRACE = re.compile(r"[?&](?:trace_id|request_id|correlation_id)=([\w.-]{1,160})")
+# Optional structured telemetry kept for contextual interpretation (see docs/TELEMETRY.md).
+STRUCTURED_FIELDS = (
+    "status", "status_code", "method", "route", "exception", "host", "operation",
+    "bytes", "size_bytes", "input_bytes", "output_bytes", "outcome", "success", "exit_code", "returncode",
+    "verified", "checksum_ok", "integrity", "version", "expected_version", "content_hash",
+    "deployment", "release", "config_version", "expected_status",
+)
 SECRET = re.compile(
     r'(?i)(\b(?:authorization|api[_-]?key|password|passwd|secret|access[_-]?token|token)'
     r'["\']?\s*[:=]\s*)(?:"[^"]*"|\'[^\']*\'|(?:bearer\s+|basic\s+)?[^\s,;\]}]+)'
@@ -126,6 +140,15 @@ def syslog_timestamp(value: str, observed: float) -> float:
     return max((ts for ts in candidates if ts <= observed), default=min(candidates))
 
 
+def access_timestamp(value: str) -> float:
+    if value[-5] in "+-":
+        return datetime.strptime(value, "%d/%b/%Y:%H:%M:%S %z").timestamp()
+    # http.server writes local wall time without an offset.
+    zone_name = os.getenv("SIGNALDECK_SYSLOG_TZ")
+    wall = datetime.strptime(re.sub(r"(?<=\d{4}):", " ", value, count=1), "%d/%b/%Y %H:%M:%S")
+    return wall.replace(tzinfo=ZoneInfo(zone_name)).timestamp() if zone_name else wall.timestamp()
+
+
 def parse(raw: str, fallback: float, default_service: str) -> Event:
     original = raw.strip("\r\n")
     raw = redact(original)[:16_384]
@@ -151,7 +174,7 @@ def parse(raw: str, fallback: float, default_service: str) -> Event:
             value = data.get("duration_ms", data.get("latency_ms"))
             if isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 1e9:
                 duration = float(value)
-            for key in ("status", "status_code", "method", "route", "exception", "host"):
+            for key in STRUCTURED_FIELDS:
                 if isinstance(data.get(key), (str, int, float)):
                     parameters[key] = data[key] if isinstance(data[key], (int, float)) else redact(data[key])[:400]
     if fmt == "text":
@@ -185,6 +208,24 @@ def parse(raw: str, fallback: float, default_service: str) -> Event:
                 message, service, fmt = match["message"], match["service"], "syslog"
             except (ValueError, OverflowError, OSError):
                 fmt = "malformed syslog"
+        elif match := HTTP_ACCESS.match(raw):
+            try:
+                ts = access_timestamp(match["time"])
+                status = int(match["status"])
+                # Access logs carry no level; derive one from the status and say so.
+                severity = "ERROR" if status >= 500 else "INFO"
+                message, fmt = raw[match.start("method") - 1:], "HTTP access"
+                target = match["target"]
+                parameters.update(method=match["method"], route=redact(target.split("?", 1)[0])[:400],
+                                  status=status, severity_source="derived", host=match["host"])
+                if match["size"] != "-":
+                    parameters["bytes"] = int(match["size"])
+                if match["seconds"]:
+                    duration = float(match["seconds"]) * 1000
+                if query := QUERY_TRACE.search(target):
+                    trace = query[1]
+            except (ValueError, OverflowError, OSError):
+                fmt = "malformed HTTP access"
         elif match := APACHE.match(raw):
             try:
                 ts = datetime.strptime(match["time"], "%a %b %d %H:%M:%S %Y").replace(tzinfo=timezone.utc).timestamp()

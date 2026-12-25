@@ -44,11 +44,17 @@ export interface Status {
   demo: { active: boolean; scenario: string; session: string; requests_remaining: number; scenarios: Record<string, string> };
   replay: { active: boolean; remaining: number; total: number; speed: number };
   ollama: { generation: boolean; embeddings: boolean; model: string };
-  live_sources: number;
+  live_sources: number; live_detector: "adaptive" | "rolling" | "baseline";
+}
+
+export interface SignalCoverage {
+  records: number; levels: number; status: number; durations: number; sizes: number;
+  outcomes: number; integrity: number; markers: number;
 }
 
 export interface Source {
   id: number; path: string; label: string; mode: Mode; active: number; state: string; created: number;
+  signals?: SignalCoverage;
 }
 
 export interface AssistantResponse {

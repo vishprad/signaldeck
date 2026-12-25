@@ -21,12 +21,14 @@ from .demo import Demo, Replay
 from .ingestion import ingest_history, scan
 from .parsing import redact
 from .retrieval import LocalModel, Retrieval
-from .store import Store, touch
+from .store import LIVE_DETECTORS, Store, touch
 
 ROOT = Path(__file__).resolve().parents[1]
 Mode = Literal["all", "live", "demo", "historical", "replay"]
 log = logging.getLogger(__name__)
 MAX_UPLOAD = 5 * 1024 * 1024
+# Rollback: SIGNALDECK_LIVE_DETECTOR=rolling (previous detector) or baseline (legacy statistics only).
+DEFAULT_DETECTOR = "adaptive"  # Promoted on development evidence: docs/ADAPTIVE_DETECTION.md
 
 
 class SourceInput(BaseModel):
@@ -79,7 +81,10 @@ def create_app(directory=None):
             raise ValueError("SIGNALDECK_SYSLOG_TZ must name an installed IANA timezone") from error
     directory = Path(directory or os.getenv("SIGNALDECK_DATA", ROOT / ".local")).expanduser().resolve()
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    store = Store(directory / "signaldeck.sqlite3", rolling_live=os.getenv("SIGNALDECK_LIVE_DETECTOR") != "baseline")
+    detector = os.getenv("SIGNALDECK_LIVE_DETECTOR", DEFAULT_DETECTOR)
+    if detector not in LIVE_DETECTORS:
+        raise ValueError(f"SIGNALDECK_LIVE_DETECTOR must be one of {', '.join(LIVE_DETECTORS)}")
+    store = Store(directory / "signaldeck.sqlite3", live_detector=detector)
     model = LocalModel()
     retrieval = Retrieval(store, model, ROOT / "knowledge")
     demo, replay = Demo(store, directory / "demo"), Replay(store)
@@ -122,11 +127,15 @@ def create_app(directory=None):
     @app.get("/api/status")
     def status():
         return {"demo": demo.snapshot(), "replay": replay.snapshot(), "ollama": model.availability(),
+                "live_detector": store.detector,
                 "live_sources": store.rows("SELECT count(*) AS count FROM sources WHERE active=1 AND mode='live'")[0]["count"]}
 
     @app.get("/api/sources")
     def sources():
-        return store.rows("SELECT * FROM sources ORDER BY id DESC LIMIT 100")
+        rows = store.rows("SELECT * FROM sources ORDER BY id DESC LIMIT 100")
+        for row in rows:
+            row["signals"] = store.signal_coverage(row["id"])
+        return rows
 
     @app.post("/api/sources", status_code=201)
     def add_source(body: SourceInput):
@@ -225,6 +234,15 @@ def create_app(directory=None):
                 raise HTTPException(404, "Incident not found.")
             touch(db)
         return require_incident(incident_id)
+
+    @app.post("/api/incidents/{incident_id}/accept-baseline")
+    def accept_baseline(incident_id: int):
+        incident = require_incident(incident_id)
+        if store.adaptive is None:
+            raise HTTPException(409, "Baseline acceptance requires SIGNALDECK_LIVE_DETECTOR=adaptive.")
+        if incident["mode"] != "live" or incident["source"] is None:
+            raise HTTPException(409, "Only single-source live incidents can change a baseline.")
+        return {"accepted_workloads": store.accept_baseline(incident["source"], incident["service"])}
 
     @app.get("/api/incidents/{incident_id}/similar")
     def similar(incident_id: int):

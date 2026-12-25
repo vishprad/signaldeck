@@ -156,7 +156,7 @@ def test_live_rolling_verdicts_reach_storage_and_incidents(tmp_path, monkeypatch
     from signaldeck.app import create_app
     from signaldeck.ingestion import tail
 
-    monkeypatch.delenv("SIGNALDECK_LIVE_DETECTOR", raising=False)
+    monkeypatch.setenv("SIGNALDECK_LIVE_DETECTOR", "rolling")
     app = create_app(tmp_path / "rolling")
     legacy_dir = tmp_path / "legacy"
     monkeypatch.setenv("SIGNALDECK_LIVE_DETECTOR", "baseline")
