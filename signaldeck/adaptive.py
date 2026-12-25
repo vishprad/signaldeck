@@ -180,7 +180,7 @@ class AdaptiveHistory:
         durations = [value for _, value in ref.candidate]
         enough = len(durations) >= MIN_SAMPLES and stable(durations)
         if source == "change marker":
-            enough = enough and ts - ref.candidate[0][0] >= ADAPT_MIN_SECONDS
+            enough = enough and ts - ref.degraded_since >= ADAPT_MIN_SECONDS
         return ("promote" if enough else "pending"), source
 
     def latency(self, event: Event, outcome: Outcome) -> tuple[str, float, str]:

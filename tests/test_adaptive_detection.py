@@ -117,6 +117,18 @@ def test_legitimate_changes_and_normal_traffic_raise_nothing(name):
     assert not false
 
 
+@pytest.mark.parametrize(("name", "phase", "limit"), [
+    ("size step", "large artifacts", 8), ("new route", "new route", 8), ("new operation", "export operation", 8),
+    # A marker-backed shift needs a 30 s failure-free dwell: about 120 events at 4/s.
+    ("release with slower healthy path", "release 2", 160),
+])
+def test_legitimate_changes_finish_adapting(name, phase, limit):
+    rows, (_, verdicts) = run(name)
+    shifted = [verdicts[label.trace][0] for _, label in rows if label.phase == phase]
+    assert shifted.count("workload shift") <= limit
+    assert set(shifted[limit:]) <= {"normal"}
+
+
 def test_rolling_detector_still_flags_the_size_step_for_comparison():
     rows, (_, verdicts) = run("size step", "rolling")
     assert phase_flags(rows, verdicts, "large artifacts")[0] > 1000
