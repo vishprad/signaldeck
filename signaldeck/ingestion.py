@@ -20,7 +20,7 @@ def scan(store):
         try:
             if path.is_dir():
                 with os.scandir(path) as entries:
-                    candidates = []
+                    candidates: list[Path] = []
                     for entry in entries:
                         if len(candidates) >= MAX_DIRECTORY_FILES:
                             break

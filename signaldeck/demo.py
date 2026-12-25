@@ -4,10 +4,11 @@ import sqlite3
 import time
 from collections import deque
 from contextlib import closing
-from queue import Empty, Queue
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from queue import Empty, Queue
 from threading import Lock
+from typing import Any
 from uuid import uuid4
 
 SCENARIOS = {
@@ -29,7 +30,7 @@ class Demo:
         self.remaining = 0
         self.next_tick = 0.0
         self.tick_count = 0
-        self.path = None
+        self.path: Path | None = None
         self.source_id = None
         with store.connect(write=True) as db:
             db.execute("UPDATE sources SET active=0,state='stopped' WHERE mode='demo' AND active=1")
@@ -57,7 +58,7 @@ class Demo:
 
         if self.active and self.source_id:
             sources = self.store.rows("SELECT * FROM sources WHERE id=?", (self.source_id,))
-            if sources and self.path.is_file():
+            if sources and self.path is not None and self.path.is_file():
                 tail(self.store, sources[0], self.path)
             self.store.update_source(self.source_id, active=0, state="stopped")
         self.active = False
@@ -91,6 +92,7 @@ class Demo:
                     self.scenario = ""
             self.tick_count += 1
             records, trace, result = self.request(scenario)
+            assert self.path is not None  # set by start() whenever the demo is active
             with self.path.open("a", encoding="utf-8") as log:
                 log.writelines(json.dumps(row) + "\n" for row in records)
             with (self.directory / f"{self.session}.truth").open("a", encoding="utf-8") as truth:
@@ -101,7 +103,7 @@ class Demo:
         trace = uuid4().hex
 
         def emit(service, level, message, **fields):
-            records.append({"timestamp": datetime.now(timezone.utc).isoformat(), "level": level,
+            records.append({"timestamp": datetime.now(UTC).isoformat(), "level": level,
                             "service": service, "message": message, "trace_id": trace, **fields})
 
         started = time.perf_counter()
@@ -118,7 +120,7 @@ class Demo:
             except sqlite3.OperationalError as error:
                 emit("orders-db", "ERROR", f"SQLite database connection failed: {error}", exception=type(error).__name__)
                 raise
-            worker_responses = Queue(maxsize=1)
+            worker_responses: Queue[Any] = Queue(maxsize=1)
             if scenario != "interruption":
                 worker_responses.put_nowait(order)
             try:
@@ -134,7 +136,8 @@ class Demo:
             emit("identity", "ERROR", str(error), status=status)
         except (sqlite3.OperationalError, ConnectionError) as error:
             status = 503
-            emit("orders", "ERROR", str(error) if isinstance(error, ConnectionError) else "Database unavailable during order lookup", status=status)
+            message = str(error) if isinstance(error, ConnectionError) else "Database unavailable during order lookup"
+            emit("orders", "ERROR", message, status=status)
         except json.JSONDecodeError as error:
             status = 500
             emit("orders", "ERROR", f"JSONDecodeError while decoding order payload: {error.msg}", status=status)
@@ -153,8 +156,8 @@ class Replay:
     def __init__(self, store):
         self.store = store
         self.lock = Lock()
-        self.items = deque()
-        self.source = None
+        self.items: deque[dict[str, Any]] = deque()
+        self.source: dict[str, Any] | None = None
         self.speed = 10
         self.total = 0
         self.clock = 0.0
@@ -193,6 +196,7 @@ class Replay:
             if not batch:
                 return
             self.clock += batch / self.speed
+            assert self.source is not None  # set by start() together with items
             items = []
             for row in list(self.items)[:batch]:
                 items.append((f'replay:{self.source["session"]}:{row["id"]}', Event(

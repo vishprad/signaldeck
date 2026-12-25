@@ -3,8 +3,15 @@ from dataclasses import replace
 import pytest
 
 from signaldeck.live_features import (
-    BUCKET_SECONDS, DURATION_SAMPLES, FEATURES, KEYS_PER_BUCKET,
-    Observation, RollingContexts, RollingHistory, contextual_rule, observation,
+    BUCKET_SECONDS,
+    DURATION_SAMPLES,
+    FEATURES,
+    KEYS_PER_BUCKET,
+    Observation,
+    RollingContexts,
+    RollingHistory,
+    contextual_rule,
+    observation,
 )
 from signaldeck.parsing import parse
 

@@ -6,12 +6,13 @@ from collections import defaultdict, deque
 from contextlib import contextmanager
 from pathlib import Path
 from threading import Lock
+from typing import Any
 
 from .adaptive import AdaptiveContexts
 from .detection import detect, diagnostic_signal
 from .live_features import RollingContexts, contextual_rule
-from .workload import integrity_signal
 from .parsing import ERRORS, Event
+from .workload import integrity_signal
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
@@ -194,8 +195,8 @@ class Store:
         inserted = 0
         source_id = source["id"]
         scope = source["mode"], source["session"]
-        history = {}
-        observations = [] if self.observe_batch is not None else None
+        history: dict[str, deque[dict[str, Any]]] = {}
+        observations: list[Any] | None = [] if self.observe_batch is not None else None
         with self.connect(write=True) as db:
             db.execute("BEGIN IMMEDIATE")
             for key, event in records:
@@ -213,7 +214,7 @@ class Store:
                 diagnostic = diagnostic_signal(event.message)
                 if adaptive is not None:
                     diagnostic = diagnostic or integrity_signal(event.message)
-                verdict, score, reason = detect(event, samples, diagnostic)
+                verdict, score, reason = detect(event, samples, diagnostic)  # type: ignore[arg-type]  # any sequence works
                 parameters = {**event.parameters, "diagnostic": diagnostic} if diagnostic else event.parameters
                 if adaptive is not None:
                     parameters = {**parameters, "detector": adaptive.name}
@@ -350,7 +351,7 @@ class Store:
             "FROM events" + filters + recent + "ts>=? AND ts<? GROUP BY bucket",
             (width, *values, start, (last_bucket + 1) * width),
         )
-        counts = defaultdict(lambda: {"logs": 0, "errors": 0, "anomalies": 0})
+        counts: defaultdict[int, dict[str, Any]] = defaultdict(lambda: {"logs": 0, "errors": 0, "anomalies": 0})
         for row in buckets:
             counts[row.pop("bucket")] = row
         chart = [{"ts": i * width, **counts[i]} for i in range(last_bucket - 29, last_bucket + 1)]

@@ -4,12 +4,19 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
+from datetime import UTC
 from pathlib import Path
 from tarfile import open as open_tar
 from zipfile import ZipFile
 
 from scripts.evaluate_live import (
-    HADOOP_DIGEST, HADOOP_HEADER, INSTANCE, OPENSTACK_DIGEST, OPENSTACK_HEADER, ROOT, UUID,
+    HADOOP_DIGEST,
+    HADOOP_HEADER,
+    INSTANCE,
+    OPENSTACK_DIGEST,
+    OPENSTACK_HEADER,
+    ROOT,
+    UUID,
     hadoop_labels_and_members,
 )
 from signaldeck.detection import diagnostic_signal
@@ -108,8 +115,8 @@ def openstack(path):
 
 
 def ts_seconds(stamp):
-    from datetime import datetime, timezone
-    return datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc).timestamp()
+    from datetime import datetime
+    return datetime.fromisoformat(stamp).replace(tzinfo=UTC).timestamp()
 
 
 if __name__ == "__main__":

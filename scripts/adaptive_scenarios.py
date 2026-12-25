@@ -8,7 +8,7 @@ synthetic so that horizons longer than a live run can be covered; they are devel
 import json
 import random
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 START = 1_790_000_000.0
 
@@ -29,7 +29,7 @@ def _json(ts, trace, **fields):
 
 
 def _access(ts, trace, path, status):
-    stamp = datetime.fromtimestamp(ts, timezone.utc).strftime("%d/%b/%Y:%H:%M:%S +0000")
+    stamp = datetime.fromtimestamp(ts, UTC).strftime("%d/%b/%Y:%H:%M:%S +0000")
     return f'127.0.0.1 - - [{stamp}] "GET {path}?request_id={trace} HTTP/1.1" {status} 120'
 
 

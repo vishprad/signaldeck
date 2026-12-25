@@ -80,6 +80,8 @@ export function SignalChart({ points, widthSeconds, openEvents }: {
         ctx.fillText(shortTime(point.ts), x(index), bottom + 16);
       }
     });
+    // `x` is derived from `bin` and `margin` on every render; listing it would redraw on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [at, bin, bottom, points, series, step, width]);
 
   const active = at === null ? null : points[at];

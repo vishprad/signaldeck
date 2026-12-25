@@ -66,8 +66,8 @@ def score_scenario(rows, labels):
         items = phase["labels"]
         flagged = [bool(flags[item.trace]["anomaly"] or flags[item.trace]["incident"]) for item in items]
         expected = [item.failed for item in items]
-        false_flags = [item.ts for item, flag in zip(items, flagged) if flag and not item.failed]
-        detected = [item.ts for item, flag in zip(items, flagged) if flag and item.failed]
+        false_flags = [item.ts for item, flag in zip(items, flagged, strict=False) if flag and not item.failed]
+        detected = [item.ts for item, flag in zip(items, flagged, strict=False) if flag and item.failed]
         failed_ts = [item.ts for item in items if item.failed]
         incidents_failed = {i for item in items if item.failed for i in flags[item.trace]["incident"]}
         incidents_healthy = {i for item in items if not item.failed for i in flags[item.trace]["incident"]}
@@ -78,7 +78,7 @@ def score_scenario(rows, labels):
             "verdicts": dict(sum((flags[item.trace]["verdicts"] for item in items), Counter())),
             "episode_detected": bool(detected) if failed_ts else None,
             "first_detection_delay_ms": (min(detected) - min(failed_ts)) * 1000 if detected else None,
-            "regression_flagged_in_final_third": (sum(flag for item, flag in zip(items, flagged) if item.ts >= phase["start"] + (end - phase["start"]) * 2 / 3)
+            "regression_flagged_in_final_third": (sum(flag for item, flag in zip(items, flagged, strict=False) if item.ts >= phase["start"] + (end - phase["start"]) * 2 / 3)
                                                   if phase["kind"] == "regression" else None),
             "adaptation_seconds": (max(false_flags) - phase["start"]) if false_flags else 0.0,
             "incidents_for_failures": len(incidents_failed),

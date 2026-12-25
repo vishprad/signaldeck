@@ -3,7 +3,7 @@ import math
 import os
 import re
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 LEVELS = {
@@ -113,7 +113,7 @@ def timestamp(value, fallback: float) -> float:
             value = value / 1_000 if value > 1e11 else value
             return value if math.isfinite(value) and 0 <= value <= 253402300799 else fallback
         result = datetime.fromisoformat(str(value).replace(",", "."))
-        return (result if result.tzinfo else result.replace(tzinfo=timezone.utc)).timestamp()
+        return (result if result.tzinfo else result.replace(tzinfo=UTC)).timestamp()
     except (ValueError, OverflowError, OSError):
         return fallback
 
@@ -136,10 +136,10 @@ def syslog_timestamp(value: str, observed: float) -> float:
     # A yearless December record received around New Year usually belongs to last year.
     year = reference.year - (wall > reference.replace(year=2000) + timedelta(days=1))
     wall = wall.replace(year=year)
-    candidates = {
+    folds = {
         wall.replace(tzinfo=zone, fold=fold).timestamp() for fold in (0, 1)
     }
-    candidates = [ts for ts in candidates if datetime.fromtimestamp(ts, zone).replace(tzinfo=None) == wall]
+    candidates = [ts for ts in folds if datetime.fromtimestamp(ts, zone).replace(tzinfo=None) == wall]
     if not candidates:
         raise ValueError("Nonexistent local syslog time")
     return max((ts for ts in candidates if ts <= observed), default=min(candidates))
@@ -202,7 +202,7 @@ def parse(raw: str, fallback: float, default_service: str) -> Event:
         elif match := HDFS.match(raw):
             try:
                 date = datetime.strptime(match["time"], "%y%m%d %H%M%S")
-                ts = date.replace(tzinfo=timezone.utc).timestamp()
+                ts = date.replace(tzinfo=UTC).timestamp()
                 message, fmt = raw[match.end():], "HDFS"
                 parameters["pid"] = int(match["pid"])
             except ValueError:
@@ -241,7 +241,7 @@ def parse(raw: str, fallback: float, default_service: str) -> Event:
                 fmt = "malformed HTTP access"
         elif match := APACHE.match(raw):
             try:
-                ts = datetime.strptime(match["time"], "%a %b %d %H:%M:%S %Y").replace(tzinfo=timezone.utc).timestamp()
+                ts = datetime.strptime(match["time"], "%a %b %d %H:%M:%S %Y").replace(tzinfo=UTC).timestamp()
                 severity = LEVELS.get(match["level"].upper(), "CRITICAL")
                 message, fmt = match["message"], "Apache error log"
             except ValueError:

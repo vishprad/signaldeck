@@ -29,7 +29,8 @@ def wait_for(predicate, timeout=5):
 
 def test_parser_variants_and_redaction():
     now = 1797425000.0
-    event = parse('{"message":"Opened job 47","password":"test-secret","level":"warning","service":"worker","duration_ms":42,"trace_id":"r47"}', now, "fallback")
+    event = parse('{"message":"Opened job 47","password":"test-secret","level":"warning","service":"worker",'
+                  '"duration_ms":42,"trace_id":"r47"}', now, "fallback")
     assert event.severity == "WARN"
     assert event.duration == 42
     assert event.trace == "r47"

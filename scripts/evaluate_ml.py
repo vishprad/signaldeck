@@ -196,7 +196,7 @@ def evaluate_split(rows, groups, *, ablate=False):
 
     def errors(label, decision):
         grouped = Counter((len(row[3]), row[5], sum(key not in vocabulary for key in row[3]))
-                          for row, predicted in zip(test, verdicts)
+                          for row, predicted in zip(test, verdicts, strict=False)
                           if row[2] == label and predicted == decision)
         return [{"events": int(length), "warn_or_error": int(level), "unseen_events": int(unseen), "blocks": count}
                 for (length, level, unseen), count in grouped.most_common(6)]

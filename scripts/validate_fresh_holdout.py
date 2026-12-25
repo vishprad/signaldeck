@@ -26,7 +26,7 @@ import subprocess
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -80,7 +80,6 @@ def tar_backup(log, truth, work, start):
         result = subprocess.run(["tar", "-cf", str(target), "--options", f"gzip:compression-level={level}", "-z", "-C", str(data), "."],
                                 capture_output=True, text=True, timeout=20)
         end = time.time()
-        size = target.stat().st_size if target.exists() else 0
         emit(log, timestamp=end, service="tar-backup", request_id=trace, level="INFO", route="/backup",
              message="backup finished" if result.returncode == 0 else (result.stderr.strip()[:200] or "backup failed"),
              duration_ms=(end - begin) * 1000, exit_code=result.returncode,
@@ -116,7 +115,7 @@ class AssetHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
-        stamp = datetime.now(timezone.utc).strftime("%d/%b/%Y:%H:%M:%S +0000")
+        stamp = datetime.now(UTC).strftime("%d/%b/%Y:%H:%M:%S +0000")
         print(f'127.0.0.1 - - [{stamp}] "GET {self.path} HTTP/1.1" {status} {len(body)} "-" "holdout" '
               f"{time.monotonic() - begin:.6f}", file=self.log, flush=True)
 

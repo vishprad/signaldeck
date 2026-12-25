@@ -20,7 +20,15 @@ from statistics import median
 from .detection import BASELINE_AGE_SECONDS, BURST_SECONDS
 from .parsing import Event
 from .workload import (
-    EXPECTED_MISS, FAILURE, UNEXPECTED_CLIENT, Outcome, change_marker, interpret, route_of, status_code, workload_key,
+    EXPECTED_MISS,
+    FAILURE,
+    UNEXPECTED_CLIENT,
+    Outcome,
+    change_marker,
+    interpret,
+    route_of,
+    status_code,
+    workload_key,
 )
 
 NAME = "adaptive-1"
@@ -121,7 +129,9 @@ class AdaptiveHistory:
         self.last_adverse_ts = None
         self.reference_ready = False
         self.older_records = self.older_signals = 0
-        self.templates, self.transitions, self.outgoing = Counter(), Counter(), Counter()
+        self.templates: Counter[str] = Counter()
+        self.transitions: Counter[tuple[str, str]] = Counter()
+        self.outgoing: Counter[str] = Counter()
 
     # -- rate and sequence context (same structure as the rolling detector) --
     def advance(self, start):
@@ -168,20 +178,22 @@ class AdaptiveHistory:
 
     def guard(self, ref: Reference, ts: float) -> tuple[str, str]:
         """Decide whether a sustained shift on one workload key may become its new reference."""
+        degraded_since = ref.degraded_since
+        assert degraded_since is not None  # only degraded references reach the guard
         if ref.accepted:
             source = "operator acceptance"
-        elif self.marker_ts is not None and ref.degraded_since - MARKER_LEAD_SECONDS <= self.marker_ts <= ts:
+        elif self.marker_ts is not None and degraded_since - MARKER_LEAD_SECONDS <= self.marker_ts <= ts:
             source = "change marker"
         else:
             return "degraded", ""
-        since = min(ref.degraded_since, self.marker_ts if source == "change marker" else ref.degraded_since)
+        since = min(degraded_since, self.marker_ts if source == "change marker" and self.marker_ts is not None else degraded_since)
         if source == "change marker" and (ref.unverified or (self.last_adverse_ts is not None and self.last_adverse_ts >= since)):
             # Failures after the change mean this is a regression, not a new normal.
             return "degraded", source
         durations = [value for _, value in ref.candidate]
         enough = len(durations) >= MIN_SAMPLES and stable(durations)
         if source == "change marker":
-            enough = enough and ts - ref.degraded_since >= ADAPT_MIN_SECONDS
+            enough = enough and ts - degraded_since >= ADAPT_MIN_SECONDS
         return ("promote" if enough else "pending"), source
 
     def latency(self, event: Event, outcome: Outcome) -> tuple[str, float, str]:
@@ -220,8 +232,10 @@ class AdaptiveHistory:
             ref.degraded_since, ref.unverified, ref.accepted = None, False, False
             return "adapted", score, f"Reference for {describe(key)} adapted after {source}."
         if state == "pending":
-            return "pending", score, f"Latency for {describe(key)} shifted after {source}; adaptation is pending stable, failure-free evidence."
-        stale = f" The trusted reference is {age:.0f} s old and is retained while the workload stays degraded." if age > BASELINE_AGE_SECONDS else ""
+            return "pending", score, (f"Latency for {describe(key)} shifted after {source}; "
+                                      "adaptation is pending stable, failure-free evidence.")
+        stale = (f" The trusted reference is {age:.0f} s old and is retained while the workload stays degraded."
+                 if age > BASELINE_AGE_SECONDS else "")
         why = " Failures followed the change marker." if source else ""
         return "anomaly", score, (f"Latency exceeded the trusted reference for {describe(key)} "
                                   f"(median {center:.1f} ms).{why}{stale}")
@@ -263,7 +277,8 @@ class AdaptiveHistory:
         detected = False
         family = event.family
         if adverse and rate >= RATE_THRESHOLD:
-            decision = ("anomaly", round(rate, 2), "Failure signals exceeded the older service reference: " + (outcome.reason or "declared failure").rstrip("."))
+            cause = (outcome.reason or "declared failure").rstrip(".")
+            decision = ("anomaly", round(rate, 2), "Failure signals exceeded the older service reference: " + cause)
             detected = True
         elif self.reference_ready and unseen and transition >= 2 and (adverse or event.severity == "WARN") and trace_signals >= 1:
             decision = ("anomaly", round(transition, 2), "An unusual event transition followed a related trace signal.")

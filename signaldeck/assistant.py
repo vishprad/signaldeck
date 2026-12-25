@@ -2,6 +2,7 @@ import json
 import re
 import sqlite3
 import time
+from typing import Any
 
 from .detection import diagnostic_signal
 from .store import touch
@@ -24,7 +25,7 @@ class Investigator:
     def ask(self, question, incident_id=None, mode="all", *, generate=True):
         question = question.strip()
         normalized = question.lower()
-        response = {"answer": "", "trace": [], "rows": [], "sources": [], "analysis": None,
+        response: dict[str, Any] = {"answer": "", "trace": [], "rows": [], "sources": [], "analysis": None,
                     "similar": [], "query": None, "generation": None}
 
         deadline = time.monotonic() + 45
@@ -53,7 +54,8 @@ class Investigator:
             incident_id = int(question_incident[1])
         related = bool(re.search(r"\b(similar|previously|recurr\w*|history)\b", intent))
         before = bool(re.search(r"\b(before|preceded|preceding|leading up to)\b", intent))
-        analysis_intent = bool(re.search(r"\b(why|cause|explain|investigate|troubleshoot|recommend\w*|summari[sz]\w*|analy[sz]\w*|check first)\b", intent))
+        analysis_intent = bool(re.search(
+            r"\b(why|cause|explain|investigate|troubleshoot|recommend\w*|summari[sz]\w*|analy[sz]\w*|check first)\b", intent))
         query_intent = bool(re.search(r"\b(logs?|errors?|count|how many|show|which service|events?|anomalies|failures?)\b", intent))
         evidence_only = bool(re.search(r"\b(logs only|evidence only|no runbooks|without runbooks)\b", intent))
         if incident_id and (question_incident or related or before or analysis_intent or evidence_only or not query_intent):
@@ -79,7 +81,8 @@ class Investigator:
                 response["similar"] = step(
                     "search_incident_history", lambda: self.retrieval.similar(incident),
                     len, "", fallback=[],
-                    describe=lambda rows: f'Ranked earlier incidents using {rows[0]["method"]}.' if rows else "No earlier incidents qualified.",
+                    describe=lambda rows: (f'Ranked earlier incidents using {rows[0]["method"]}.' if rows
+                                           else "No earlier incidents qualified."),
                 )
                 finding = (response["trace"][-1]["result"] if response["trace"][-1]["status"] == "failed"
                            else f'{len(response["similar"])} earlier incidents matched.')
@@ -126,7 +129,8 @@ class Investigator:
         evidence = [{"id": f'E-{row["id"]}', "service": row["service"], "severity": row["severity"],
                      "message": row["message"][:260], "duration_ms": row.get("duration"),
                      "status": json.loads(row.get("parameters", "{}")).get("status"), "verdict": row.get("verdict"),
-                     "nearby_diagnostic": row["id"] in diagnostic_ids, "trace": row["trace"], "timestamp": row["ts"]} for row in evidence_rows]
+                     "nearby_diagnostic": row["id"] in diagnostic_ids, "trace": row["trace"], "timestamp": row["ts"]}
+                    for row in evidence_rows]
         first = evidence[0]
         finding = (
             f'{incident["count"]} linked signals were recorded. An early supporting event from '
@@ -139,7 +143,7 @@ class Investigator:
                 f'A nearby log from the same source reports “{row["message"][:260]}” [E-{row["id"]}].'
                 for row in diagnostics
             )
-        result = None
+        result: Any = None
         if generate:
             result, status = step(
                 "generate_local_analysis",

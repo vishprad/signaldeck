@@ -1,5 +1,6 @@
 import hashlib
 import json
+from datetime import UTC
 from pathlib import Path
 
 import pytest
@@ -9,7 +10,14 @@ from signaldeck.adaptive import AdaptiveContexts
 from signaldeck.parsing import parse
 from signaldeck.store import Store
 from signaldeck.workload import (
-    EXPECTED_MISS, FAILURE, RETRY_NOTICE, SUCCESS, UNEXPECTED_CLIENT, UNKNOWN, interpret, workload_key,
+    EXPECTED_MISS,
+    FAILURE,
+    RETRY_NOTICE,
+    SUCCESS,
+    UNEXPECTED_CLIENT,
+    UNKNOWN,
+    interpret,
+    workload_key,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -185,12 +193,12 @@ def test_operator_acceptance_adapts_a_sustained_shift_and_is_recorded(tmp_path):
 
 def test_live_access_log_404_burst_survives_precise_fallback_times(tmp_path):
     """http.server error lines and whole-second access lines must not hide a burst as late events."""
-    from datetime import datetime, timezone
+    from datetime import datetime
     lines, ts = [], START
     for index in range(600):
         missing = 400 <= index < 440 and index % 17
         path, status = ("/optional", 404) if index % 17 == 0 else ("/release", 404 if missing else 200)
-        stamp = datetime.fromtimestamp(ts, timezone.utc).strftime("%d/%b/%Y:%H:%M:%S +0000")
+        stamp = datetime.fromtimestamp(ts, UTC).strftime("%d/%b/%Y:%H:%M:%S +0000")
         if status == 404:
             lines.append(f"127.0.0.1 - - [{stamp}] code 404, message File not found")
         lines.append(f'127.0.0.1 - - [{stamp}] "GET {path}?request_id=r{index} HTTP/1.1" {status} -')

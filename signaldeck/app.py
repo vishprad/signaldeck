@@ -142,7 +142,7 @@ def create_app(directory=None):
         try:
             path = Path(body.path).expanduser().resolve(strict=True)
         except (OSError, ValueError, RuntimeError):
-            raise HTTPException(422, "Enter an existing local file or directory.")
+            raise HTTPException(422, "Enter an existing local file or directory.") from None
         overlaps = path == directory or path.is_relative_to(directory) or directory.is_relative_to(path)
         if overlaps or not (path.is_file() or path.is_dir()):
             raise HTTPException(422, "Choose a regular log file or directory outside SignalDeck's data folder.")
@@ -173,7 +173,7 @@ def create_app(directory=None):
         try:
             result = demo.control(body.action, body.scenario)
         except ValueError as error:
-            raise HTTPException(409, str(error))
+            raise HTTPException(409, str(error)) from error
         with store.connect(write=True) as db:
             touch(db)
         return result
@@ -183,7 +183,7 @@ def create_app(directory=None):
         try:
             return replay.start(body.source_id, body.speed)
         except ValueError as error:
-            raise HTTPException(409, str(error))
+            raise HTTPException(409, str(error)) from error
 
     @app.get("/api/logs")
     def events(mode: Mode = "all", start: float = Query(0, ge=0), end: float | None = Query(None, gt=0),
@@ -196,7 +196,7 @@ def create_app(directory=None):
                 ts, event_id = before.split(",")
                 cursor = float(ts), int(event_id)
             except ValueError:
-                raise HTTPException(422, "Invalid log page cursor.")
+                raise HTTPException(422, "Invalid log page cursor.") from None
         return store.events(mode, start, end, severity, service, q, verdict, limit, cursor)
 
     @app.get("/api/incidents")
@@ -207,7 +207,7 @@ def create_app(directory=None):
         q = q.strip()
         if match := re.fullmatch(r"(?:INC-)?0*(\d{1,12})", q, flags=re.I):
             search = "AND id=?"
-            search_values = (int(match[1]),)
+            search_values: tuple[int | str, ...] = (int(match[1]),)
         else:
             search = "AND (?='' OR instr(lower(title || ' ' || service),lower(?))>0)"
             search_values = (q, q)
@@ -259,7 +259,7 @@ def create_app(directory=None):
             return investigator.ask(body.question, body.incident_id, body.mode)
         except sqlite3.OperationalError as error:
             log.warning("Assistant query interrupted: %s", error)
-            raise HTTPException(503, "The query exceeded its time limit or the local database is busy.")
+            raise HTTPException(503, "The query exceeded its time limit or the local database is busy.") from error
 
     @app.get("/api/evaluation")
     def evaluation():

@@ -58,7 +58,7 @@ def workload_key(event: Event) -> tuple[str, str, int | None]:
 def status_code(event: Event) -> int | None:
     value = event.parameters.get("status_code", event.parameters.get("status"))
     try:
-        code = int(value)
+        code = int(value)  # type: ignore[arg-type]  # None and junk are rejected below
     except (TypeError, ValueError):
         return None
     return code if 100 <= code <= 599 else None
