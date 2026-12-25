@@ -183,10 +183,29 @@ def test_operator_acceptance_adapts_a_sustained_shift_and_is_recorded(tmp_path):
     assert "anomaly" not in decisions[8:]
 
 
+def test_live_access_log_404_burst_survives_precise_fallback_times(tmp_path):
+    """http.server error lines and whole-second access lines must not hide a burst as late events."""
+    from datetime import datetime, timezone
+    lines, ts = [], START
+    for index in range(600):
+        missing = 400 <= index < 440 and index % 17
+        path, status = ("/optional", 404) if index % 17 == 0 else ("/release", 404 if missing else 200)
+        stamp = datetime.fromtimestamp(ts, timezone.utc).strftime("%d/%b/%Y:%H:%M:%S +0000")
+        if status == 404:
+            lines.append(f"127.0.0.1 - - [{stamp}] code 404, message File not found")
+        lines.append(f'127.0.0.1 - - [{stamp}] "GET {path}?request_id=r{index} HTTP/1.1" {status} -')
+        ts += .1
+    assert parse(lines[0], 0, "web").format == "HTTP access"
+    _, verdicts = ingest(lines, "adaptive", tmp_path)
+    missing = [f"r{i}" for i in range(400, 440) if i % 17]
+    assert sum(verdicts[trace][0] == "anomaly" for trace in missing) >= .85 * len(missing)
+    assert not [trace for trace, (verdict, *_) in verdicts.items() if verdict == "anomaly" and trace not in missing]
+
+
 def test_late_events_do_not_borrow_future_reference():
     contexts = AdaptiveContexts()
     event = parse(json.dumps({"timestamp": START + 10, "level": "INFO", "message": "m", "duration_ms": 5}), 0, "svc")
-    early = parse(json.dumps({"timestamp": START, "level": "INFO", "message": "m", "duration_ms": 5}), 0, "svc")
+    early = parse(json.dumps({"timestamp": START + 7, "level": "INFO", "message": "m", "duration_ms": 5}), 0, "svc")
     assert contexts.observe(1, event, "", ("normal", 0.0, "")) is not None
     assert contexts.observe(1, early, "", ("normal", 0.0, "")) is None
 

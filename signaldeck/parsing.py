@@ -43,6 +43,11 @@ HTTP_ACCESS = re.compile(
     r'"(?P<method>[A-Z]{3,10}) (?P<target>\S+) HTTP/[\d.]+" (?P<status>\d{3}) (?P<size>\d+|-)'
     r'(?: "[^"]*" "[^"]*")?(?: (?P<seconds>\d+\.\d+))?\s*$'
 )
+# http.server writes a second line for each error response; keep its own timestamp.
+HTTP_SERVER_ERROR = re.compile(
+    r'^(?P<host>\S+) \S+ \S+ \[(?P<time>\d{1,2}/[A-Z][a-z]{2}/\d{4}[: ]\d\d:\d\d:\d\d(?: [+-]\d{4})?)\] '
+    r'code (?P<status>\d{3}), message (?P<message>.*)$'
+)
 QUERY_TRACE = re.compile(r"[?&](?:trace_id|request_id|correlation_id)=([\w.-]{1,160})")
 # Optional structured telemetry kept for contextual interpretation (see docs/TELEMETRY.md).
 STRUCTURED_FIELDS = (
@@ -224,6 +229,14 @@ def parse(raw: str, fallback: float, default_service: str) -> Event:
                     duration = float(match["seconds"]) * 1000
                 if query := QUERY_TRACE.search(target):
                     trace = query[1]
+            except (ValueError, OverflowError, OSError):
+                fmt = "malformed HTTP access"
+        elif match := HTTP_SERVER_ERROR.match(raw):
+            try:
+                ts = access_timestamp(match["time"])
+                # The matching access line carries the status and route; this line is context only.
+                severity, message, fmt = "INFO", f"code {match['status']}, message {match['message']}", "HTTP access"
+                parameters.update(error_status=int(match["status"]), severity_source="derived", host=match["host"])
             except (ValueError, OverflowError, OSError):
                 fmt = "malformed HTTP access"
         elif match := APACHE.match(raw):

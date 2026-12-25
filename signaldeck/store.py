@@ -258,7 +258,7 @@ class Store:
                     if (decision.verdict, decision.score, decision.reason, decision.family) != (verdict, score, reason, family):
                         db.execute(
                             "UPDATE events SET verdict=?,score=?,reason=?,family=?,parameters=json_set(parameters,"
-                            "'$.legacy_verdict',?,'$.outcome',?,'$.workload',?) WHERE id=?",
+                            "'$.legacy_verdict',?,'$.interpreted_outcome',?,'$.workload_key',?) WHERE id=?",
                             (decision.verdict, decision.score, decision.reason, decision.family, verdict,
                              decision.outcome, decision.workload, cursor.lastrowid),
                         )

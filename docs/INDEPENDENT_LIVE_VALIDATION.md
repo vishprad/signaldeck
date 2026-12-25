@@ -1,5 +1,7 @@
 # Independent validation of live detection
 
+> The defects found here are addressed by the adaptive detector, now the default. This validation is its development evidence. See [Adaptive detection](ADAPTIVE_DETECTION.md) for the comparison and the separate fresh holdout.
+
 This validation used the active rolling contextual detector, with hashes of the parser, ingestion, detector, store and app unchanged throughout capture and scoring. It used a fresh SQLite store and the actual background watcher. The previous Node and SQLite experiments supplied no labels or samples for this run. No detector, model or frontend changes were made during validation.
 
 ## Held-out workloads and ground truth

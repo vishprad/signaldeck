@@ -32,7 +32,8 @@ def ingest(lines, arm, database, name, service=None):
     records, observed = [], START
     for index, line in enumerate(lines):
         event = parse(line, observed, service or name)
-        observed = event.ts
+        # A live watcher stamps unparsed lines with observation time, slightly after the last record.
+        observed = event.ts + .05
         records.append((f"{name}:{index}", event))
     for offset in range(0, len(records), 500):
         store.ingest(source, records[offset:offset + 500])

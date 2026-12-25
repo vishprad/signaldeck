@@ -13,7 +13,7 @@ expires and is then silently accepted. This detector instead:
 """
 
 from collections import Counter, OrderedDict, deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from math import log1p, sqrt
 from statistics import median
 
@@ -41,6 +41,7 @@ MARKER_LEAD_SECONDS = 300      # A change marker this long before a shift can ex
 ADAPT_MIN_SECONDS = 30         # Minimum dwell of the new regime before a marker-backed adaptation.
 RECOVERY_STREAK = 3            # Consecutive normal samples that end a degraded episode.
 DEGRADED_REPEAT_GAP = 60       # Incident grouping gap for a sustained slowdown on one workload.
+LATE_TOLERANCE_SECONDS = 2     # Whole-second access-log timestamps arrive slightly out of order.
 
 
 def timing_reference(durations):
@@ -227,7 +228,9 @@ class AdaptiveHistory:
 
     def observe(self, event: Event, diagnostic: str, legacy: tuple[str, float, str]) -> Decision | None:
         if self.last_ts is not None and event.ts < self.last_ts:
-            return None  # A late event cannot use a reference built from its future.
+            if self.last_ts - event.ts > LATE_TOLERANCE_SECONDS:
+                return None  # A late event cannot use a reference built from its future.
+            event = replace(event, ts=self.last_ts)  # Treat near-simultaneous records as concurrent.
         route = route_of(event)
         code = status_code(event)
         outcome = interpret(event, diagnostic, self.client_reference(route))

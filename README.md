@@ -28,6 +28,18 @@ SIGNALDECK_PORT=8123 SIGNALDECK_DATA=.local/workspace \
   SIGNALDECK_MODEL=llama3.2:latest SIGNALDECK_EMBED_MODEL=all-minilm:latest ./run.sh
 ```
 
+Live sources use the adaptive detector. To roll back to the previous rolling detector or to legacy statistics only:
+
+```bash
+SIGNALDECK_LIVE_DETECTOR=rolling ./run.sh
+```
+
+```bash
+SIGNALDECK_LIVE_DETECTOR=baseline ./run.sh
+```
+
+Logs that include fields such as `exit_code`, `bytes`, `release` or `expected_version` let the detector see failures that plain text hides. See [Structured telemetry](docs/TELEMETRY.md).
+
 ## Try the demo
 
 1. Open **Overview** and select **Start demo**. The order service runs real SQLite reads and writes JSON Lines to a local file. The same tailer that handles live sources reads the demo file.
@@ -51,6 +63,11 @@ npm --prefix frontend run build
 npm --prefix frontend run test:e2e
 SIGNALDECK_E2E_MODEL=llama3.2:latest npm --prefix frontend run test:e2e
 
+caffeinate -is .venv/bin/python -m scripts.validate_live_detector .local/independent-validation/dev
+caffeinate -is .venv/bin/python -m scripts.collect_live_workloads .local/rolling/steady
+caffeinate -is .venv/bin/python -m scripts.collect_live_workloads .local/rolling/dense --interval .1
+.venv/bin/python -m scripts.evaluate_adaptive_detection
+
 ./scripts/fetch_benchmark.sh
 OPENBLAS_NUM_THREADS=2 .venv/bin/python scripts/evaluate_ml.py
 .venv/bin/python -m scripts.evaluate_rag
@@ -62,4 +79,4 @@ OPENBLAS_NUM_THREADS=2 .venv/bin/python -m scripts.evaluate_job_models
 
 The browser tests use an installed Google Chrome. The retrieval evaluation uses the local Ollama runtime. To add a runbook, put a Markdown file in [knowledge](knowledge) with `Title:` and `Source:` lines, an HTTPS source, and `##` headings. Restart to load the files. Text and metadata are indexed together. Content should come from sources you are authorized to use.
 
-[Architecture](docs/ARCHITECTURE.md) · [Dataset and methodology](docs/DATASET.md) · [Live detector evaluation](docs/ROLLING_DETECTION.md) · [Reliability audit and requirement status](docs/RELIABILITY.md) · [Case study](docs/CASE_STUDY.md) · [Demo recording](docs/DEMO.md) · [Progress tracker](ROADMAP.md)
+[Architecture](docs/ARCHITECTURE.md) · [Dataset and methodology](docs/DATASET.md) · [Adaptive detection](docs/ADAPTIVE_DETECTION.md) · [Structured telemetry](docs/TELEMETRY.md) · [Observability limits](docs/OBSERVABILITY_LIMITS.md) · [Rolling detector evaluation](docs/ROLLING_DETECTION.md) · [Reliability audit and requirement status](docs/RELIABILITY.md) · [Case study](docs/CASE_STUDY.md) · [Demo recording](docs/DEMO.md) · [Progress tracker](ROADMAP.md)

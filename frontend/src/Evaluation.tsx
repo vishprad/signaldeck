@@ -20,12 +20,39 @@ export function EvaluationView() {
     {error && <ErrorLine message={error} />}
     {!data && !error && <Loading />}
     {data && <div className="evaluation-body">
-      {active === "Detection" && <Detection data={data.live} />}
+      {active === "Detection" && <><AdaptiveDetection data={data.adaptive_detection} holdout={data.fresh_holdout} /><Detection data={data.live} /></>}
       {active === "Benchmarks" && <Benchmarks ml={data.ml} jobs={data.job_models} />}
       {active === "Retrieval & AI" && <Retrieval rag={data.rag} investigation={data.investigation} />}
       {active === "System" && <System data={data.system} />}
     </div>}
   </>;
+}
+
+const arms = [["baseline", "Legacy baseline"], ["rolling", "Rolling"], ["adaptive", "Adaptive (default)"]] as const;
+
+function AdaptiveDetection({ data, holdout }: { data: Evaluation["adaptive_detection"]; holdout: Evaluation["fresh_holdout"] }) {
+  if (!data) return null;
+  const rate = (value: number | null) => value === null ? "—" : percent(value);
+  return <section className="panel">
+    <SectionTitle title="Live detector comparison" note="Independent-validation capture, development evidence" />
+    <div className="table-scroll"><table className="eval-table">
+      <thead><tr><th>Detector</th><th>Failures found</th><th>False positives</th><th>Episodes</th><th>Fresh holdout found</th><th>Holdout false positives</th><th>Events/s</th></tr></thead>
+      <tbody>{arms.map(([key, label]) => {
+        const run = data.independent_capture[key];
+        const fresh = holdout?.arms[key].aggregate;
+        return <tr key={key} className={key === "adaptive" ? "winner" : ""}><th>{label}</th>
+          <td>{run.incident.true_positives} / {run.incident.true_positives + run.incident.misses} <small>{rate(run.incident.recall)}</small></td>
+          <td>{run.incident.false_positives}</td><td>{run.episodes_linked_to_incidents} / {run.failure_episodes}</td>
+          <td>{fresh ? `${fresh.true_positives} / ${fresh.true_positives + fresh.misses}` : "—"}</td>
+          <td>{fresh ? fresh.false_positives : "—"}</td>
+          <td className="mono">{number(Math.round(data.resources[key].events_per_second))}</td></tr>;
+      })}</tbody>
+    </table></div>
+    <details className="result-details evaluation-disclosure"><summary>Promotion checks</summary>
+      <ul>{Object.entries(data.promotion.checks).map(([check, passed]) => <li key={check}>{passed ? "Passed" : "Failed"}: {check}</li>)}</ul>
+      <p>The fresh holdout ran once after the detector was frozen. Its 44 labelled compression regressions did not change duration, so no arm could detect them. See docs/ADAPTIVE_DETECTION.md.</p>
+    </details>
+  </section>;
 }
 
 function Detection({ data }: { data: Evaluation["live"] }) {

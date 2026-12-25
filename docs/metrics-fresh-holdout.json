@@ -1,0 +1,608 @@
+{
+  "scope": "Fresh holdout, collected once after the detector was frozen.",
+  "capture_sha256": {
+    "asset-server-outcomes.jsonl": "266af52e0e2552ace5d2c86220ef56464167de271aa95b8ded95aefbd7c5e0cb",
+    "asset-server.log": "7e7bcb2c0968b26dfa2d11677b9c9cd5d5c24553a1056aacdceec9bdc2d61665",
+    "detector.json": "62c3c1472379f509e0cadc1fb4a5002b66ccf6c9a9ae1827f5ececb14c4f0695",
+    "sqlite-backup-outcomes.jsonl": "90b527cf0926e7b8718ab117a06e4cc91b98cf998ad8b887bb4c67d4bf1dbe10",
+    "sqlite-backup.log": "b60a78846439b62a1c2e00a5c11ec043811bafd7557744f227339c64f0eacbe3",
+    "tar-backup-outcomes.jsonl": "444b0f8d1f995ccc2fe105dc2a36b6e07ee1d67074229b5da7933d5ff89b0725",
+    "tar-backup.log": "6f494e68ff9c4acb20fcd4ef140ff1f1556247e0384deb92c527ec4268b24c01"
+  },
+  "arms": {
+    "baseline": {
+      "aggregate": {
+        "true_positives": 62,
+        "false_positives": 0,
+        "misses": 73,
+        "true_negatives": 1766,
+        "precision": 1.0,
+        "recall": 0.45925925925925926,
+        "false_positive_rate": 0.0,
+        "f1": 0.6294416243654822
+      },
+      "workloads": {
+        "tar-backup": {
+          "healthy": {
+            "kind": {
+              "normal": 133
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 133,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "dataset growth": {
+            "kind": {
+              "legitimate change": 63
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 63,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "silent slower compression": {
+            "kind": {
+              "regression": 44
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 44,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incidents": 0
+          },
+          "read-only destination": {
+            "kind": {
+              "failure": 10
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 10,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incidents": 0
+          }
+        },
+        "asset-server": {
+          "healthy": {
+            "kind": {
+              "normal": 977
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 977,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "manifest missing": {
+            "kind": {
+              "failure": 19,
+              "normal": 43
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 19,
+              "true_negatives": 43,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incidents": 0
+          },
+          "full manifest clients": {
+            "kind": {
+              "legitimate change": 150
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 150,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "store failure": {
+            "kind": {
+              "normal": 24,
+              "failure": 38
+            },
+            "flagged": {
+              "true_positives": 38,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 24,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "f1": 1.0
+            },
+            "incidents": 1
+          }
+        },
+        "sqlite-backup": {
+          "healthy": {
+            "kind": {
+              "normal": 176
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 176,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "write lock held": {
+            "kind": {
+              "failure": 24
+            },
+            "flagged": {
+              "true_positives": 24,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incidents": 1
+          },
+          "release 2 adds index build": {
+            "kind": {
+              "legitimate change": 200
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 200,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          }
+        }
+      }
+    },
+    "rolling": {
+      "aggregate": {
+        "true_positives": 62,
+        "false_positives": 0,
+        "misses": 73,
+        "true_negatives": 1766,
+        "precision": 1.0,
+        "recall": 0.45925925925925926,
+        "false_positive_rate": 0.0,
+        "f1": 0.6294416243654822
+      },
+      "workloads": {
+        "tar-backup": {
+          "healthy": {
+            "kind": {
+              "normal": 133
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 133,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "dataset growth": {
+            "kind": {
+              "legitimate change": 63
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 63,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "silent slower compression": {
+            "kind": {
+              "regression": 44
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 44,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incidents": 0
+          },
+          "read-only destination": {
+            "kind": {
+              "failure": 10
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 10,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incidents": 0
+          }
+        },
+        "asset-server": {
+          "healthy": {
+            "kind": {
+              "normal": 977
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 977,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "manifest missing": {
+            "kind": {
+              "failure": 19,
+              "normal": 43
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 19,
+              "true_negatives": 43,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incidents": 0
+          },
+          "full manifest clients": {
+            "kind": {
+              "legitimate change": 150
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 150,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "store failure": {
+            "kind": {
+              "normal": 24,
+              "failure": 38
+            },
+            "flagged": {
+              "true_positives": 38,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 24,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "f1": 1.0
+            },
+            "incidents": 1
+          }
+        },
+        "sqlite-backup": {
+          "healthy": {
+            "kind": {
+              "normal": 176
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 176,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "write lock held": {
+            "kind": {
+              "failure": 24
+            },
+            "flagged": {
+              "true_positives": 24,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incidents": 1
+          },
+          "release 2 adds index build": {
+            "kind": {
+              "legitimate change": 200
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 200,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          }
+        }
+      }
+    },
+    "adaptive": {
+      "aggregate": {
+        "true_positives": 88,
+        "false_positives": 0,
+        "misses": 47,
+        "true_negatives": 1766,
+        "precision": 1.0,
+        "recall": 0.6518518518518519,
+        "false_positive_rate": 0.0,
+        "f1": 0.7892376681614349
+      },
+      "workloads": {
+        "tar-backup": {
+          "healthy": {
+            "kind": {
+              "normal": 133
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 133,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "dataset growth": {
+            "kind": {
+              "legitimate change": 63
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 63,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "silent slower compression": {
+            "kind": {
+              "regression": 44
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 44,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incidents": 0
+          },
+          "read-only destination": {
+            "kind": {
+              "failure": 10
+            },
+            "flagged": {
+              "true_positives": 10,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incidents": 1
+          }
+        },
+        "asset-server": {
+          "healthy": {
+            "kind": {
+              "normal": 977
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 977,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "manifest missing": {
+            "kind": {
+              "failure": 19,
+              "normal": 43
+            },
+            "flagged": {
+              "true_positives": 16,
+              "false_positives": 0,
+              "misses": 3,
+              "true_negatives": 43,
+              "precision": 1.0,
+              "recall": 0.8421052631578947,
+              "false_positive_rate": 0.0,
+              "f1": 0.9142857142857143
+            },
+            "incidents": 1
+          },
+          "full manifest clients": {
+            "kind": {
+              "legitimate change": 150
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 150,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "store failure": {
+            "kind": {
+              "normal": 24,
+              "failure": 38
+            },
+            "flagged": {
+              "true_positives": 38,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 24,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "f1": 1.0
+            },
+            "incidents": 1
+          }
+        },
+        "sqlite-backup": {
+          "healthy": {
+            "kind": {
+              "normal": 176
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 176,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          },
+          "write lock held": {
+            "kind": {
+              "failure": 24
+            },
+            "flagged": {
+              "true_positives": 24,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incidents": 1
+          },
+          "release 2 adds index build": {
+            "kind": {
+              "legitimate change": 200
+            },
+            "flagged": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 200,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incidents": 0
+          }
+        }
+      }
+    }
+  }
+}

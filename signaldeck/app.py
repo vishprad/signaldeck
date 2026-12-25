@@ -264,7 +264,7 @@ def create_app(directory=None):
     @app.get("/api/evaluation")
     def evaluation():
         results = {}
-        for name in ("ml", "rag", "system", "live", "investigation", "job-models"):
+        for name in ("ml", "rag", "system", "live", "investigation", "job-models", "adaptive-detection", "fresh-holdout"):
             path = ROOT / "docs" / f"metrics-{name}.json"
             results[name.replace("-", "_")] = json.loads(path.read_text()) if path.is_file() else None
         return results
