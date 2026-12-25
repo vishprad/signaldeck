@@ -21,12 +21,14 @@ from .demo import Demo, Replay
 from .ingestion import ingest_history, scan
 from .parsing import redact
 from .retrieval import LocalModel, Retrieval
-from .store import Store, touch
+from .store import LIVE_DETECTORS, Store, touch
 
 ROOT = Path(__file__).resolve().parents[1]
 Mode = Literal["all", "live", "demo", "historical", "replay"]
 log = logging.getLogger(__name__)
 MAX_UPLOAD = 5 * 1024 * 1024
+# Rollback: SIGNALDECK_LIVE_DETECTOR=rolling (previous detector) or baseline (legacy statistics only).
+DEFAULT_DETECTOR = "adaptive"  # Promoted on development evidence: docs/ADAPTIVE_DETECTION.md
 
 
 class SourceInput(BaseModel):
@@ -79,7 +81,10 @@ def create_app(directory=None):
             raise ValueError("SIGNALDECK_SYSLOG_TZ must name an installed IANA timezone") from error
     directory = Path(directory or os.getenv("SIGNALDECK_DATA", ROOT / ".local")).expanduser().resolve()
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    store = Store(directory / "signaldeck.sqlite3", rolling_live=os.getenv("SIGNALDECK_LIVE_DETECTOR") != "baseline")
+    detector = os.getenv("SIGNALDECK_LIVE_DETECTOR", DEFAULT_DETECTOR)
+    if detector not in LIVE_DETECTORS:
+        raise ValueError(f"SIGNALDECK_LIVE_DETECTOR must be one of {', '.join(LIVE_DETECTORS)}")
+    store = Store(directory / "signaldeck.sqlite3", live_detector=detector)
     model = LocalModel()
     retrieval = Retrieval(store, model, ROOT / "knowledge")
     demo, replay = Demo(store, directory / "demo"), Replay(store)
@@ -122,18 +127,22 @@ def create_app(directory=None):
     @app.get("/api/status")
     def status():
         return {"demo": demo.snapshot(), "replay": replay.snapshot(), "ollama": model.availability(),
+                "live_detector": store.detector,
                 "live_sources": store.rows("SELECT count(*) AS count FROM sources WHERE active=1 AND mode='live'")[0]["count"]}
 
     @app.get("/api/sources")
     def sources():
-        return store.rows("SELECT * FROM sources ORDER BY id DESC LIMIT 100")
+        rows = store.rows("SELECT * FROM sources ORDER BY id DESC LIMIT 100")
+        for row in rows:
+            row["signals"] = store.signal_coverage(row["id"])
+        return rows
 
     @app.post("/api/sources", status_code=201)
     def add_source(body: SourceInput):
         try:
             path = Path(body.path).expanduser().resolve(strict=True)
         except (OSError, ValueError, RuntimeError):
-            raise HTTPException(422, "Enter an existing local file or directory.")
+            raise HTTPException(422, "Enter an existing local file or directory.") from None
         overlaps = path == directory or path.is_relative_to(directory) or directory.is_relative_to(path)
         if overlaps or not (path.is_file() or path.is_dir()):
             raise HTTPException(422, "Choose a regular log file or directory outside SignalDeck's data folder.")
@@ -164,7 +173,7 @@ def create_app(directory=None):
         try:
             result = demo.control(body.action, body.scenario)
         except ValueError as error:
-            raise HTTPException(409, str(error))
+            raise HTTPException(409, str(error)) from error
         with store.connect(write=True) as db:
             touch(db)
         return result
@@ -174,7 +183,7 @@ def create_app(directory=None):
         try:
             return replay.start(body.source_id, body.speed)
         except ValueError as error:
-            raise HTTPException(409, str(error))
+            raise HTTPException(409, str(error)) from error
 
     @app.get("/api/logs")
     def events(mode: Mode = "all", start: float = Query(0, ge=0), end: float | None = Query(None, gt=0),
@@ -187,7 +196,7 @@ def create_app(directory=None):
                 ts, event_id = before.split(",")
                 cursor = float(ts), int(event_id)
             except ValueError:
-                raise HTTPException(422, "Invalid log page cursor.")
+                raise HTTPException(422, "Invalid log page cursor.") from None
         return store.events(mode, start, end, severity, service, q, verdict, limit, cursor)
 
     @app.get("/api/incidents")
@@ -198,7 +207,7 @@ def create_app(directory=None):
         q = q.strip()
         if match := re.fullmatch(r"(?:INC-)?0*(\d{1,12})", q, flags=re.I):
             search = "AND id=?"
-            search_values = (int(match[1]),)
+            search_values: tuple[int | str, ...] = (int(match[1]),)
         else:
             search = "AND (?='' OR instr(lower(title || ' ' || service),lower(?))>0)"
             search_values = (q, q)
@@ -226,6 +235,15 @@ def create_app(directory=None):
             touch(db)
         return require_incident(incident_id)
 
+    @app.post("/api/incidents/{incident_id}/accept-baseline")
+    def accept_baseline(incident_id: int):
+        incident = require_incident(incident_id)
+        if store.adaptive is None:
+            raise HTTPException(409, "Baseline acceptance requires SIGNALDECK_LIVE_DETECTOR=adaptive.")
+        if incident["mode"] != "live" or incident["source"] is None:
+            raise HTTPException(409, "Only single-source live incidents can change a baseline.")
+        return {"accepted_workloads": store.accept_baseline(incident["source"], incident["service"])}
+
     @app.get("/api/incidents/{incident_id}/similar")
     def similar(incident_id: int):
         return retrieval.similar(require_incident(incident_id))
@@ -241,12 +259,12 @@ def create_app(directory=None):
             return investigator.ask(body.question, body.incident_id, body.mode)
         except sqlite3.OperationalError as error:
             log.warning("Assistant query interrupted: %s", error)
-            raise HTTPException(503, "The query exceeded its time limit or the local database is busy.")
+            raise HTTPException(503, "The query exceeded its time limit or the local database is busy.") from error
 
     @app.get("/api/evaluation")
     def evaluation():
         results = {}
-        for name in ("ml", "rag", "system", "live", "investigation", "job-models"):
+        for name in ("ml", "rag", "system", "live", "investigation", "job-models", "adaptive-detection", "fresh-holdout"):
             path = ROOT / "docs" / f"metrics-{name}.json"
             results[name.replace("-", "_")] = json.loads(path.read_text()) if path.is_file() else None
         return results

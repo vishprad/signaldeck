@@ -4,13 +4,13 @@ import functools
 import gzip
 import hashlib
 import json
+import os
 import random
 import subprocess
 import time
 import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
 from http.client import HTTPConnection
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -177,6 +177,8 @@ def incident_observer(store, stop, timeline):
 
 
 def collect(output):
+    # This archived validation exercises the rolling detector; the adaptive default is evaluated separately.
+    os.environ["SIGNALDECK_LIVE_DETECTOR"] = "rolling"
     output.mkdir(parents=True, exist_ok=False)
     frozen = detector_digest()
     operations = (static_http, gzip_worker, artifact_encoder)
@@ -387,7 +389,7 @@ def evaluate(capture):
         total_lines = len((capture / (name + ".log")).read_text().splitlines())
         if len(rows) != total_lines:
             raise ValueError(f"Stored {len(rows)} of {total_lines} log lines for {name}")
-        gaps = [b["started"] - a["started"] for a, b in zip(outcomes, outcomes[1:])]
+        gaps = [b["started"] - a["started"] for a, b in zip(outcomes, outcomes[1:], strict=False)]
         reports[name] = {"log_lines": len(rows), "operations": len(outcomes),
                          "max_inter_operation_gap_seconds": max(gaps),
                          "capture_span_seconds": outcomes[-1]["finished"] - outcomes[0]["started"],

@@ -1,0 +1,41 @@
+[project]
+name = "signaldeck"
+version = "0.1.0"
+requires-python = ">=3.13"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 140
+# The previous detectors are pinned byte-for-byte as rollback options (tests/frozen_detectors.json).
+extend-exclude = ["frontend", ".local", "signaldeck/detection.py", "signaldeck/live_features.py"]
+
+[tool.ruff.lint]
+# Correctness first: pyflakes, pycodestyle errors, bugbear, import order, modern syntax.
+select = ["E", "F", "W", "B", "I", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI declares request parameters through default values.
+extend-immutable-calls = ["fastapi.File", "fastapi.Query", "fastapi.Depends"]
+
+[tool.ruff.lint.per-file-ignores]
+# Evaluation scripts favour compact tabular code.
+"scripts/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+files = ["signaldeck"]
+# Start permissive and tighten module by module during the refactor.
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+# Pinned rollback detectors: kept byte-identical, so not edited for typing.
+module = ["signaldeck.detection", "signaldeck.live_features"]
+ignore_errors = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient"]

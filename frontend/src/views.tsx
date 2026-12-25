@@ -3,7 +3,7 @@ import { type FormEvent, useState } from "react";
 import { PageTitle, useRemote } from "./App";
 import {
   type Analysis, type AssistantResponse, type Citation, type Detail, type LogEvent, type Match,
-  type Mode, type Source, type Status, api, clock, dateTime, id, modes, number, percent,
+  type Mode, type SignalCoverage, type Source, type Status, api, clock, dateTime, id, modes, number, percent,
 } from "./api";
 import { Empty, ErrorLine, Loading, ModeTag, Severity } from "./ui";
 
@@ -42,8 +42,8 @@ function SimilarList({ items, open }: { items: Match[]; open: (value: number) =>
   </button>)}</div>;
 }
 
-export function Investigation({ incidentId, revision, back, analyze, open, openIncident, refresh }: {
-  incidentId: number; revision: number; back: () => void; analyze: (value: number) => void;
+export function Investigation({ incidentId, revision, adaptive, back, analyze, open, openIncident, refresh }: {
+  incidentId: number; revision: number; adaptive: boolean; back: () => void; analyze: (value: number) => void;
   open: (event: LogEvent) => void; openIncident: (value: number) => void; refresh: () => void;
 }) {
   const result = useRemote<Detail>(`/incidents/${incidentId}`, revision);
@@ -52,7 +52,20 @@ export function Investigation({ incidentId, revision, back, analyze, open, openI
   const [updating, setUpdating] = useState(false);
   const [error, setError] = useState("");
   const [showContext, setShowContext] = useState(false);
+  const [accepted, setAccepted] = useState("");
   const incident = result.data;
+
+  async function acceptBaseline() {
+    setUpdating(true); setError(""); setAccepted("");
+    try {
+      const response = await api<{ accepted_workloads: number }>(`/incidents/${incidentId}/accept-baseline`, {});
+      setAccepted(response.accepted_workloads
+        ? `New baseline accepted for ${response.accepted_workloads} degraded workload${response.accepted_workloads > 1 ? "s" : ""}. It applies after eight stable samples.`
+        : "No workload of this service is currently degraded.");
+      refresh();
+    } catch (cause) { setError((cause as Error).message); }
+    finally { setUpdating(false); }
+  }
 
   async function findMatches() {
     setLoading(true); setError("");
@@ -82,10 +95,14 @@ export function Investigation({ incidentId, revision, back, analyze, open, openI
             <option value="open">Open</option><option value="investigating">Investigating</option><option value="resolved">Resolved</option>
           </select><ChevronDown size={14} /></label>
           <a className="button quiet" href={`/api/incidents/${incident.id}/report`}><ArrowDownToLine size={14} /> Report</a>
+          {adaptive && incident.mode === "live" && incident.family === "latency" && incident.status !== "resolved" &&
+            <button className="button quiet" disabled={updating} onClick={acceptBaseline}
+              title="Use only when the slowdown is an intended change, such as a new release or workload.">Accept as new baseline</button>}
           <button className="button primary" onClick={() => analyze(incident.id)}>Investigate with AI</button>
         </div>
       </header>
       {error && <ErrorLine message={error} />}
+      {accepted && <p className="success-line" role="status">{accepted}</p>}
       <div className="investigation-grid">
         <section className="timeline-panel">
           <div className="panel-head"><h2>Incident timeline</h2>
@@ -199,6 +216,20 @@ export function Assistant({ mode, incident, seeded, clearIncident, openIncident 
   </>;
 }
 
+const signalNames: [keyof SignalCoverage, string][] = [
+  ["levels", "levels"], ["status", "status codes"], ["durations", "durations"], ["sizes", "sizes"],
+  ["outcomes", "outcomes"], ["integrity", "integrity"], ["markers", "release markers"],
+];
+
+function SignalList({ coverage }: { coverage?: SignalCoverage }) {
+  if (!coverage?.records) return <span className="muted">No records yet</span>;
+  return <ul className="signal-list" aria-label="Detection inputs present in recent records">
+    {signalNames.map(([key, label]) => <li key={key} className={coverage[key] ? "present" : "absent"}
+      title={coverage[key] ? `${coverage[key]} of ${coverage.records} recent records` : "Not present: failures that need this signal cannot be detected"}>
+      {label}</li>)}
+  </ul>;
+}
+
 export function Sources({ status, revision, refresh, chooseMode, explore }: {
   status: Status | null; revision: number; refresh: () => void; chooseMode: (mode: Mode) => void; explore: () => void;
 }) {
@@ -243,9 +274,10 @@ export function Sources({ status, revision, refresh, chooseMode, explore }: {
         <section className="panel source-list">
           <div className="panel-head"><h2>Live sources</h2><span className="mono muted">{live.length}</span></div>
           {live.length ? <div className="table-scroll"><table className="source-table">
-            <thead><tr><th>Source</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <thead><tr><th>Source</th><th>Status</th><th>Signals in recent records</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{live.map(row => <tr key={row.id}><th scope="row">{row.label}<small className="mono">{row.path}</small></th>
               <td><span className={`state ${row.state === "monitoring" ? "positive" : ""}`}>{row.state}</span></td>
+              <td><SignalList coverage={row.signals} /></td>
               <td><button className="button quiet small" disabled={pending} onClick={() => void perform(async () => {
                 await api(`/sources/${row.id}`, { active: !row.active }, "PATCH");
               })}>{row.active ? "Pause" : "Resume"}</button></td>

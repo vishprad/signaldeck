@@ -6,10 +6,13 @@ from collections import defaultdict, deque
 from contextlib import contextmanager
 from pathlib import Path
 from threading import Lock
+from typing import Any
 
+from .adaptive import AdaptiveContexts
 from .detection import detect, diagnostic_signal
 from .live_features import RollingContexts, contextual_rule
 from .parsing import ERRORS, Event
+from .workload import integrity_signal
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
@@ -57,6 +60,10 @@ CREATE TABLE IF NOT EXISTS changes (
     singleton INTEGER PRIMARY KEY CHECK(singleton=1), version INTEGER NOT NULL
 );
 INSERT OR IGNORE INTO changes VALUES(1,0);
+CREATE TABLE IF NOT EXISTS baseline_events (
+    id INTEGER PRIMARY KEY, source INTEGER NOT NULL REFERENCES sources(id), service TEXT NOT NULL,
+    action TEXT NOT NULL, keys INTEGER NOT NULL, detector TEXT NOT NULL, created REAL NOT NULL
+);
 """
 LABELS = {
     "database": "Database errors", "authentication": "Authentication failures",
@@ -64,13 +71,19 @@ LABELS = {
     "exception": "Application exception",
 }
 MAX_QUERY_ROWS = 200
+LIVE_DETECTORS = ("adaptive", "rolling", "baseline")
 
 
 class Store:
-    def __init__(self, path: Path, *, observe_batch=None, rolling_live=False):
+    def __init__(self, path: Path, *, observe_batch=None, rolling_live=False, live_detector=None):
         self.path = path
         self.observe_batch = observe_batch
-        self.live_contexts = RollingContexts() if rolling_live else None
+        self.detector = live_detector or ("rolling" if rolling_live else "baseline")
+        if self.detector not in LIVE_DETECTORS:
+            raise ValueError(f"Unknown live detector {self.detector!r}; use one of {', '.join(LIVE_DETECTORS)}")
+        # The rolling and baseline detectors stay unchanged as rollback options.
+        self.live_contexts = RollingContexts() if self.detector == "rolling" else None
+        self.adaptive = AdaptiveContexts() if self.detector == "adaptive" else None
         self.live_lock = Lock()
         path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect(write=True) as db:
@@ -131,24 +144,59 @@ class Store:
             return bool(result.rowcount)
 
     def ingest(self, source, records: list[tuple[str, Event]], checkpoint=None) -> int:
-        if self.live_contexts is None or source["mode"] != "live":
+        contexts = self.live_contexts or self.adaptive
+        if contexts is None or source["mode"] != "live":
             return self._ingest(source, records, checkpoint, None)
         with self.live_lock:
             try:
+                if self.adaptive is not None:
+                    return self._ingest(source, records, checkpoint, None, self.adaptive)
                 return self._ingest(source, records, checkpoint, self.live_contexts)
             except BaseException:
-                self.live_contexts.discard_source(source["id"])
+                # Uncommitted observations must not enter future references.
+                contexts.discard_source(source["id"])
                 raise
 
-    def _ingest(self, source, records, checkpoint, rolling):
+    def signal_coverage(self, source_id, sample=500) -> dict:
+        """Which detection inputs recent records of a source carry, so blind spots are visible."""
+        rows = self.rows(
+            "SELECT count(*) AS records,"
+            "sum(json_extract(parameters,'$.status') IS NOT NULL OR json_extract(parameters,'$.status_code') IS NOT NULL) AS status,"
+            "sum(duration IS NOT NULL) AS durations,"
+            "sum(coalesce(json_extract(parameters,'$.bytes'),json_extract(parameters,'$.size_bytes'),"
+            "json_extract(parameters,'$.input_bytes'),json_extract(parameters,'$.output_bytes')) IS NOT NULL) AS sizes,"
+            "sum(coalesce(json_extract(parameters,'$.outcome'),json_extract(parameters,'$.success'),"
+            "json_extract(parameters,'$.exit_code'),json_extract(parameters,'$.returncode')) IS NOT NULL) AS outcomes,"
+            "sum(coalesce(json_extract(parameters,'$.verified'),json_extract(parameters,'$.checksum_ok'),"
+            "json_extract(parameters,'$.integrity'),json_extract(parameters,'$.expected_version')) IS NOT NULL) AS integrity,"
+            "sum(coalesce(json_extract(parameters,'$.deployment'),json_extract(parameters,'$.release'),"
+            "json_extract(parameters,'$.config_version')) IS NOT NULL) AS markers,"
+            "sum(severity<>'UNKNOWN') AS levels "
+            "FROM (SELECT * FROM events WHERE source=? ORDER BY id DESC LIMIT ?)", (source_id, sample),
+        )[0]
+        return {key: (value or 0) for key, value in rows.items()}
+
+    def accept_baseline(self, source_id, service) -> int:
+        """Let degraded workloads of one service adopt their current regime, and record who changed it."""
+        if self.adaptive is None:
+            raise ValueError("Baseline acceptance requires the adaptive live detector.")
+        with self.live_lock:
+            keys = self.adaptive.accept(source_id, service)
+        with self.connect(write=True) as db:
+            db.execute("INSERT INTO baseline_events(source,service,action,keys,detector,created) VALUES(?,?,?,?,?,?)",
+                       (source_id, service, "accept", keys, self.adaptive.name, time.time()))
+            touch(db)
+        return keys
+
+    def _ingest(self, source, records, checkpoint, rolling, adaptive=None):
         if not records and checkpoint is None:
             return 0
         observed = time.time()
         inserted = 0
         source_id = source["id"]
         scope = source["mode"], source["session"]
-        history = {}
-        observations = [] if self.observe_batch is not None else None
+        history: dict[str, deque[dict[str, Any]]] = {}
+        observations: list[Any] | None = [] if self.observe_batch is not None else None
         with self.connect(write=True) as db:
             db.execute("BEGIN IMMEDIATE")
             for key, event in records:
@@ -164,8 +212,12 @@ class Store:
                     history[event.service] = deque(map(dict, reversed(recent)), maxlen=96)
                 samples = history[event.service]
                 diagnostic = diagnostic_signal(event.message)
-                verdict, score, reason = detect(event, samples, diagnostic)
+                if adaptive is not None:
+                    diagnostic = diagnostic or integrity_signal(event.message)
+                verdict, score, reason = detect(event, samples, diagnostic)  # type: ignore[arg-type]  # any sequence works
                 parameters = {**event.parameters, "diagnostic": diagnostic} if diagnostic else event.parameters
+                if adaptive is not None:
+                    parameters = {**parameters, "detector": adaptive.name}
                 family = event.family or ("latency" if verdict == "anomaly" and "Latency" in reason else "")
                 cursor = db.execute(
                     "INSERT OR IGNORE INTO events(source,event_key,ts,observed,mode,session,severity,service,"
@@ -202,8 +254,19 @@ class Store:
                             (round(rolling_score, 2), rolling_reason, family, verdict, cursor.lastrowid),
                         )
                         verdict = "anomaly"
-                if event.severity in ERRORS or verdict == "anomaly":
-                    correlate(db, scope, source_id, cursor.lastrowid, event, family)
+                failure, repeat_gap = False, None
+                if adaptive is not None and (decision := adaptive.observe(source_id, event, diagnostic, (verdict, score, reason))):
+                    if (decision.verdict, decision.score, decision.reason, decision.family) != (verdict, score, reason, family):
+                        db.execute(
+                            "UPDATE events SET verdict=?,score=?,reason=?,family=?,parameters=json_set(parameters,"
+                            "'$.legacy_verdict',?,'$.interpreted_outcome',?,'$.workload_key',?) WHERE id=?",
+                            (decision.verdict, decision.score, decision.reason, decision.family, verdict,
+                             decision.outcome, decision.workload, cursor.lastrowid),
+                        )
+                    verdict, family = decision.verdict, decision.family
+                    failure, repeat_gap = decision.failure, decision.repeat_gap
+                if event.severity in ERRORS or verdict == "anomaly" or failure:
+                    correlate(db, scope, source_id, cursor.lastrowid, event, family, repeat_gap)
             if checkpoint is not None:
                 db.execute(
                     "INSERT INTO checkpoints VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(source,path) DO UPDATE SET "
@@ -288,7 +351,7 @@ class Store:
             "FROM events" + filters + recent + "ts>=? AND ts<? GROUP BY bucket",
             (width, *values, start, (last_bucket + 1) * width),
         )
-        counts = defaultdict(lambda: {"logs": 0, "errors": 0, "anomalies": 0})
+        counts: defaultdict[int, dict[str, Any]] = defaultdict(lambda: {"logs": 0, "errors": 0, "anomalies": 0})
         for row in buckets:
             counts[row.pop("bucket")] = row
         chart = [{"ts": i * width, **counts[i]} for i in range(last_bucket - 29, last_bucket + 1)]
@@ -320,7 +383,8 @@ TRACE_IDLE_SECONDS = 90
 REPEAT_GAP_SECONDS = 5
 
 
-def correlate(db, scope, source_id, event_id, event, family):
+def correlate(db, scope, source_id, event_id, event, family, repeat_gap=None):
+    gap = repeat_gap or REPEAT_GAP_SECONDS
     related = None
     if event.trace:
         related = db.execute(
@@ -340,8 +404,8 @@ def correlate(db, scope, source_id, event_id, event, family):
             "AND (json_extract(e.parameters,'$.host') IS NULL OR ? IS NULL OR json_extract(e.parameters,'$.host')=?) "
             "AND (json_extract(e.parameters,'$.route') IS NULL OR ? IS NULL OR json_extract(e.parameters,'$.route')=?)) "
             "ORDER BY i.updated DESC LIMIT 1",
-            (source_id, event.service, event.ts - REPEAT_GAP_SECONDS, event.ts + REPEAT_GAP_SECONDS, event.template,
-             event.ts - REPEAT_GAP_SECONDS, event.ts + REPEAT_GAP_SECONDS,
+            (source_id, event.service, event.ts - gap, event.ts + gap, event.template,
+             event.ts - gap, event.ts + gap,
              event.parameters.get("host"), event.parameters.get("host"),
              event.parameters.get("route"), event.parameters.get("route")),
         ).fetchone()

@@ -64,7 +64,7 @@ def score_campaigns(jobs):
             counts.update(job["transitions"])
 
         def novelty(job):
-            return sum(count for pair, count in job["transitions"].items() if pair not in counts) / max(
+            return sum(count for pair, count in job["transitions"].items() if pair not in counts) / max(  # noqa: B023 - used within this iteration
                 1, job["transitions"].total())
 
         def features(job):

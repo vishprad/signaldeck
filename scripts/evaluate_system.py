@@ -14,7 +14,6 @@ from statistics import median
 from fastapi.testclient import TestClient
 
 from signaldeck.app import create_app
-
 from signaldeck.assistant import Investigator
 from signaldeck.demo import Demo
 from signaldeck.ingestion import tail

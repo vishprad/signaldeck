@@ -1,0 +1,5164 @@
+{
+  "scope": "Development evidence only. The fresh holdout is reserved.",
+  "independent_capture_sha256": {
+    "active-events.jsonl": "50d5a263954335fbec2e51063011c48ccf451c17fe44b4ff00caf66461c52e74",
+    "artifact-encoder-outcomes.jsonl": "6af5336282156933e57e1d32735d5afad10e3198d2b5d8fd33c4ab9a5b5886cd",
+    "artifact-encoder.log": "60cca6a52136a896898464f6a00d6c771d3cb77007222da4f28e048a070062b1",
+    "detector.json": "88aaba0cbfff9e47c722cd33ef8e38a2ba3fba59cdc3e221a2545fe426dffa27",
+    "gzip-worker-outcomes.jsonl": "b2f688746003189c40be7a9282710a2123082c17b4e677b51e7edef7e03d7767",
+    "gzip-worker.log": "f50e3d986730bf6a55d670e71261e68f7b81febdceecd9034051586b1887a570",
+    "static-http-outcomes.jsonl": "6a43e19e4ac1146bcb8ea0b85e148eb34fe425d9af5ae8fd8ffee3c36f8ddfa1",
+    "static-http.log": "006da4a70488f93cbc1cd5db7e49f33bce79d0f29f02dc9e2d7c21da0899d68f"
+  },
+  "independent_capture": {
+    "baseline": {
+      "anomaly": {
+        "true_positives": 0,
+        "false_positives": 89,
+        "misses": 167,
+        "true_negatives": 2462,
+        "precision": 0.0,
+        "recall": 0.0,
+        "false_positive_rate": 0.03488827910623285,
+        "f1": 0.0
+      },
+      "incident": {
+        "true_positives": 39,
+        "false_positives": 89,
+        "misses": 128,
+        "true_negatives": 2462,
+        "precision": 0.3046875,
+        "recall": 0.23353293413173654,
+        "false_positive_rate": 0.03488827910623285,
+        "f1": 0.26440677966101694
+      },
+      "failure_episodes": 5,
+      "episodes_linked_to_incidents": 2,
+      "workloads": {
+        "static-http": {
+          "healthy": {
+            "operations": 914,
+            "capture_span_seconds": 124.89322710037231,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 914,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 914,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 914,
+              "min": 0.4131793975830078,
+              "median": 1.5664100646972656,
+              "p95": 2.8205037117004395,
+              "max": 8.502960205078125
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "missing release": {
+            "operations": 48,
+            "capture_span_seconds": 4.882987976074219,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 45,
+              "true_negatives": 3,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 45,
+              "true_negatives": 3,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 48,
+              "min": 0.47516822814941406,
+              "median": 0.7101297378540039,
+              "p95": 1.058697700500488,
+              "max": 2.769947052001953
+            },
+            "missed_incident_evidence": {
+              "source_levels": {
+                "INFO": 45
+              },
+              "findings": {
+                "normal": 45
+              },
+              "observed_outcomes": {
+                "404": 45
+              },
+              "examples": [
+                "\"GET /release?request_id=http-424 HTTP/1.1\" 404 -",
+                "\"GET /release?request_id=http-426 HTTP/1.1\" 404 -"
+              ]
+            }
+          },
+          "wrong content": {
+            "operations": 48,
+            "capture_span_seconds": 4.884890079498291,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 46,
+              "true_negatives": 2,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 46,
+              "true_negatives": 2,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 48,
+              "min": 0.4229545593261719,
+              "median": 0.6674528121948242,
+              "p95": 0.8948802947998047,
+              "max": 1.0249614715576172
+            },
+            "missed_incident_evidence": {
+              "source_levels": {
+                "INFO": 46
+              },
+              "findings": {
+                "normal": 46
+              },
+              "observed_outcomes": {
+                "200": 46
+              },
+              "examples": [
+                "\"GET /release?request_id=http-683 HTTP/1.1\" 200 -",
+                "\"GET /release?request_id=http-684 HTTP/1.1\" 200 -"
+              ]
+            }
+          },
+          "healthy traffic increase": {
+            "operations": 384,
+            "capture_span_seconds": 19.91578507423401,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 384,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 384,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 384,
+              "min": 0.4570484161376953,
+              "median": 1.5397071838378906,
+              "p95": 2.4506211280822736,
+              "max": 11.94310188293457
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        },
+        "gzip-worker": {
+          "healthy": {
+            "operations": 705,
+            "capture_span_seconds": 124.79911708831787,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 705,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 705,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 705,
+              "min": 2.4890899658203125,
+              "median": 8.930206298828125,
+              "p95": 10.906982421875,
+              "max": 50.26698112487793
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "CRC failures": {
+            "operations": 38,
+            "capture_span_seconds": 5.919999122619629,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 38,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 38,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident_ids": [
+              1
+            ],
+            "first_failure_incident_visible_ms": 3.4172534942626953,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 38,
+              "min": 2.668142318725586,
+              "median": 3.36301326751709,
+              "p95": 4.509627819061279,
+              "max": 4.6558380126953125
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "truncated stream warnings": {
+            "operations": 37,
+            "capture_span_seconds": 5.756210088729858,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 37,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 37,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 37,
+              "min": 2.6590824127197266,
+              "median": 3.287076950073242,
+              "p95": 4.474687576293944,
+              "max": 5.042791366577148
+            },
+            "missed_incident_evidence": {
+              "source_levels": {
+                "WARN": 37
+              },
+              "findings": {
+                "unusual": 1,
+                "normal": 36
+              },
+              "observed_outcomes": {
+                "1": 37
+              },
+              "examples": [
+                "gzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-lg6mc5d_/gzip-worker/truncated.gz: unexpected end of file\ngzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-lg6mc5d_/gzip-worker/trunc",
+                "gzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-lg6mc5d_/gzip-worker/truncated.gz: unexpected end of file\ngzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-lg6mc5d_/gzip-worker/trunc"
+              ]
+            }
+          },
+          "isolated missing archive": {
+            "operations": 1,
+            "capture_span_seconds": 0.0,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 1,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 1,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident_ids": [
+              2
+            ],
+            "first_failure_incident_visible_ms": 8.714914321899414,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 1,
+              "min": 8.857965469360352,
+              "median": 8.857965469360352,
+              "p95": 8.857965469360352,
+              "max": 8.857965469360352
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        },
+        "artifact-encoder": {
+          "small artifacts": {
+            "operations": 183,
+            "capture_span_seconds": 41.8597948551178,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 183,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 183,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 183,
+              "min": 0.1010894775390625,
+              "median": 0.25582313537597656,
+              "p95": 0.46975612640380865,
+              "max": 6.419897079467773
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "legitimate size step": {
+            "operations": 191,
+            "capture_span_seconds": 43.69998836517334,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 89,
+              "misses": 0,
+              "true_negatives": 102,
+              "precision": 0.0,
+              "recall": null,
+              "false_positive_rate": 0.46596858638743455,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 89,
+              "misses": 0,
+              "true_negatives": 102,
+              "precision": 0.0,
+              "recall": null,
+              "false_positive_rate": 0.46596858638743455,
+              "f1": 0.0
+            },
+            "incident_ids": [
+              1
+            ],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": 0.0,
+            "last_flag_seconds_into_phase": 20.240005254745483,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {
+              "Latency exceeded the recent service median by at least six robust standard deviations.": 89
+            },
+            "operation_ms": {
+              "n": 191,
+              "min": 81.29096031188965,
+              "median": 93.32704544067383,
+              "p95": 97.12910652160645,
+              "max": 110.99600791931152
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "new normal route": {
+            "operations": 83,
+            "capture_span_seconds": 18.860098123550415,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 83,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 83,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 83,
+              "min": 10.859012603759766,
+              "median": 25.86817741394043,
+              "p95": 29.27107810974121,
+              "max": 29.872894287109375
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "return to small artifacts": {
+            "operations": 86,
+            "capture_span_seconds": 19.549623012542725,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 86,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 86,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 86,
+              "min": 0.1239776611328125,
+              "median": 0.2799034118652344,
+              "p95": 0.4608631134033203,
+              "max": 4.701137542724609
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        }
+      }
+    },
+    "rolling": {
+      "anomaly": {
+        "true_positives": 35,
+        "false_positives": 191,
+        "misses": 132,
+        "true_negatives": 2360,
+        "precision": 0.15486725663716813,
+        "recall": 0.20958083832335328,
+        "false_positive_rate": 0.07487259898079185,
+        "f1": 0.178117048346056
+      },
+      "incident": {
+        "true_positives": 39,
+        "false_positives": 191,
+        "misses": 128,
+        "true_negatives": 2360,
+        "precision": 0.16956521739130434,
+        "recall": 0.23353293413173654,
+        "false_positive_rate": 0.07487259898079185,
+        "f1": 0.1964735516372796
+      },
+      "failure_episodes": 5,
+      "episodes_linked_to_incidents": 2,
+      "workloads": {
+        "static-http": {
+          "healthy": {
+            "operations": 914,
+            "capture_span_seconds": 124.89322710037231,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 914,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 914,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 914,
+              "min": 0.4131793975830078,
+              "median": 1.5664100646972656,
+              "p95": 2.8205037117004395,
+              "max": 8.502960205078125
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "missing release": {
+            "operations": 48,
+            "capture_span_seconds": 4.882987976074219,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 45,
+              "true_negatives": 3,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 45,
+              "true_negatives": 3,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 48,
+              "min": 0.47516822814941406,
+              "median": 0.7101297378540039,
+              "p95": 1.058697700500488,
+              "max": 2.769947052001953
+            },
+            "missed_incident_evidence": {
+              "source_levels": {
+                "INFO": 45
+              },
+              "findings": {
+                "normal": 45
+              },
+              "observed_outcomes": {
+                "404": 45
+              },
+              "examples": [
+                "\"GET /release?request_id=http-424 HTTP/1.1\" 404 -",
+                "\"GET /release?request_id=http-426 HTTP/1.1\" 404 -"
+              ]
+            }
+          },
+          "wrong content": {
+            "operations": 48,
+            "capture_span_seconds": 4.884890079498291,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 46,
+              "true_negatives": 2,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 46,
+              "true_negatives": 2,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 48,
+              "min": 0.4229545593261719,
+              "median": 0.6674528121948242,
+              "p95": 0.8948802947998047,
+              "max": 1.0249614715576172
+            },
+            "missed_incident_evidence": {
+              "source_levels": {
+                "INFO": 46
+              },
+              "findings": {
+                "normal": 46
+              },
+              "observed_outcomes": {
+                "200": 46
+              },
+              "examples": [
+                "\"GET /release?request_id=http-683 HTTP/1.1\" 200 -",
+                "\"GET /release?request_id=http-684 HTTP/1.1\" 200 -"
+              ]
+            }
+          },
+          "healthy traffic increase": {
+            "operations": 384,
+            "capture_span_seconds": 19.91578507423401,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 384,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 384,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 384,
+              "min": 0.4570484161376953,
+              "median": 1.5397071838378906,
+              "p95": 2.4506211280822736,
+              "max": 11.94310188293457
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        },
+        "gzip-worker": {
+          "healthy": {
+            "operations": 705,
+            "capture_span_seconds": 124.79911708831787,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 705,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 705,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 705,
+              "min": 2.4890899658203125,
+              "median": 8.930206298828125,
+              "p95": 10.906982421875,
+              "max": 50.26698112487793
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "CRC failures": {
+            "operations": 38,
+            "capture_span_seconds": 5.919999122619629,
+            "anomaly": {
+              "true_positives": 35,
+              "false_positives": 0,
+              "misses": 3,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 0.9210526315789473,
+              "false_positive_rate": null,
+              "f1": 0.958904109589041
+            },
+            "incident": {
+              "true_positives": 38,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident_ids": [
+              1
+            ],
+            "first_failure_incident_visible_ms": 3.4172534942626953,
+            "first_flag_seconds_into_phase": 0.4799950122833252,
+            "last_flag_seconds_into_phase": 5.919999122619629,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 38,
+              "min": 2.668142318725586,
+              "median": 3.36301326751709,
+              "p95": 4.509627819061279,
+              "max": 4.6558380126953125
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "truncated stream warnings": {
+            "operations": 37,
+            "capture_span_seconds": 5.756210088729858,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 37,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 37,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 37,
+              "min": 2.6590824127197266,
+              "median": 3.287076950073242,
+              "p95": 4.474687576293944,
+              "max": 5.042791366577148
+            },
+            "missed_incident_evidence": {
+              "source_levels": {
+                "WARN": 37
+              },
+              "findings": {
+                "unusual": 1,
+                "normal": 36
+              },
+              "observed_outcomes": {
+                "1": 37
+              },
+              "examples": [
+                "gzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-lg6mc5d_/gzip-worker/truncated.gz: unexpected end of file\ngzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-lg6mc5d_/gzip-worker/trunc",
+                "gzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-lg6mc5d_/gzip-worker/truncated.gz: unexpected end of file\ngzip: /var/folders/5c/m7frnln96hb22btkqz___mpw0000gn/T/signaldeck-independent-lg6mc5d_/gzip-worker/trunc"
+              ]
+            }
+          },
+          "isolated missing archive": {
+            "operations": 1,
+            "capture_span_seconds": 0.0,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 1,
+              "true_negatives": 0,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": null,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 1,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident_ids": [
+              2
+            ],
+            "first_failure_incident_visible_ms": 8.714914321899414,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 1,
+              "min": 8.857965469360352,
+              "median": 8.857965469360352,
+              "p95": 8.857965469360352,
+              "max": 8.857965469360352
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        },
+        "artifact-encoder": {
+          "small artifacts": {
+            "operations": 183,
+            "capture_span_seconds": 41.8597948551178,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 183,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 183,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 183,
+              "min": 0.1010894775390625,
+              "median": 0.25582313537597656,
+              "p95": 0.46975612640380865,
+              "max": 6.419897079467773
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "legitimate size step": {
+            "operations": 191,
+            "capture_span_seconds": 43.69998836517334,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 191,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 0.0,
+              "recall": null,
+              "false_positive_rate": 1.0,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 191,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 0.0,
+              "recall": null,
+              "false_positive_rate": 1.0,
+              "f1": 0.0
+            },
+            "incident_ids": [
+              1
+            ],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": 0.0,
+            "last_flag_seconds_into_phase": 43.69998836517334,
+            "false_anomalies_in_final_third": 64,
+            "false_anomaly_reasons": {
+              "Latency exceeded the recent service median by at least six robust standard deviations.": 89,
+              "Latency exceeded the rolling service or route reference.": 102
+            },
+            "operation_ms": {
+              "n": 191,
+              "min": 81.29096031188965,
+              "median": 93.32704544067383,
+              "p95": 97.12910652160645,
+              "max": 110.99600791931152
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "new normal route": {
+            "operations": 83,
+            "capture_span_seconds": 18.860098123550415,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 83,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 83,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 83,
+              "min": 10.859012603759766,
+              "median": 25.86817741394043,
+              "p95": 29.27107810974121,
+              "max": 29.872894287109375
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "return to small artifacts": {
+            "operations": 86,
+            "capture_span_seconds": 19.549623012542725,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 86,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 86,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 86,
+              "min": 0.1239776611328125,
+              "median": 0.2799034118652344,
+              "p95": 0.4608631134033203,
+              "max": 4.701137542724609
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        }
+      }
+    },
+    "adaptive": {
+      "anomaly": {
+        "true_positives": 115,
+        "false_positives": 0,
+        "misses": 52,
+        "true_negatives": 2551,
+        "precision": 1.0,
+        "recall": 0.688622754491018,
+        "false_positive_rate": 0.0,
+        "f1": 0.8156028368794326
+      },
+      "incident": {
+        "true_positives": 118,
+        "false_positives": 0,
+        "misses": 49,
+        "true_negatives": 2551,
+        "precision": 1.0,
+        "recall": 0.7065868263473054,
+        "false_positive_rate": 0.0,
+        "f1": 0.8280701754385965
+      },
+      "failure_episodes": 5,
+      "episodes_linked_to_incidents": 4,
+      "workloads": {
+        "static-http": {
+          "healthy": {
+            "operations": 914,
+            "capture_span_seconds": 124.89322710037231,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 914,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 914,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 914,
+              "min": 0.4131793975830078,
+              "median": 1.5664100646972656,
+              "p95": 2.8205037117004395,
+              "max": 8.502960205078125
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "missing release": {
+            "operations": 48,
+            "capture_span_seconds": 4.882987976074219,
+            "anomaly": {
+              "true_positives": 42,
+              "false_positives": 0,
+              "misses": 3,
+              "true_negatives": 3,
+              "precision": 1.0,
+              "recall": 0.9333333333333333,
+              "false_positive_rate": 0.0,
+              "f1": 0.9655172413793104
+            },
+            "incident": {
+              "true_positives": 42,
+              "false_positives": 0,
+              "misses": 3,
+              "true_negatives": 3,
+              "precision": 1.0,
+              "recall": 0.9333333333333333,
+              "false_positive_rate": 0.0,
+              "f1": 0.9655172413793104
+            },
+            "incident_ids": [
+              1
+            ],
+            "first_failure_incident_visible_ms": -486.9379997253418,
+            "first_flag_seconds_into_phase": 0.41586899757385254,
+            "last_flag_seconds_into_phase": 4.882987976074219,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 48,
+              "min": 0.47516822814941406,
+              "median": 0.7101297378540039,
+              "p95": 1.058697700500488,
+              "max": 2.769947052001953
+            },
+            "missed_incident_evidence": {
+              "source_levels": {
+                "INFO": 3
+              },
+              "findings": {
+                "unusual": 3
+              },
+              "observed_outcomes": {
+                "404": 3
+              },
+              "examples": [
+                "\"GET /release?request_id=http-424 HTTP/1.1\" 404 -",
+                "\"GET /release?request_id=http-426 HTTP/1.1\" 404 -"
+              ]
+            }
+          },
+          "wrong content": {
+            "operations": 48,
+            "capture_span_seconds": 4.884890079498291,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 46,
+              "true_negatives": 2,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 46,
+              "true_negatives": 2,
+              "precision": null,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "f1": 0.0
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 48,
+              "min": 0.4229545593261719,
+              "median": 0.6674528121948242,
+              "p95": 0.8948802947998047,
+              "max": 1.0249614715576172
+            },
+            "missed_incident_evidence": {
+              "source_levels": {
+                "INFO": 46
+              },
+              "findings": {
+                "normal": 46
+              },
+              "observed_outcomes": {
+                "200": 46
+              },
+              "examples": [
+                "\"GET /release?request_id=http-683 HTTP/1.1\" 200 -",
+                "\"GET /release?request_id=http-684 HTTP/1.1\" 200 -"
+              ]
+            }
+          },
+          "healthy traffic increase": {
+            "operations": 384,
+            "capture_span_seconds": 19.91578507423401,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 384,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 384,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 384,
+              "min": 0.4570484161376953,
+              "median": 1.5397071838378906,
+              "p95": 2.4506211280822736,
+              "max": 11.94310188293457
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        },
+        "gzip-worker": {
+          "healthy": {
+            "operations": 705,
+            "capture_span_seconds": 124.79911708831787,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 705,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 705,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 705,
+              "min": 2.4890899658203125,
+              "median": 8.930206298828125,
+              "p95": 10.906982421875,
+              "max": 50.26698112487793
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "CRC failures": {
+            "operations": 38,
+            "capture_span_seconds": 5.919999122619629,
+            "anomaly": {
+              "true_positives": 35,
+              "false_positives": 0,
+              "misses": 3,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 0.9210526315789473,
+              "false_positive_rate": null,
+              "f1": 0.958904109589041
+            },
+            "incident": {
+              "true_positives": 38,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident_ids": [
+              1
+            ],
+            "first_failure_incident_visible_ms": 3.4172534942626953,
+            "first_flag_seconds_into_phase": 0.4799950122833252,
+            "last_flag_seconds_into_phase": 5.919999122619629,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 38,
+              "min": 2.668142318725586,
+              "median": 3.36301326751709,
+              "p95": 4.509627819061279,
+              "max": 4.6558380126953125
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "truncated stream warnings": {
+            "operations": 37,
+            "capture_span_seconds": 5.756210088729858,
+            "anomaly": {
+              "true_positives": 37,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident": {
+              "true_positives": 37,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident_ids": [
+              2
+            ],
+            "first_failure_incident_visible_ms": 3.401041030883789,
+            "first_flag_seconds_into_phase": 0.0,
+            "last_flag_seconds_into_phase": 5.756210088729858,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 37,
+              "min": 2.6590824127197266,
+              "median": 3.287076950073242,
+              "p95": 4.474687576293944,
+              "max": 5.042791366577148
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "isolated missing archive": {
+            "operations": 1,
+            "capture_span_seconds": 0.0,
+            "anomaly": {
+              "true_positives": 1,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident": {
+              "true_positives": 1,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "f1": 1.0
+            },
+            "incident_ids": [
+              3
+            ],
+            "first_failure_incident_visible_ms": 8.714914321899414,
+            "first_flag_seconds_into_phase": 0.0,
+            "last_flag_seconds_into_phase": 0.0,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 1,
+              "min": 8.857965469360352,
+              "median": 8.857965469360352,
+              "p95": 8.857965469360352,
+              "max": 8.857965469360352
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        },
+        "artifact-encoder": {
+          "small artifacts": {
+            "operations": 183,
+            "capture_span_seconds": 41.8597948551178,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 183,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 183,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 183,
+              "min": 0.1010894775390625,
+              "median": 0.25582313537597656,
+              "p95": 0.46975612640380865,
+              "max": 6.419897079467773
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "legitimate size step": {
+            "operations": 191,
+            "capture_span_seconds": 43.69998836517334,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 191,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 191,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 191,
+              "min": 81.29096031188965,
+              "median": 93.32704544067383,
+              "p95": 97.12910652160645,
+              "max": 110.99600791931152
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "new normal route": {
+            "operations": 83,
+            "capture_span_seconds": 18.860098123550415,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 83,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 83,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 83,
+              "min": 10.859012603759766,
+              "median": 25.86817741394043,
+              "p95": 29.27107810974121,
+              "max": 29.872894287109375
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          },
+          "return to small artifacts": {
+            "operations": 86,
+            "capture_span_seconds": 19.549623012542725,
+            "anomaly": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 86,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident": {
+              "true_positives": 0,
+              "false_positives": 0,
+              "misses": 0,
+              "true_negatives": 86,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "f1": null
+            },
+            "incident_ids": [],
+            "first_failure_incident_visible_ms": null,
+            "first_flag_seconds_into_phase": null,
+            "last_flag_seconds_into_phase": null,
+            "false_anomalies_in_final_third": 0,
+            "false_anomaly_reasons": {},
+            "operation_ms": {
+              "n": 86,
+              "min": 0.1239776611328125,
+              "median": 0.2799034118652344,
+              "p95": 0.4608631134033203,
+              "max": 4.701137542724609
+            },
+            "missed_incident_evidence": {
+              "source_levels": {},
+              "findings": {},
+              "observed_outcomes": {},
+              "examples": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "rolling_captures": {
+    "steady": {
+      "node": {
+        "baseline": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "misses": 18,
+          "true_negatives": 227,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0
+        },
+        "rolling": {
+          "true_positives": 15,
+          "false_positives": 0,
+          "misses": 3,
+          "true_negatives": 227,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "false_positive_rate": 0.0,
+          "f1": 0.9090909090909091
+        },
+        "adaptive": {
+          "true_positives": 15,
+          "false_positives": 0,
+          "misses": 3,
+          "true_negatives": 227,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "false_positive_rate": 0.0,
+          "f1": 0.9090909090909091
+        }
+      },
+      "sqlite": {
+        "baseline": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "misses": 25,
+          "true_negatives": 220,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0
+        },
+        "rolling": {
+          "true_positives": 22,
+          "false_positives": 0,
+          "misses": 3,
+          "true_negatives": 220,
+          "precision": 1.0,
+          "recall": 0.88,
+          "false_positive_rate": 0.0,
+          "f1": 0.9361702127659575
+        },
+        "adaptive": {
+          "true_positives": 22,
+          "false_positives": 0,
+          "misses": 3,
+          "true_negatives": 220,
+          "precision": 1.0,
+          "recall": 0.88,
+          "false_positive_rate": 0.0,
+          "f1": 0.9361702127659575
+        }
+      }
+    },
+    "dense": {
+      "node": {
+        "baseline": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "misses": 36,
+          "true_negatives": 454,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0
+        },
+        "rolling": {
+          "true_positives": 33,
+          "false_positives": 0,
+          "misses": 3,
+          "true_negatives": 454,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "false_positive_rate": 0.0,
+          "f1": 0.9565217391304348
+        },
+        "adaptive": {
+          "true_positives": 33,
+          "false_positives": 0,
+          "misses": 3,
+          "true_negatives": 454,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "false_positive_rate": 0.0,
+          "f1": 0.9565217391304348
+        }
+      },
+      "sqlite": {
+        "baseline": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "misses": 50,
+          "true_negatives": 440,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0
+        },
+        "rolling": {
+          "true_positives": 47,
+          "false_positives": 0,
+          "misses": 3,
+          "true_negatives": 440,
+          "precision": 1.0,
+          "recall": 0.94,
+          "false_positive_rate": 0.0,
+          "f1": 0.9690721649484536
+        },
+        "adaptive": {
+          "true_positives": 47,
+          "false_positives": 0,
+          "misses": 3,
+          "true_negatives": 440,
+          "precision": 1.0,
+          "recall": 0.94,
+          "false_positive_rate": 0.0,
+          "f1": 0.9690721649484536
+        }
+      }
+    }
+  },
+  "scenarios": {
+    "size step": {
+      "baseline": {
+        "small artifacts": {
+          "kind": "normal",
+          "operations": 483,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 483,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 483
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "large artifacts": {
+          "kind": "legitimate change",
+          "operations": 1204,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 89,
+            "misses": 0,
+            "true_negatives": 1115,
+            "precision": 0.0,
+            "recall": null,
+            "false_positive_rate": 0.0739202657807309,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "anomaly": 89,
+            "normal": 1115
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 21.77037787437439,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 1
+        },
+        "return to small": {
+          "kind": "legitimate change",
+          "operations": 239,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 239,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 239
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "small artifacts": {
+          "kind": "normal",
+          "operations": 483,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 483,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 483
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "large artifacts": {
+          "kind": "legitimate change",
+          "operations": 1204,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 1204,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 0.0,
+            "recall": null,
+            "false_positive_rate": 1.0,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "anomaly": 1204
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 299.8363428115845,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 1
+        },
+        "return to small": {
+          "kind": "legitimate change",
+          "operations": 239,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 239,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 239
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "small artifacts": {
+          "kind": "normal",
+          "operations": 483,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 483,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 483
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "large artifacts": {
+          "kind": "legitimate change",
+          "operations": 1204,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 1204,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "workload shift": 8,
+            "normal": 1196
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "return to small": {
+          "kind": "legitimate change",
+          "operations": 239,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 239,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 239
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "new route": {
+      "baseline": {
+        "existing route": {
+          "kind": "normal",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 481,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 481
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "new route": {
+          "kind": "legitimate change",
+          "operations": 479,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 479,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 479
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "existing route": {
+          "kind": "normal",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 481,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 481
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "new route": {
+          "kind": "legitimate change",
+          "operations": 479,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 479,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 479
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "existing route": {
+          "kind": "normal",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 481,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 481
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "new route": {
+          "kind": "legitimate change",
+          "operations": 479,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 479,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "workload shift": 8,
+            "normal": 471
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "new operation": {
+      "baseline": {
+        "read operation": {
+          "kind": "normal",
+          "operations": 484,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 484,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 484
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "export operation": {
+          "kind": "legitimate change",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 89,
+            "misses": 0,
+            "true_negatives": 392,
+            "precision": 0.0,
+            "recall": null,
+            "false_positive_rate": 0.18503118503118504,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "anomaly": 89,
+            "normal": 392
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 22.257630825042725,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 1
+        }
+      },
+      "rolling": {
+        "read operation": {
+          "kind": "normal",
+          "operations": 484,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 484,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 484
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "export operation": {
+          "kind": "legitimate change",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 481,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 0.0,
+            "recall": null,
+            "false_positive_rate": 1.0,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "anomaly": 481
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 119.92152190208435,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 1
+        }
+      },
+      "adaptive": {
+        "read operation": {
+          "kind": "normal",
+          "operations": 484,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 484,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 484
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "export operation": {
+          "kind": "legitimate change",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 481,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "workload shift": 8,
+            "normal": 473
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "traffic doubling": {
+      "baseline": {
+        "baseline traffic": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "doubled traffic": {
+          "kind": "legitimate change",
+          "operations": 1440,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 1440,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 1440
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "baseline traffic": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "doubled traffic": {
+          "kind": "legitimate change",
+          "operations": 1440,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 1440,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 1440
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "baseline traffic": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "doubled traffic": {
+          "kind": "legitimate change",
+          "operations": 1440,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 1440,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 1440
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "release with slower healthy path": {
+      "baseline": {
+        "release 1": {
+          "kind": "normal",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 481,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 481
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "release 2": {
+          "kind": "legitimate change",
+          "operations": 1206,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 14,
+            "misses": 0,
+            "true_negatives": 1192,
+            "precision": 0.0,
+            "recall": null,
+            "false_positive_rate": 0.011608623548922056,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "anomaly": 14,
+            "normal": 1192
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 12.451446771621704,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 1
+        }
+      },
+      "rolling": {
+        "release 1": {
+          "kind": "normal",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 481,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 481
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "release 2": {
+          "kind": "legitimate change",
+          "operations": 1206,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 286,
+            "misses": 0,
+            "true_negatives": 920,
+            "precision": 0.0,
+            "recall": null,
+            "false_positive_rate": 0.23714759535655058,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "anomaly": 286,
+            "normal": 920
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 299.534015417099,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 3
+        }
+      },
+      "adaptive": {
+        "release 1": {
+          "kind": "normal",
+          "operations": 481,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 481,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 481
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "release 2": {
+          "kind": "legitimate change",
+          "operations": 1206,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 1206,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "workload shift": 125,
+            "normal": 1081
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "sustained regression": {
+      "baseline": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 482,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 482,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 482
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "slower with no change marker": {
+          "kind": "regression",
+          "operations": 4799,
+          "failed": 4799,
+          "flagged": {
+            "true_positives": 18,
+            "false_positives": 0,
+            "misses": 4781,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.003750781412794332,
+            "false_positive_rate": null,
+            "f1": 0.007473531243512559
+          },
+          "verdicts": {
+            "normal": 4781,
+            "anomaly": 18
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 1256.7059993743896,
+          "regression_flagged_in_final_third": 0,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 482,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 482,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 482
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "slower with no change marker": {
+          "kind": "regression",
+          "operations": 4799,
+          "failed": 4799,
+          "flagged": {
+            "true_positives": 773,
+            "false_positives": 0,
+            "misses": 4026,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.16107522400500104,
+            "false_positive_rate": null,
+            "f1": 0.2774587221823403
+          },
+          "verdicts": {
+            "normal": 4026,
+            "anomaly": 773
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 1256.7059993743896,
+          "regression_flagged_in_final_third": 48,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 7,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 482,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 482,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 482
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "slower with no change marker": {
+          "kind": "regression",
+          "operations": 4799,
+          "failed": 4799,
+          "flagged": {
+            "true_positives": 4794,
+            "false_positives": 0,
+            "misses": 5,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.9989581162742238,
+            "false_positive_rate": null,
+            "f1": 0.9994787866152403
+          },
+          "verdicts": {
+            "normal": 5,
+            "anomaly": 4794
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 1256.7059993743896,
+          "regression_flagged_in_final_third": 1597,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "regression after release with errors": {
+      "baseline": {
+        "release 1": {
+          "kind": "normal",
+          "operations": 483,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 483,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 483
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "release 2 slower with errors": {
+          "kind": "regression",
+          "operations": 1198,
+          "failed": 1198,
+          "flagged": {
+            "true_positives": 142,
+            "false_positives": 0,
+            "misses": 1056,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.11853088480801335,
+            "false_positive_rate": null,
+            "f1": 0.21194029850746268
+          },
+          "verdicts": {
+            "normal": 1056,
+            "known error": 133,
+            "anomaly": 9
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 765.6455039978027,
+          "regression_flagged_in_final_third": 36,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 15,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "release 1": {
+          "kind": "normal",
+          "operations": 483,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 483,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 483
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "release 2 slower with errors": {
+          "kind": "regression",
+          "operations": 1198,
+          "failed": 1198,
+          "flagged": {
+            "true_positives": 359,
+            "false_positives": 0,
+            "misses": 839,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.2996661101836394,
+            "false_positive_rate": null,
+            "f1": 0.4611432241490045
+          },
+          "verdicts": {
+            "normal": 839,
+            "known error": 3,
+            "anomaly": 356
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 765.6455039978027,
+          "regression_flagged_in_final_third": 124,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 16,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "release 1": {
+          "kind": "normal",
+          "operations": 483,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 483,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 483
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "release 2 slower with errors": {
+          "kind": "regression",
+          "operations": 1198,
+          "failed": 1198,
+          "flagged": {
+            "true_positives": 1194,
+            "false_positives": 0,
+            "misses": 4,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.996661101836394,
+            "false_positive_rate": null,
+            "f1": 0.9983277591973244
+          },
+          "verdicts": {
+            "normal": 4,
+            "known error": 3,
+            "anomaly": 1191
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 765.6455039978027,
+          "regression_flagged_in_final_third": 400,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 2,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "5xx burst": {
+      "baseline": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "upstream returns 503": {
+          "kind": "failure",
+          "operations": 42,
+          "failed": 42,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 42,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 42
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 241,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 241,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 241
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "upstream returns 503": {
+          "kind": "failure",
+          "operations": 42,
+          "failed": 42,
+          "flagged": {
+            "true_positives": 39,
+            "false_positives": 0,
+            "misses": 3,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "false_positive_rate": null,
+            "f1": 0.9629629629629629
+          },
+          "verdicts": {
+            "normal": 3,
+            "anomaly": 39
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 720.4689979553223,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 241,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 241,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 241
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "upstream returns 503": {
+          "kind": "failure",
+          "operations": 42,
+          "failed": 42,
+          "flagged": {
+            "true_positives": 39,
+            "false_positives": 0,
+            "misses": 3,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "false_positive_rate": null,
+            "f1": 0.9629629629629629
+          },
+          "verdicts": {
+            "diagnostic": 3,
+            "anomaly": 39
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 720.4689979553223,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 241,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 241,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 241
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "required 404 vs optional 404": {
+      "baseline": {
+        "healthy with optional 404s": {
+          "kind": "normal",
+          "operations": 1085,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 1085,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 1085
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "required artifact missing": {
+          "kind": "failure",
+          "operations": 44,
+          "failed": 41,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 41,
+            "true_negatives": 3,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 44
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "restored": {
+          "kind": "normal",
+          "operations": 538,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 538,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 538
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy with optional 404s": {
+          "kind": "normal",
+          "operations": 1085,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 1085,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 1085
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "required artifact missing": {
+          "kind": "failure",
+          "operations": 44,
+          "failed": 41,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 41,
+            "true_negatives": 3,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 44
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "restored": {
+          "kind": "normal",
+          "operations": 538,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 538,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 538
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy with optional 404s": {
+          "kind": "normal",
+          "operations": 1085,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 1085,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 1085
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "required artifact missing": {
+          "kind": "failure",
+          "operations": 44,
+          "failed": 41,
+          "flagged": {
+            "true_positives": 38,
+            "false_positives": 0,
+            "misses": 3,
+            "true_negatives": 3,
+            "precision": 1.0,
+            "recall": 0.926829268292683,
+            "false_positive_rate": 0.0,
+            "f1": 0.9620253164556962
+          },
+          "verdicts": {
+            "unusual": 3,
+            "normal": 3,
+            "anomaly": 38
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 423.94089698791504,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "restored": {
+          "kind": "normal",
+          "operations": 538,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 538,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 538
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "CRC error burst": {
+      "baseline": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 359,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 359,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 359
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "CRC failures": {
+          "kind": "failure",
+          "operations": 37,
+          "failed": 37,
+          "flagged": {
+            "true_positives": 37,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "verdicts": {
+            "known error": 37
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 0.0,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 181,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 181,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 181
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 359,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 359,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 359
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "CRC failures": {
+          "kind": "failure",
+          "operations": 37,
+          "failed": 37,
+          "flagged": {
+            "true_positives": 37,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "verdicts": {
+            "known error": 3,
+            "anomaly": 34
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 0.0,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 181,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 181,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 181
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 359,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 359,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 359
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "CRC failures": {
+          "kind": "failure",
+          "operations": 37,
+          "failed": 37,
+          "flagged": {
+            "true_positives": 37,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "verdicts": {
+            "known error": 3,
+            "anomaly": 34
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 0.0,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 181,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 181,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 181
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "truncated WARN burst": {
+      "baseline": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 360,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 360,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 360
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "truncated streams": {
+          "kind": "failure",
+          "operations": 36,
+          "failed": 36,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 36,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "unusual": 1,
+            "normal": 35
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 180,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 180,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 180
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 360,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 360,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 360
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "truncated streams": {
+          "kind": "failure",
+          "operations": 36,
+          "failed": 36,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 36,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "unusual": 1,
+            "normal": 35
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 180,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 180,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 180
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 360,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 360,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 360
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "truncated streams": {
+          "kind": "failure",
+          "operations": 36,
+          "failed": 36,
+          "flagged": {
+            "true_positives": 33,
+            "false_positives": 0,
+            "misses": 3,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "false_positive_rate": null,
+            "f1": 0.9565217391304348
+          },
+          "verdicts": {
+            "diagnostic": 3,
+            "anomaly": 33
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 518.3274745941162,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered": {
+          "kind": "normal",
+          "operations": 180,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 180,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 180
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "nonzero exit codes": {
+      "baseline": {
+        "healthy jobs": {
+          "kind": "normal",
+          "operations": 119,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 119,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 119
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "failing jobs": {
+          "kind": "failure",
+          "operations": 11,
+          "failed": 11,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 11,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 11
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered jobs": {
+          "kind": "normal",
+          "operations": 61,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 61,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 61
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy jobs": {
+          "kind": "normal",
+          "operations": 119,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 119,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 119
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "failing jobs": {
+          "kind": "failure",
+          "operations": 11,
+          "failed": 11,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 11,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 11
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered jobs": {
+          "kind": "normal",
+          "operations": 61,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 61,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 61
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy jobs": {
+          "kind": "normal",
+          "operations": 119,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 119,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 119
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "failing jobs": {
+          "kind": "failure",
+          "operations": 11,
+          "failed": 11,
+          "flagged": {
+            "true_positives": 11,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "verdicts": {
+            "known error": 3,
+            "anomaly": 8
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 0.0,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "recovered jobs": {
+          "kind": "normal",
+          "operations": 61,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 61,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 61
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "isolated failure": {
+      "baseline": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "single failure": {
+          "kind": "failure",
+          "operations": 1,
+          "failed": 1,
+          "flagged": {
+            "true_positives": 1,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "verdicts": {
+            "known error": 1
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 0.0,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "healthy after": {
+          "kind": "normal",
+          "operations": 242,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 242,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 242
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "single failure": {
+          "kind": "failure",
+          "operations": 1,
+          "failed": 1,
+          "flagged": {
+            "true_positives": 1,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "verdicts": {
+            "known error": 1
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 0.0,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "healthy after": {
+          "kind": "normal",
+          "operations": 242,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 242,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 242
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "single failure": {
+          "kind": "failure",
+          "operations": 1,
+          "failed": 1,
+          "flagged": {
+            "true_positives": 1,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "verdicts": {
+            "known error": 1
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 0.0,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "healthy after": {
+          "kind": "normal",
+          "operations": 242,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 242,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 242
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "prolonged normal traffic": {
+      "baseline": {
+        "normal": {
+          "kind": "normal",
+          "operations": 7218,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 7218,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 7205,
+            "unusual": 13
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "normal": {
+          "kind": "normal",
+          "operations": 7218,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 7218,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 7205,
+            "unusual": 13
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "normal": {
+          "kind": "normal",
+          "operations": 7218,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 7218,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 7197,
+            "workload shift": 8,
+            "unusual": 13
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "stale content with version telemetry": {
+      "baseline": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "stale artifact served": {
+          "kind": "failure",
+          "operations": 20,
+          "failed": 20,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 20,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 20
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "fixed": {
+          "kind": "normal",
+          "operations": 239,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 239,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 239
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "stale artifact served": {
+          "kind": "failure",
+          "operations": 20,
+          "failed": 20,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 20,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 20
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "fixed": {
+          "kind": "normal",
+          "operations": 239,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 239,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 239
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 480,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 480,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 480
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "stale artifact served": {
+          "kind": "failure",
+          "operations": 20,
+          "failed": 20,
+          "flagged": {
+            "true_positives": 20,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": null,
+            "f1": 1.0
+          },
+          "verdicts": {
+            "known error": 3,
+            "anomaly": 17
+          },
+          "episode_detected": true,
+          "first_detection_delay_ms": 0.0,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 1,
+          "incidents_with_healthy_operations": 0
+        },
+        "fixed": {
+          "kind": "normal",
+          "operations": 239,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 239,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 239
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    },
+    "stale content without telemetry": {
+      "baseline": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 482,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 482,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 482
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "stale artifact served": {
+          "kind": "unobservable",
+          "operations": 21,
+          "failed": 21,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 21,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 21
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "fixed": {
+          "kind": "normal",
+          "operations": 235,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 235,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 235
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "rolling": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 482,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 482,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 482
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "stale artifact served": {
+          "kind": "unobservable",
+          "operations": 21,
+          "failed": 21,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 21,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 21
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "fixed": {
+          "kind": "normal",
+          "operations": 235,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 235,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 235
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      },
+      "adaptive": {
+        "healthy": {
+          "kind": "normal",
+          "operations": 482,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 482,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 482
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "stale artifact served": {
+          "kind": "unobservable",
+          "operations": 21,
+          "failed": 21,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 21,
+            "true_negatives": 0,
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": null,
+            "f1": 0.0
+          },
+          "verdicts": {
+            "normal": 21
+          },
+          "episode_detected": false,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        },
+        "fixed": {
+          "kind": "normal",
+          "operations": 235,
+          "failed": 0,
+          "flagged": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "misses": 0,
+            "true_negatives": 235,
+            "precision": null,
+            "recall": null,
+            "false_positive_rate": 0.0,
+            "f1": null
+          },
+          "verdicts": {
+            "normal": 235
+          },
+          "episode_detected": null,
+          "first_detection_delay_ms": null,
+          "regression_flagged_in_final_third": null,
+          "adaptation_seconds": 0.0,
+          "incidents_for_failures": 0,
+          "incidents_with_healthy_operations": 0
+        }
+      }
+    }
+  },
+  "adaptation_replay": {
+    "legitimate size step": {
+      "baseline": {
+        "initial small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "large 0\u201330 s": {
+          "operations": 120,
+          "anomalies": 89,
+          "workload shift": 0
+        },
+        "large 30\u2013900 s": {
+          "operations": 3480,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "large 900\u20131,110 s": {
+          "operations": 840,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "return to small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        }
+      },
+      "rolling": {
+        "initial small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "large 0\u201330 s": {
+          "operations": 120,
+          "anomalies": 120,
+          "workload shift": 0
+        },
+        "large 30\u2013900 s": {
+          "operations": 3480,
+          "anomalies": 3480,
+          "workload shift": 0
+        },
+        "large 900\u20131,110 s": {
+          "operations": 840,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "return to small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        }
+      },
+      "adaptive": {
+        "initial small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "large 0\u201330 s": {
+          "operations": 120,
+          "anomalies": 0,
+          "workload shift": 8
+        },
+        "large 30\u2013900 s": {
+          "operations": 3480,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "large 900\u20131,110 s": {
+          "operations": 840,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "return to small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        }
+      }
+    },
+    "same-workload slowdown (negative control)": {
+      "baseline": {
+        "initial small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "slow 0\u201330 s": {
+          "operations": 120,
+          "anomalies": 90,
+          "workload shift": 0
+        },
+        "slow 30\u2013900 s": {
+          "operations": 3480,
+          "anomalies": 115,
+          "workload shift": 0
+        },
+        "slow 900\u20131,110 s": {
+          "operations": 840,
+          "anomalies": 29,
+          "workload shift": 0
+        }
+      },
+      "rolling": {
+        "initial small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "slow 0\u201330 s": {
+          "operations": 120,
+          "anomalies": 120,
+          "workload shift": 0
+        },
+        "slow 30\u2013900 s": {
+          "operations": 3480,
+          "anomalies": 3480,
+          "workload shift": 0
+        },
+        "slow 900\u20131,110 s": {
+          "operations": 840,
+          "anomalies": 29,
+          "workload shift": 0
+        }
+      },
+      "adaptive": {
+        "initial small": {
+          "operations": 180,
+          "anomalies": 0,
+          "workload shift": 0
+        },
+        "slow 0\u201330 s": {
+          "operations": 120,
+          "anomalies": 120,
+          "workload shift": 0
+        },
+        "slow 30\u2013900 s": {
+          "operations": 3480,
+          "anomalies": 3480,
+          "workload shift": 0
+        },
+        "slow 900\u20131,110 s": {
+          "operations": 840,
+          "anomalies": 840,
+          "workload shift": 0
+        }
+      }
+    }
+  },
+  "resources": {
+    "baseline": {
+      "records": 10063,
+      "wall_ms": {
+        "n": 5,
+        "min": 515.5552920041373,
+        "median": 519.8537079995731,
+        "p95": 531.4324911989388,
+        "max": 532.1701659995597
+      },
+      "cpu_ms": {
+        "n": 5,
+        "min": 506.61000000000024,
+        "median": 509.91699999999975,
+        "p95": 516.5243999999999,
+        "max": 518.1439999999999
+      },
+      "events_per_second": 19357.368900422007,
+      "per_event_ms": 0.05165991334587828,
+      "peak_rss_mib": 68.296875,
+      "retained_state_samples_after_normal_run": null
+    },
+    "rolling": {
+      "records": 10063,
+      "wall_ms": {
+        "n": 5,
+        "min": 885.3131249998114,
+        "median": 889.3089170014719,
+        "p95": 895.5784578021849,
+        "max": 897.0646660018247
+      },
+      "cpu_ms": {
+        "n": 5,
+        "min": 874.6510000000001,
+        "median": 878.416,
+        "p95": 885.1754000000002,
+        "max": 886.5930000000002
+      },
+      "events_per_second": 11315.528055121644,
+      "per_event_ms": 0.08837413465184059,
+      "peak_rss_mib": 69.0,
+      "retained_state_samples_after_normal_run": null
+    },
+    "adaptive": {
+      "records": 10063,
+      "wall_ms": {
+        "n": 5,
+        "min": 753.4703749988694,
+        "median": 758.1200409986195,
+        "p95": 759.1396081988933,
+        "max": 759.3632499992964
+      },
+      "cpu_ms": {
+        "n": 5,
+        "min": 743.3629999999999,
+        "median": 747.3729999999999,
+        "p95": 749.2507999999999,
+        "max": 749.5779999999999
+      },
+      "events_per_second": 13273.623510525722,
+      "per_event_ms": 0.07533737861459003,
+      "peak_rss_mib": 69.046875,
+      "retained_state_samples_after_normal_run": 437
+    }
+  },
+  "promotion": {
+    "checks": {
+      "no recall loss on rolling captures": true,
+      "false-positive rate not higher on rolling captures": true,
+      "independent capture: recall up and FPR down": true,
+      "legitimate changes not flagged": true,
+      "regressions flagged through their final third": true,
+      "slowdown control flagged after the reference horizon": true,
+      "throughput within 20% of rolling": true
+    },
+    "promote": true
+  }
+}

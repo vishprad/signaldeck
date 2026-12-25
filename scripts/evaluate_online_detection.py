@@ -244,7 +244,7 @@ def holdout(folder, apache, trained):
             report["client_requests"] = len(labels)
             report["capture_span_seconds"] = labels[-1]["ended"] - labels[0]["started"]
             report["largest_inter_request_gap_seconds"] = max(right["started"] - left["started"]
-                                                               for left, right in zip(labels, labels[1:]))
+                                                               for left, right in zip(labels, labels[1:], strict=False))
             report["methods"] = {method: workload_scores(sample, labels, alerts) for method, alerts in flags.items()}
         else:
             report["methods"] = {method: {"alerts": int(alerts.sum()), "alert_fraction": float(alerts.mean())}

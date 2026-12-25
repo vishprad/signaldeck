@@ -48,7 +48,8 @@ class LocalModel:
             models = {row["name"]: row["digest"] for row in self.request("/api/tags", timeout=0.9)["models"]}
         except (OSError, KeyError, ValueError):
             models = {}
-        available = lambda name: models.get(name) if not name.endswith(("-cloud", ":cloud")) else None
+        def available(name):
+            return models.get(name) if not name.endswith(("-cloud", ":cloud")) else None
         return {"model": self.model, "embedding_model": self.embed_model,
                 "generation": bool(available(self.model)), "embeddings": bool(available(self.embed_model)),
                 "embedding_digest": available(self.embed_model)}
@@ -169,7 +170,7 @@ def normalize(values):
 
 
 def cosine(a, b):
-    return sum(x * y for x, y in zip(a, b)) if len(a) == len(b) else 0.0
+    return sum(x * y for x, y in zip(a, b, strict=False)) if len(a) == len(b) else 0.0
 
 
 @dataclass(frozen=True)
@@ -229,10 +230,10 @@ class Retrieval:
                 vectors = {row["key"]: json.loads(row["vector"]) for row in self.store.rows(
                     f"SELECT * FROM vectors WHERE key IN ({placeholders})", keys,
                 )}
-            missing = {key: text for key, text in zip(keys, texts) if key not in vectors}
+            missing = {key: text for key, text in zip(keys, texts, strict=False) if key not in vectors}
             if missing:
                 encoded = self.model.embed(list(missing.values()))
-                vectors.update(zip(missing, encoded))
+                vectors.update(zip(missing, encoded, strict=False))
                 if durable:
                     with self.store.connect(write=True) as db:
                         db.executemany("INSERT OR IGNORE INTO vectors VALUES(?,?)",
@@ -271,7 +272,7 @@ class Retrieval:
             order, method = keyword, "BM25"
         else:
             method = "BM25 + MiniLM using reciprocal rank fusion"
-            fusion = Counter()
+            fusion: dict[int, float] = Counter()  # type: ignore[assignment]
             for ranked in (keyword[:12], semantic[:12]):
                 for rank, index in enumerate(ranked, 1):
                     fusion[index] += 1 / (12 + rank)
@@ -298,7 +299,8 @@ class Retrieval:
         )
         if not others:
             return []
-        text = lambda row: f'{row["title"]} {row["service"]} {row["template"]}'
+        def text(row):
+            return f'{row["title"]} {row["service"]} {row["template"]}'
         base = text(incident)
         candidate_text = [text(row) for row in others]
         bases = self.vectorize([base, *candidate_text], durable=True)

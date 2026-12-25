@@ -128,6 +128,7 @@ export function App() {
           range={range} clearRange={() => setRange(null)} />}
         {route.page === "incidents" && <IncidentFeed mode={mode} revision={revision} open={openIncident} selected={route.incident}>
           {route.incident !== null && <Investigation key={route.incident} incidentId={route.incident} revision={revision}
+            adaptive={status.data?.live_detector === "adaptive"}
             back={() => go("incidents")} analyze={investigate} open={setEvidence} openIncident={openIncident} refresh={refresh} />}
         </IncidentFeed>}
         {route.page === "assistant" && <Assistant mode={mode} incident={focusIncident} seeded={seedQuestion}
@@ -278,7 +279,7 @@ function Explorer({ mode, revision, selectedService, range, clearRange }: {
           <option value="">All levels</option>{["DEBUG", "INFO", "WARN", "ERROR", "CRITICAL", "UNKNOWN"].map(level => <option key={level}>{level}</option>)}
         </select><ChevronDown size={14} /></label>
         <label className="select-wrap"><select aria-label="Detection finding" value={verdict} onChange={event => { setVerdict(event.target.value); setPages([]); }}>
-          <option value="">All findings</option>{["normal", "unusual", "diagnostic", "anomaly", "known error", "uncertain"].map(value => <option key={value}>{value}</option>)}
+          <option value="">All findings</option>{["normal", "unusual", "diagnostic", "anomaly", "known error", "workload shift", "uncertain"].map(value => <option key={value}>{value}</option>)}
         </select><ChevronDown size={14} /></label>
         <button className="button primary" type="submit">Search</button>
       </form>

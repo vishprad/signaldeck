@@ -196,7 +196,7 @@ def bgl(folder, path):
         rows = store.rows("SELECT id,trace,verdict,severity FROM events ORDER BY id")
         assert ingested == len(normalized) == len(rows)
         def ids(predicate):
-            return {row["trace"] or f'line-{row["id"] - 1}' for row in rows if predicate(row)}
+            return {row["trace"] or f'line-{row["id"] - 1}' for row in rows if predicate(row)}  # noqa: B023 - used within this iteration
         report[form] = {
             "records": ingested, "external_alert_labels": len(labels),
             "source_declared_errors_vs_alert_tags": confusion(
