@@ -238,3 +238,20 @@ test("signal drill-down opens the matching logs and inline evidence", async ({ p
   });
   expect(tableFits).toBe(true);
 });
+
+test("theme choice applies at once and survives a reload", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-theme", "light");
+  const theme = page.getByRole("group", { name: "Theme" });
+  await theme.getByRole("button", { name: "Dark" }).click();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(theme.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await theme.getByRole("button", { name: "Auto" }).click();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(root).toHaveAttribute("data-theme", "dark");
+});

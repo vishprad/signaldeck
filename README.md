@@ -2,9 +2,17 @@
 
 SignalDeck watches local application logs, correlates errors and anomalies into incidents, and supports investigation with original events, similar incidents, and cited runbooks. The application runs on your Mac with a React interface, a Python service, and a local SQLite database.
 
+![SignalDeck demo: traffic starts, a database failure becomes an incident, and the assistant explains it with cited log evidence](docs/screenshots/demo.gif)
+
+| | Light | Dark |
+|---|---|---|
+| Overview | ![Overview, light theme](docs/screenshots/overview-light.png) | ![Overview, dark theme](docs/screenshots/overview-dark.png) |
+| Incident | ![Incident investigation, light theme](docs/screenshots/incident-light.png) | ![Incident investigation, dark theme](docs/screenshots/incident-dark.png) |
+| Assistant | ![Troubleshooting assistant, light theme](docs/screenshots/assistant-light.png) | ![Troubleshooting assistant, dark theme](docs/screenshots/assistant-dark.png) |
+
 ## Run locally
 
-From the project folder in Codex, run:
+From the project folder in Terminal, run:
 
 ```bash
 ./run.sh
@@ -52,6 +60,21 @@ Logs that include fields such as `exit_code`, `bytes`, `release` or `expected_ve
 For a live system, register a readable local file or directory in **Sources**. Directory monitoring is nonrecursive and accepts `.log`, `.txt`, `.jsonl`, and `.ndjson` files. Initial registration reads existing complete records and continues from the saved offset. Historical import accepts up to 5 MiB per file. Replay supports imports with up to 5,000 records and rates from 1 to 100 events per second. It preserves event timestamps while presenting records in order.
 
 Register independent systems as separate sources. SignalDeck scopes incident grouping and statistical history to each registered source. For timezone-less syslog records it uses the Mac's local timezone. For a syslog collection in another zone, set an IANA timezone at launch, such as `SIGNALDECK_SYSLOG_TZ=America/New_York ./run.sh`. The setting applies to newly read timezone-less syslog records and is shared by sources in that process.
+
+## Host a public demo
+
+The `Dockerfile` builds a hosted copy in public demo mode (`SIGNALDECK_PUBLIC_DEMO=1`). It starts demo traffic on its own and runs one database failure about 20 seconds later, so visitors arrive to a live incident. Visitors can run more failure scenarios, open incidents, search logs, ask the assistant and read the evaluation. Adding log sources, imports and replay are turned off, because they would read files on the server. Each visitor is limited to 40 actions a minute, and data clears whenever the server restarts.
+
+Try it locally with Docker:
+
+```bash
+docker build -t signaldeck .
+docker run -p 8000:8000 -e SIGNALDECK_ALLOWED_HOSTS=localhost signaldeck
+```
+
+Then open http://localhost:8000.
+
+To host it on [Render](https://render.com), create a Blueprint from this repository: `render.yaml` sets up a free web service, and the app accepts Render's host name automatically. On another host, set `SIGNALDECK_ALLOWED_HOSTS` to the site's domain. A hosted copy has no local AI model, so the assistant answers from log evidence without a written analysis.
 
 ## Reproduce the checks
 

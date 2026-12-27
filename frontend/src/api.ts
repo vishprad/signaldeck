@@ -45,6 +45,8 @@ export interface Status {
   replay: { active: boolean; remaining: number; total: number; speed: number };
   ollama: { generation: boolean; embeddings: boolean; model: string };
   live_sources: number; live_detector: "adaptive" | "rolling" | "baseline";
+  /** Hosted public demo: sources, imports and replay are turned off. */
+  public_demo?: boolean;
 }
 
 export interface SignalCoverage {

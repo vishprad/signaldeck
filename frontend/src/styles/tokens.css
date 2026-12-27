@@ -1,0 +1,88 @@
+/* Design tokens. The page itself is monochrome graphite; colour is reserved for data
+   (recorder pens for the chart series, plus severity), so it always means something. */
+:root {
+  --font-ui: "Overpass Variable", Overpass, system-ui, sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, "SFMono-Regular", monospace;
+  --mono: var(--font-mono);
+
+  /* Type scale (px): 11 meta, 12 small, 13 controls and tables, 14 body, 16 section, 21 detail title, 28 page title.
+     Overpass comes from US highway signage: made to be read at a glance, which suits a monitoring tool. */
+  --t-meta: 11px;
+  --t-small: 12px;
+  --t-ui: 13px;
+  --t-body: 14px;
+  --t-section: 16px;
+  --t-detail: 21px;
+  --t-title: 28px;
+
+  --radius-sheet: 6px;
+  --radius-control: 4px;
+
+  /* Light: cool paper, white sheets, graphite ink */
+  --paper: #f4f5f3;
+  --sheet: #ffffff;
+  --sheet-sunk: #f8f9f8;
+  --hover: #eef0ee;
+  --rule: #dadedb;
+  --rule-soft: #e9ecea;
+  --grid: #edf0ee;
+  --ink: #1c2127;
+  --ink-soft: #3b434c;
+  --graphite: #59626c;
+  --ink-inverse: #ffffff;
+  --focus: #1f4fbf;
+
+  --pen-blue: #1f4fbf;
+  --pen-red: #b8372a;
+  --pen-violet: #6e42bd;
+  --pen-amber: #8a5a00;
+  --pen-green: #1d6b4f;
+  --pen-steel: #3c5f8a;
+  --pen-blue-wash: #e8eefb;
+  --pen-red-wash: #fbecea;
+  --pen-green-wash: #e6f2ec;
+  --scrim: rgb(28 33 39 / 45%);
+
+  /* Back-compat names used by existing rules */
+  --surface: var(--sheet);
+  --wash: var(--paper);
+  --wash-hover: var(--hover);
+  --line: var(--rule);
+  --text: var(--ink);
+  --muted: var(--graphite);
+  --accent: var(--pen-blue);
+  --accent-weak: var(--pen-blue-wash);
+  --error: var(--pen-red);
+  --warn: var(--pen-amber);
+  --violet: var(--pen-violet);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #16191d;
+  --sheet: #1d2126;
+  --sheet-sunk: #191c21;
+  --hover: #262b31;
+  --rule: #323840;
+  --rule-soft: #2a2f36;
+  --grid: #252a30;
+  --ink: #e6e9ec;
+  --ink-soft: #c5cbd2;
+  --graphite: #9ba5b0;
+  --ink-inverse: #16191d;
+  --focus: #8eabff;
+
+  --pen-blue: #8eabff;
+  --pen-red: #ff8a7a;
+  --pen-violet: #bba0ff;
+  --pen-amber: #e3b35c;
+  --pen-green: #6fd0a4;
+  --pen-steel: #9dbbe0;
+  --pen-blue-wash: #222c45;
+  --pen-red-wash: #3a2421;
+  --pen-green-wash: #1d3329;
+  --scrim: rgb(0 0 0 / 55%);
+
+  color-scheme: dark;
+}

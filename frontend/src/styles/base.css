@@ -1,0 +1,32 @@
+/* Element defaults and small utilities. */
+:root {
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  /* Logs must show the characters as written: no "fi" or "ff" ligatures, in the mono face or the UI face. */
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 320px; background: var(--paper); }
+button, select, input { font: inherit; }
+button, a { color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+a { text-decoration: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h2 { font-size: var(--t-body); line-height: 1.35; font-weight: 700; }
+h3 { font-size: var(--t-ui); font-weight: 700; }
+p { line-height: 1.55; }
+small { font-size: var(--t-small); }
+pre { margin: 8px 0 0; padding: 11px 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sheet-sunk); border: 1px solid var(--rule); border-radius: var(--radius-control); font: var(--t-small)/1.6 var(--font-mono); color: var(--ink); }
+select option { background: var(--sheet); color: var(--ink); }
+.sr-only { clip: rect(0,0,0,0); width: 1px; height: 1px; padding: 0; overflow: hidden; position: absolute; white-space: nowrap; }
+.mono, .data-id { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.data-id, .muted { color: var(--graphite); font-size: var(--t-small); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { PageTitle, useRemote } from "./App";
-import { type Evaluation, number, percent } from "./api";
-import { Empty, ErrorLine, Loading } from "./ui";
+import { PageTitle } from "../components/PageTitle";
+import { useRemote } from "../hooks/useRemote";
+import { type Evaluation, number, percent } from "../api";
+import { Empty, ErrorLine, Loading } from "../components/ui";
 
 const sections = ["Detection", "Benchmarks", "Retrieval & AI", "System"] as const;
 

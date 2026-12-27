@@ -46,6 +46,23 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  docker:
+    name: Docker image (build and smoke test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t signaldeck:ci .
+      # Run it the way Render does (PORT and RENDER_EXTERNAL_HOSTNAME set), then check public demo mode answers.
+      - run: docker run -d --name signaldeck -p 8000:10000 -e PORT=10000 -e RENDER_EXTERNAL_HOSTNAME=localhost signaldeck:ci
+      - name: Check the running container
+        run: |
+          for attempt in $(seq 1 30); do curl -fsS http://localhost:8000/api/status > status.json && break; sleep 1; done
+          python3 -c 'import json; s = json.load(open("status.json")); assert s["public_demo"] and s["demo"]["active"], s'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -d '{"path":"/etc/passwd"}' http://localhost:8000/api/sources)" = 403
+      - if: failure()
+        run: docker logs signaldeck
+
   e2e:
     name: End-to-end (Playwright)
     runs-on: ubuntu-latest

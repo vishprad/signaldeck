@@ -1,0 +1,17 @@
+.git
+.github
+.claude
+.venv
+.local
+.pytest_cache
+.mypy_cache
+.ruff_cache
+**/__pycache__
+**/*.pyc
+.DS_Store
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+tests
+scripts
