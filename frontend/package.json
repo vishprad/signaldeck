@@ -13,7 +13,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource-variable/overpass": "^6.0.1",
+    "@fontsource/overpass-mono": "^6.0.1",
     "lucide-react": "^0.468.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

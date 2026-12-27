@@ -1,0 +1,12 @@
+# Render Blueprint: New > Blueprint in the Render dashboard, then pick this repository.
+# Render sets PORT and RENDER_EXTERNAL_HOSTNAME itself; the app accepts that host name automatically.
+services:
+  - type: web
+    name: signaldeck
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: SIGNALDECK_PUBLIC_DEMO
+        value: "1"

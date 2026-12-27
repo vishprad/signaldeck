@@ -1,3 +1,4 @@
+"""Evidence-first troubleshooting assistant: read-only log tools, runbook retrieval and optional local-model analysis."""
 import json
 import re
 import sqlite3
@@ -16,13 +17,21 @@ FAMILY_PATTERNS = {
     "latency": r"\b(?:slow|latency|timeout)\b",
     "dependency": r"\b(?:upstream|dependency|unavailable)\b",
 }
+# "What happened with orders-db?", "Is gateway OK?", "Anything wrong?": questions about current state, not a log query.
+STATE_PATTERN = re.compile(
+    r"\b(?:what happened|whats (?:wrong|going on|happening|up)|going on|status of|any (?:issues|problems|incidents)"
+    r"|anything (?:wrong|broken)|tell me about|is \S+ (?:ok|okay|healthy|down|broken|working)|health of)\b")
+HELP_TEXT = ("Try “What happened with orders-db?”, “How many errors in the last 15 minutes?”, "
+             "“Which service has the most errors?”, or open an incident and ask why it happened.")
 
 
 class Investigator:
+    """Answers questions with read-only tools and records every step in a trace."""
     def __init__(self, store, retrieval, model):
         self.store, self.retrieval, self.model = store, retrieval, model
 
-    def ask(self, question, incident_id=None, mode="all", *, generate=True):
+    def ask(self, question: str, incident_id: int | None = None, mode: str = "all", *, generate: bool = True) -> dict[str, Any]:
+        """Answer a question about the logs or an incident; with `generate`, may use the local model."""
         question = question.strip()
         normalized = question.lower()
         response: dict[str, Any] = {"answer": "", "trace": [], "rows": [], "sources": [], "analysis": None,
@@ -48,7 +57,9 @@ class Investigator:
                                       "elapsed_ms": round((time.perf_counter() - started) * 1_000, 2)})
             return result
 
-        intent = re.sub(r"""["'][^"']*["']""", "", normalized)
+        # Join contractions first ("what's" -> "whats") so their apostrophe is not mistaken for a quoted value.
+        intent = re.sub(r"""["'][^"']*["']""", "", re.sub(r"(\w)['’](\w)", r"\1\2", normalized))
+        service = self.mentioned_service(intent)
         question_incident = INCIDENT_PATTERN.search(intent)
         if question_incident:
             incident_id = int(question_incident[1])
@@ -58,6 +69,18 @@ class Investigator:
             r"\b(why|cause|explain|investigate|troubleshoot|recommend\w*|summari[sz]\w*|analy[sz]\w*|check first)\b", intent))
         query_intent = bool(re.search(r"\b(logs?|errors?|count|how many|show|which service|events?|anomalies|failures?)\b", intent))
         evidence_only = bool(re.search(r"\b(logs only|evidence only|no runbooks|without runbooks)\b", intent))
+        state_intent = bool(STATE_PATTERN.search(intent)) or bool(service and analysis_intent and not query_intent)
+        if not incident_id and state_intent and not (related or before):
+            latest = step("find_open_incident", lambda: self.latest_open_incident(service, mode), lambda row: int(bool(row)), "",
+                          describe=lambda row: (f'Found INC-{row["id"]:04d}, the most recently updated open incident'
+                                                f'{" for " + service if service else ""}.' if row else
+                                                f'No open incident{" for " + service if service else ""}.'))
+            if not latest:
+                return self.service_summary(service, mode, response, step)
+            incident_id = latest["id"]
+            scope = f" for {service}" if service else ""
+            response["answer"] = f'The latest open incident{scope} is INC-{latest["id"]:04d}, {latest["title"]}.'
+            analysis_intent = True
         if incident_id and (question_incident or related or before or analysis_intent or evidence_only or not query_intent):
             incident = step("inspect_incident", lambda: self.store.incident(incident_id),
                             lambda item: len(item["events"]) if item else 0,
@@ -98,9 +121,47 @@ class Investigator:
             response["answer"] = "Open an incident or include an incident ID to investigate its evidence."
             return response
         if not query_intent:
-            response["answer"] = "Ask for logs, a count, the service with the most errors, or an investigation of a selected incident."
+            response["answer"] = HELP_TEXT
             return response
-        return self.query(normalized, mode, response, step)
+        return self.query(normalized, mode, response, step, service)
+
+    def mentioned_service(self, intent: str) -> str:
+        """A known service named in the question without quotes, preferring the longest name (orders-db over orders)."""
+        rows = self.store.rows(
+            "SELECT service FROM (SELECT service FROM events ORDER BY ts DESC LIMIT 5000) "
+            "UNION SELECT service FROM (SELECT service FROM incidents ORDER BY updated DESC LIMIT 500)")
+        names = sorted({row["service"].lower() for row in rows if row["service"]}, key=len, reverse=True)
+        return next((name for name in names if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", intent)), "")
+
+    def latest_open_incident(self, service: str, mode: str) -> dict | None:
+        rows = self.store.rows(
+            "SELECT id,title FROM incidents WHERE status!='resolved' AND (?='' OR lower(service)=?) AND (?='all' OR mode=?) "
+            "ORDER BY updated DESC,id DESC LIMIT 1", (service, service, mode, mode))
+        return rows[0] if rows else None
+
+    def service_summary(self, service, mode, response, step):
+        """No open incident: report recent volume, errors and the latest error, so the answer is still evidence."""
+        since = time.time() - 15 * 60
+        filters = "ts>=? AND (?='' OR lower(service)=?) AND (?='all' OR mode=?)"
+        values = (since, service, service, mode, mode)
+        totals = step("calculate_event_statistics", lambda: self.store.rows(
+            f"SELECT count(*) AS events, sum(severity IN ('ERROR','CRITICAL')) AS errors FROM events WHERE {filters}", values),
+            lambda rows: rows[0]["events"] if rows else 0, "Counted events and errors from the last 15 minutes.", fallback=[])
+        response["rows"] = step("query_logs", lambda: self.store.rows(
+            f"SELECT id,ts,service,severity,message,verdict FROM events WHERE {filters} AND severity IN ('ERROR','CRITICAL') "
+            "ORDER BY ts DESC,id DESC LIMIT 10", values), len, "Read the latest errors.", fallback=[])
+        subject = service or "Across all services"
+        if not totals or not totals[0]["events"]:
+            response["answer"] = f'No open incidents{" for " + service if service else ""}, and no events in the last 15 minutes.'
+            return response
+        events, errors = totals[0]["events"], totals[0]["errors"] or 0
+        response["answer"] = (f'No open incidents{" for " + service if service else ""}. {subject} logged {events} '
+                              f'{"event" if events == 1 else "events"} in the last 15 minutes, '
+                              f'{"none of them errors" if not errors else f"{errors} of them errors"}.')
+        if response["rows"]:
+            latest = response["rows"][0]
+            response["answer"] += f' The latest error, from {latest["service"]}, reads “{latest["message"][:200]}” [E-{latest["id"]}].'
+        return response
 
     def explain(self, question, incident, response, step, generate, *, use_runbooks):
         events = incident["events"]
@@ -186,7 +247,7 @@ class Investigator:
                         touch(db)
         return response
 
-    def query(self, text, mode, response, step):
+    def query(self, text, mode, response, step, service=""):
         conditions, values = [], []
         intent = re.sub(r"""["'][^"']*["']""", "", text)
         if mode != "all":
@@ -201,7 +262,9 @@ class Investigator:
                 values.append((latest if latest is not None else time.time()) - seconds)
             else:
                 values.append(time.time() - seconds)
-        if family := next((key for key, pattern in FAMILY_PATTERNS.items() if re.search(pattern, intent)), ""):
+        # A service name such as orders-db should not also count as asking about the database family.
+        topic = intent.replace(service, " ") if service else intent
+        if family := next((key for key, pattern in FAMILY_PATTERNS.items() if re.search(pattern, topic)), ""):
             conditions.append("family=?")
             values.append(family)
         most = bool(re.search(r"\b(top|most|which service)\b", intent))
@@ -215,6 +278,9 @@ class Investigator:
         if match := re.search(r'\bservice\s+["\']([\w./-]{1,80})["\']', text):
             conditions.append("lower(service)=?")
             values.append(match[1])
+        elif service and not most:
+            conditions.append("lower(service)=?")
+            values.append(service)
         if match := re.search(r'\b(?:contain(?:s|ing)?|matching)\s+["\']([^"\']{1,160})["\']', text):
             conditions.append("instr(lower(message),?)>0")
             values.append(match[1])

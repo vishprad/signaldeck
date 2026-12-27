@@ -1,3 +1,4 @@
+"""Local runbook search (BM25, optionally fused with MiniLM embeddings), the Ollama client and similar-incident ranking."""
 import hashlib
 import json
 import math
@@ -17,7 +18,7 @@ EDGE_SERVICE = re.compile(r"(?:^|[./_-])(?:gateway|proxy|load[-_]balancer)(?:$|[
 STOP = set("a an and are as at by for from how i in is it of on or that the this to was what when where which with".split())
 
 
-def tokens(text):
+def tokens(text: str) -> list[str]:
     return [token for token in TOKEN.findall(text.lower()) if token not in STOP]
 
 
@@ -27,6 +28,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class LocalModel:
+    """Client for a local Ollama server; never follows redirects or uses proxies, and refuses cloud models."""
     def __init__(self):
         self.model = os.getenv("SIGNALDECK_MODEL", "llama3.2:latest")
         self.embed_model = os.getenv("SIGNALDECK_EMBED_MODEL", "all-minilm:latest")
@@ -43,7 +45,8 @@ class LocalModel:
         with self.opener.open(request, timeout=timeout) as response:
             return json.loads(response.read(8_000_000))
 
-    def availability(self):
+    def availability(self) -> dict:
+        """Which configured generation and embedding models are installed locally."""
         try:
             models = {row["name"]: row["digest"] for row in self.request("/api/tags", timeout=0.9)["models"]}
         except (OSError, KeyError, ValueError):
@@ -54,7 +57,7 @@ class LocalModel:
                 "generation": bool(available(self.model)), "embeddings": bool(available(self.embed_model)),
                 "embedding_digest": available(self.embed_model)}
 
-    def embed(self, texts):
+    def embed(self, texts: list[str]) -> list[list[float]]:
         if not self.network.acquire(timeout=1):
             raise TimeoutError("Embedding runtime busy")
         try:
@@ -95,6 +98,7 @@ class LocalModel:
             self.generation.release()
 
     def analyze(self, evidence, question):
+        """Ask the model for a summary and hypothesis that may cite only the given evidence IDs."""
         events = {item["id"]: item for item in evidence}
         if not events:
             return None, "No incident evidence"
@@ -140,6 +144,7 @@ class LocalModel:
         }, status
 
     def recommend(self, diagnostic, references):
+        """Pick a next check from the retrieved runbook text that matches the diagnostic."""
         checks = {}
         for reference in references[:1]:
             sentences = re.split(r"(?<=[.!?])\s+", reference["text"])
@@ -162,14 +167,14 @@ class LocalModel:
                 "Selected a cited diagnostic check" if check else "No retrieved check directly applies")
 
 
-def normalize(values):
+def normalize(values: list[float]) -> list[float]:
     norm = math.sqrt(sum(value * value for value in values))
     if not math.isfinite(norm) or norm <= 0:
         return []
     return [value / norm for value in values]
 
 
-def cosine(a, b):
+def cosine(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b, strict=False)) if len(a) == len(b) else 0.0
 
 
@@ -182,11 +187,11 @@ class Chunk:
     url: str
 
     @property
-    def searchable(self):
+    def searchable(self) -> str:
         return f"{self.title}. {self.heading}. {self.text}"
 
 
-def documents(folder: Path):
+def documents(folder: Path) -> list["Chunk"]:
     result = []
     for path in sorted(folder.glob("*.md")):
         lines = path.read_text(encoding="utf-8").strip().splitlines()
@@ -207,6 +212,7 @@ def documents(folder: Path):
 
 
 class Retrieval:
+    """Runbook search over the knowledge folder plus similar-incident ranking."""
     def __init__(self, store, model, folder):
         self.store, self.model = store, model
         self.chunks = documents(folder)
@@ -216,6 +222,7 @@ class Retrieval:
         self.lock = Lock()
 
     def vectorize(self, texts, *, durable=False):
+        """Embeddings for texts, cached by model digest; None when no embedding model is available."""
         status = self.model.availability()
         digest = status.get("embedding_digest")
         if not digest:
@@ -244,7 +251,8 @@ class Retrieval:
         finally:
             self.lock.release()
 
-    def search(self, query, limit=4, strategy="hybrid"):
+    def search(self, query: str, limit: int = 4, strategy: str = "hybrid") -> tuple[list[dict], str]:
+        """Top runbook passages for a query and a description of the method used."""
         terms = set(tokens(query))
         if not terms or not self.chunks:
             return [], "No searchable context"
@@ -289,7 +297,8 @@ class Retrieval:
                            "cosine": round(similarities[index], 4) if similarities else None})
         return result, method
 
-    def similar(self, incident, limit=5):
+    def similar(self, incident: dict, limit: int = 5) -> list[dict]:
+        """Earlier incidents with at least 0.3 similarity to this one, each labelled with the method used."""
         others = self.store.rows(
             "SELECT i.id,i.title,i.service,i.family,i.template,i.mode,i.started,i.count,i.severity,"
             "(SELECT e.message FROM incident_events x JOIN events e ON e.id=x.event "

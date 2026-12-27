@@ -1,3 +1,4 @@
+"""Demo order-processing traffic with injectable failure scenarios, and replay of historical imports."""
 import hmac
 import json
 import sqlite3
@@ -19,6 +20,7 @@ SCENARIOS = {
 
 
 class Demo:
+    """Generates demo traffic into a JSONL file that is tailed like any live source."""
     def __init__(self, store, directory: Path):
         self.store = store
         self.directory = directory
@@ -35,11 +37,12 @@ class Demo:
         with store.connect(write=True) as db:
             db.execute("UPDATE sources SET active=0,state='stopped' WHERE mode='demo' AND active=1")
 
-    def snapshot(self):
+    def snapshot(self) -> dict[str, Any]:
         return {"active": self.active, "session": self.session, "scenario": self.scenario,
                 "requests_remaining": self.remaining, "scenarios": SCENARIOS}
 
-    def control(self, action, scenario=""):
+    def control(self, action: str, scenario: str = "") -> dict[str, Any]:
+        """Start, stop, reset or trigger a failure scenario; raises ValueError when not allowed."""
         with self.lock:
             if (action == "start" and not self.active) or action == "reset":
                 self.start()
@@ -53,7 +56,7 @@ class Demo:
                 self.scenario, self.remaining = scenario, (1 if scenario == "recovery" else 5)
             return self.snapshot()
 
-    def stop(self):
+    def stop(self) -> None:
         from .ingestion import tail
 
         if self.active and self.source_id:
@@ -80,6 +83,7 @@ class Demo:
             db.execute("INSERT OR IGNORE INTO orders VALUES(1, 1250)")
 
     def tick(self):
+        """Emit one demo request if one is due; called by the background worker."""
         with self.lock:
             if not self.active or time.monotonic() < self.next_tick:
                 return
@@ -153,6 +157,7 @@ class Demo:
 
 
 class Replay:
+    """Replays a historical import at a chosen speed, preserving recorded event times."""
     def __init__(self, store):
         self.store = store
         self.lock = Lock()
@@ -162,11 +167,12 @@ class Replay:
         self.total = 0
         self.clock = 0.0
 
-    def snapshot(self):
+    def snapshot(self) -> dict[str, Any]:
         return {"active": bool(self.items), "remaining": len(self.items), "total": self.total,
                 "speed": self.speed}
 
-    def start(self, source_id, speed):
+    def start(self, source_id: int, speed: int) -> dict[str, Any]:
+        """Begin replaying an import; raises ValueError for unknown, empty or oversized imports."""
         with self.lock:
             if self.items:
                 raise ValueError("A replay is already running.")
@@ -186,6 +192,7 @@ class Replay:
             return self.snapshot()
 
     def tick(self):
+        """Ingest the replay events that are due; called by the background worker."""
         from .parsing import Event
 
         with self.lock:

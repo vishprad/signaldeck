@@ -1,10 +1,15 @@
+"""Tail live log files across rotation and truncation with durable checkpoints, and import historical uploads."""
 import hashlib
 import logging
 import os
 import time
 from pathlib import Path
+from typing import TYPE_CHECKING, BinaryIO
 
 from .parsing import parse
+
+if TYPE_CHECKING:
+    from .store import Row, Store
 
 MAX_LINE = 32_768
 READ_BYTES = 131_072
@@ -13,7 +18,8 @@ WATCH_SUFFIXES = {".log", ".jsonl", ".ndjson", ".txt"}
 log = logging.getLogger(__name__)
 
 
-def scan(store):
+def scan(store: "Store") -> None:
+    """Read new lines from every active live source; called repeatedly by the background worker."""
     sources = store.rows("SELECT * FROM sources WHERE active=1 AND mode IN ('live','demo') ORDER BY id")
     for source in sources:
         path = Path(source["path"])
@@ -43,12 +49,13 @@ def scan(store):
             log.debug("Source %s: %s", source["id"], type(error).__name__)
 
 
-def set_state(store, source, state):
+def set_state(store: "Store", source: "Row", state: str) -> None:
     if source["state"] != state:
         store.update_source(source["id"], state=state)
 
 
-def tail(store, source, path: Path):
+def tail(store: "Store", source: "Row", path: Path) -> int:
+    """Read new complete lines from one file, following rotation and truncation; returns records stored."""
     previous = store.rows("SELECT * FROM checkpoints WHERE source=? AND path=?", (source["id"], str(path)))
     checkpoint = previous[0] if previous else None
     with open_regular(path) as handle:
@@ -71,7 +78,7 @@ def tail(store, source, path: Path):
         return consume(store, source, path, handle, identity, generation, offset, skipping)[0]
 
 
-def open_regular(path):
+def open_regular(path: Path | str) -> BinaryIO:
     from stat import S_ISREG
 
     descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
@@ -84,7 +91,7 @@ def open_regular(path):
         raise
 
 
-def anchor_matches(handle, size, checkpoint):
+def anchor_matches(handle: BinaryIO, size: int, checkpoint: "Row") -> bool:
     offset, anchor = checkpoint["offset"], checkpoint["anchor"]
     if size < offset:
         return False
@@ -92,7 +99,7 @@ def anchor_matches(handle, size, checkpoint):
     return handle.read(len(anchor)) == anchor
 
 
-def drain_rotated(store, source, original, checkpoint):
+def drain_rotated(store: "Store", source: "Row", original: Path, checkpoint: "Row") -> bool:
     identity = checkpoint["device"], checkpoint["inode"]
     with os.scandir(original.parent) as entries:
         for index, entry in enumerate(entries):
@@ -115,7 +122,8 @@ def drain_rotated(store, source, original, checkpoint):
     return False
 
 
-def consume(store, source, path, handle, identity, generation, offset, skipping, *, final=False):
+def consume(store: "Store", source: "Row", path: Path, handle: BinaryIO, identity: tuple[int, int], generation: int,
+            offset: int, skipping: int, *, final: bool = False) -> tuple[int, int]:
     handle.seek(offset)
     block = handle.read(READ_BYTES)
     if not block:
@@ -145,7 +153,8 @@ def consume(store, source, path, handle, identity, generation, offset, skipping,
     return store.ingest(source, entries, checkpoint), target
 
 
-def ingest_history(store, name, content):
+def ingest_history(store: "Store", name: str, content: bytes) -> dict[str, int]:
+    """Import an uploaded log as a historical source; importing the same content twice adds nothing."""
     digest = hashlib.sha256(content).hexdigest()
     source = store.source(f"upload:{digest}", "historical", Path(name).name, digest)
     observed = time.time()

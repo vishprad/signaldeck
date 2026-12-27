@@ -52,7 +52,7 @@ DEGRADED_REPEAT_GAP = 60       # Incident grouping gap for a sustained slowdown 
 LATE_TOLERANCE_SECONDS = 2     # Whole-second access-log timestamps arrive slightly out of order.
 
 
-def timing_reference(durations):
+def timing_reference(durations: list[float]) -> tuple[float, float] | None:
     if len(durations) < MIN_SAMPLES:
         return None
     center = median(durations)
@@ -60,7 +60,7 @@ def timing_reference(durations):
     return center, spread
 
 
-def stable(durations) -> bool:
+def stable(durations: list[float]) -> bool:
     center = median(durations)
     return center <= 0 or 1.4826 * median(abs(value - center) for value in durations) <= center * .5
 
@@ -69,12 +69,12 @@ def excess(count: int, expected: float) -> float:
     return min(30.0, max(0.0, (count - expected) / sqrt(max(1, expected))))
 
 
-def count_key(counter, key, limit=KEYS_PER_BUCKET):
+def count_key(counter: Counter, key: object, limit: int = KEYS_PER_BUCKET) -> None:
     if key in counter or len(counter) < limit:
         counter[key] += 1
 
 
-def prune(samples: deque, now: float):
+def prune(samples: deque, now: float) -> None:
     # Age out old samples only while enough younger ones remain, so a reference never empties.
     while len(samples) > MIN_SAMPLES and samples[0][0] < now - BASELINE_AGE_SECONDS:
         samples.popleft()
@@ -362,11 +362,11 @@ class AdaptiveContexts:
         self.histories[key] = history
         return history.observe(event, diagnostic, legacy)
 
-    def accept(self, source, service) -> int:
+    def accept(self, source: int, service: str) -> int:
         history = self.histories.get((source, service))
         return history.accept() if history else 0
 
-    def discard_source(self, source):
+    def discard_source(self, source: int) -> None:
         for key in [key for key in self.histories if key[0] == source]:
             self.histories.pop(key)
 

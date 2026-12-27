@@ -1,6 +1,6 @@
 import { ChevronRight, LoaderCircle } from "lucide-react";
 import { type ReactNode, useEffect, useRef } from "react";
-import { type Incident, type LogEvent, clock, dateTime, id, modes } from "./api";
+import { type Incident, type LogEvent, clock, dateTime, id, modes } from "../api";
 
 export function ModeTag({ value }: { value: Incident["mode"] }) {
   return <span className={`mode-tag ${value}`}>{modes[value]}</span>;

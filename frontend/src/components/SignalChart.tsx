@@ -1,12 +1,33 @@
 import { useEffect, useRef, useState } from "react";
-import { type Bucket, shortTime } from "./api";
+import { type Bucket, shortTime } from "../api";
 
 type Series = "logs" | "errors" | "anomalies";
+// Each series is a recorder "pen"; colours come from the theme's CSS variables so the chart follows light and dark.
 const seriesDefinitions: { key: Series; name: string; color: string }[] = [
-  { key: "logs", name: "Log volume", color: "#218c83" },
-  { key: "errors", name: "Errors", color: "#be6848" },
-  { key: "anomalies", name: "Anomalies", color: "#7255ae" },
+  { key: "logs", name: "Log volume", color: "var(--pen-blue)" },
+  { key: "errors", name: "Errors", color: "var(--pen-red)" },
+  { key: "anomalies", name: "Anomalies", color: "var(--pen-violet)" },
 ];
+
+function themeColors() {
+  const style = getComputedStyle(document.documentElement);
+  const read = (name: string) => style.getPropertyValue(name).trim();
+  return {
+    rule: read("--rule"), grid: read("--grid"), label: read("--graphite"), hover: read("--hover"), font: read("--font-ui"),
+    logs: read("--pen-blue"), errors: read("--pen-red"), anomalies: read("--pen-violet"),
+  };
+}
+
+/** Changes whenever <html data-theme> changes, so canvas drawings can redraw in the new colours. */
+function useThemeName() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? "light");
+  useEffect(() => {
+    const observer = new MutationObserver(() => setTheme(document.documentElement.dataset.theme ?? "light"));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
+  return theme;
+}
 const height = 240;
 const margin = { left: 41, right: 17, top: 16, bottom: 36 };
 
@@ -18,6 +39,7 @@ export function SignalChart({ points, widthSeconds, openEvents }: {
   const [width, setWidth] = useState(640);
   const [series, setSeries] = useState<Series[]>(["logs", "errors", "anomalies"]);
   const [at, setAt] = useState<number | null>(null);
+  const theme = useThemeName();
   const selected = seriesDefinitions.filter(line => series.includes(line.key));
   const plot = Math.max(10, width - margin.left - margin.right);
   const bin = plot / Math.max(points.length, 1);
@@ -42,14 +64,26 @@ export function SignalChart({ points, widthSeconds, openEvents }: {
     node.width = Math.max(1, width * ratio);
     node.height = height * ratio;
     ctx.scale(ratio, ratio);
-    ctx.font = "11px Manrope Variable, sans-serif";
+    const colors = themeColors();
+    ctx.font = `11px ${colors.font || "sans-serif"}`;
     ctx.textBaseline = "middle";
+    ctx.lineWidth = 1;
     const y = (value: number) => bottom - (bottom - margin.top) * value / (4 * step);
+    // Chart-paper grid: a faint vertical rule at every labelled time, so bins read like recorder paper.
+    const interval = width < 420 ? 10 : 6;
+    ctx.strokeStyle = colors.grid;
+    for (let index = 0; index < points.length; index += interval) {
+      const gridX = Math.round(margin.left + index * bin) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(gridX, margin.top);
+      ctx.lineTo(gridX, bottom);
+      ctx.stroke();
+    }
     for (let index = 0; index <= 4; index++) {
       const level = index * step;
       const gridY = Math.round(y(level)) + 0.5;
-      ctx.strokeStyle = index === 0 ? "#c9d4de" : "#e5ebf0";
-      ctx.fillStyle = "#657887";
+      ctx.strokeStyle = index === 0 ? colors.rule : colors.grid;
+      ctx.fillStyle = colors.label;
       ctx.beginPath();
       ctx.moveTo(margin.left, gridY);
       ctx.lineTo(width - margin.right, gridY);
@@ -59,22 +93,49 @@ export function SignalChart({ points, widthSeconds, openEvents }: {
     }
     if (!points.length) return;
     if (at !== null && points[at]) {
-      ctx.fillStyle = "#eaf2f5";
+      ctx.fillStyle = colors.hover;
       ctx.fillRect(x(at) - bin / 2, margin.top, bin, bottom - margin.top);
     }
-    const columns = seriesDefinitions.filter(line => series.includes(line.key));
-    const barWidth = Math.max(1, Math.min(11, bin * 0.7 / Math.max(columns.length, 1)));
+    // Log volume is the pen trace: a stepped line over a light wash, one step per bin.
+    if (series.includes("logs")) {
+      ctx.beginPath();
+      ctx.moveTo(margin.left, bottom);
+      points.forEach((point, index) => {
+        const level = Math.round(y(point.logs)) + 0.5;
+        ctx.lineTo(margin.left + index * bin, level);
+        ctx.lineTo(margin.left + (index + 1) * bin, level);
+      });
+      ctx.lineTo(margin.left + points.length * bin, bottom);
+      ctx.closePath();
+      ctx.globalAlpha = 0.12;
+      ctx.fillStyle = colors.logs;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      points.forEach((point, index) => {
+        const level = Math.round(y(point.logs)) + 0.5;
+        if (index === 0) ctx.moveTo(margin.left, level);
+        else ctx.lineTo(margin.left + index * bin, level);
+        ctx.lineTo(margin.left + (index + 1) * bin, level);
+      });
+      ctx.strokeStyle = colors.logs;
+      ctx.lineWidth = 1.75;
+      ctx.stroke();
+      ctx.lineWidth = 1;
+    }
+    // Errors and anomalies are discrete marks, drawn as narrow bars on top of the trace.
+    const columns = seriesDefinitions.filter(line => line.key !== "logs" && series.includes(line.key));
+    const barWidth = Math.max(2, Math.min(7, bin * 0.5 / Math.max(columns.length, 1)));
     for (const [index, point] of points.entries()) {
       for (const [offset, column] of columns.entries()) {
         if (!point[column.key]) continue;
-        ctx.fillStyle = column.color;
+        ctx.fillStyle = colors[column.key];
         const left = x(index) + (offset - columns.length / 2) * barWidth;
         ctx.fillRect(left, y(point[column.key]), Math.max(1, barWidth - 1), bottom - y(point[column.key]));
       }
     }
-    ctx.fillStyle = "#657887";
+    ctx.fillStyle = colors.label;
     ctx.textAlign = "center";
-    const interval = width < 420 ? 10 : 6;
     points.forEach((point, index) => {
       if (index % interval === 0 || index === points.length - 1) {
         ctx.fillText(shortTime(point.ts), x(index), bottom + 16);
@@ -82,7 +143,7 @@ export function SignalChart({ points, widthSeconds, openEvents }: {
     });
     // `x` is derived from `bin` and `margin` on every render; listing it would redraw on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [at, bin, bottom, points, series, step, width]);
+  }, [at, bin, bottom, points, series, step, width, theme]);
 
   const active = at === null ? null : points[at];
   function indexAt(clientX: number, node: HTMLCanvasElement) {

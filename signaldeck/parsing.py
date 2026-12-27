@@ -1,3 +1,4 @@
+"""Parse raw log lines (JSON, syslog, HTTP access, plain text) into Events, redact secrets and derive message templates."""
 import json
 import math
 import os
@@ -97,6 +98,7 @@ class Event:
 
 
 def redact(value: str) -> str:
+    """Mask secrets such as passwords, tokens and URL credentials."""
     def mask(match):
         quote = match.group()[len(match[1]):len(match[1]) + 1]
         mark = quote if quote in {"'", '"'} else ""
@@ -106,7 +108,7 @@ def redact(value: str) -> str:
     return URL_CREDENTIALS.sub(r"\1[REDACTED]@", masked)
 
 
-def timestamp(value, fallback: float) -> float:
+def timestamp(value: object, fallback: float) -> float:
     try:
         if isinstance(value, (float, int)) and not isinstance(value, bool):
             value = float(value)
@@ -119,6 +121,7 @@ def timestamp(value, fallback: float) -> float:
 
 
 def template_for(message: str) -> tuple[str, list[str]]:
+    """Lowercase the message and replace IDs, IPs, hex values, paths and numbers with placeholders; returns the template and values."""
     values = []
 
     def substitute(match):
@@ -155,6 +158,7 @@ def access_timestamp(value: str) -> float:
 
 
 def parse(raw: str, fallback: float, default_service: str) -> Event:
+    """Parse one raw line; `fallback` is the timestamp used when the line carries none."""
     original = raw.strip("\r\n")
     raw = redact(original)[:16_384]
     message, service, severity, fmt, ts = raw, default_service, "UNKNOWN", "text", fallback
